@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 
-import { SCALING_FACTOR } from '@constant';
+import { LAYOUT, SCALING_FACTOR } from '@constant';
 
 /* Customized MUI components themes */
 import { components } from './components';
@@ -15,6 +15,9 @@ let theme = createTheme({
     breakpoints,
     mixins,
     components,
+    shape: {
+        borderRadius: LAYOUT.BORDER_RADIUS.MD,
+    },
     typography: {
         fontFamily: 'Inter',
         ...typography.typographyUtil,

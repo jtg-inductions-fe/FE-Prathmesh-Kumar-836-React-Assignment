@@ -1,18 +1,17 @@
 {
     "compilerOptions": {
-        "baseUrl": "./src",
         "paths": {
-            "@assets/*": ["assets/*"],
-            "@components": ["components/index"],
-            "@components/*": ["components/*"],
-            "@constant": ["constant/index"],
-            "@constant/*": ["constant/*"],
-            "@layout": ["layout/index"],
-            "@layout/*": ["layout/*"],
-            "@routes": ["routes/index"],
-            "@routes/*": ["routes/*"],
-            "@theme": ["theme/index"],
-            "@theme/*": ["theme/*"]
+            "@assets/*": ["./src/assets/*"],
+            "@components": ["./src/components/index"],
+            "@components/*": ["./src/components/*"],
+            "@constant": ["./src/constant/index"],
+            "@constant/*": ["./src/constant/*"],
+            "@layout": ["./src/layout/index"],
+            "@layout/*": ["./src/layout/*"],
+            "@routes": ["./src/routes/index"],
+            "@routes/*": ["./src/routes/*"],
+            "@theme": ["./src/theme/index"],
+            "@theme/*": ["./src/theme/*"]
         }
     }
 }
