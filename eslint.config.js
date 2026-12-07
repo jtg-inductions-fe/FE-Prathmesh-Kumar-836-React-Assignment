@@ -62,7 +62,7 @@ export default tseslint.config(
                         ['^\\w'],
                         ['^@mui'],
                         [
-                            '^@(?:|assets|components|constant|containers|layout|routes|theme)',
+                            '^@(?:|assets|components|constant|containers|layout|mocks|models|routes|theme)',
                         ],
                         ['^\\./', '^\\.\\./'],
                     ],

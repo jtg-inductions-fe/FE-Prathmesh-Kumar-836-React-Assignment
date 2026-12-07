@@ -1,4 +1,6 @@
-export type UserRole = 'customer' | 'owner';
+import type { UserRole } from '@models';
+
+export type { UserRole };
 
 export interface AuthSession {
     isAuthenticated: boolean;
