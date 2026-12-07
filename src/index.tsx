@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
+import { AppRoutes } from '@routes';
 import { theme } from '@theme';
 
 const rootElement = document.getElementById('root') as HTMLElement;
@@ -11,7 +12,7 @@ createRoot(rootElement).render(
     <StrictMode>
         <ThemeProvider theme={theme}>
             <CssBaseline />
-            <h1>Hello World</h1>
+            <AppRoutes />
         </ThemeProvider>
     </StrictMode>,
 );

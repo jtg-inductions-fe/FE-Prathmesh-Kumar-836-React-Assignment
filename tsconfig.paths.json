@@ -6,6 +6,8 @@
             "@components/*": ["./src/components/*"],
             "@constant": ["./src/constant/index"],
             "@constant/*": ["./src/constant/*"],
+            "@containers": ["./src/containers/index"],
+            "@containers/*": ["./src/containers/*"],
             "@layout": ["./src/layout/index"],
             "@layout/*": ["./src/layout/*"],
             "@routes": ["./src/routes/index"],
