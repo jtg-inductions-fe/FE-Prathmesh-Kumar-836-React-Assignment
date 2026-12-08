@@ -16,8 +16,12 @@
             "@models/*": ["./src/models/*"],
             "@routes": ["./src/routes/index"],
             "@routes/*": ["./src/routes/*"],
+            "@store": ["./src/store/index"],
+            "@store/*": ["./src/store/*"],
             "@theme": ["./src/theme/index"],
-            "@theme/*": ["./src/theme/*"]
+            "@theme/*": ["./src/theme/*"],
+            "@utils": ["./src/utils/index"],
+            "@utils/*": ["./src/utils/*"]
         }
     }
 }
