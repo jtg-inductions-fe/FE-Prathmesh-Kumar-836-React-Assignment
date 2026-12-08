@@ -41,7 +41,7 @@ export default defineConfig(({ mode }): UserConfig => {
         return {
             ...commonConfig,
             plugins: [
-                commonConfig.plugins,
+                ...(commonConfig.plugins ?? []),
                 /* Image optimization for production build */
                 ViteImageOptimizer({
                     test: /\.(jpe?g|webp|png)$/i,
