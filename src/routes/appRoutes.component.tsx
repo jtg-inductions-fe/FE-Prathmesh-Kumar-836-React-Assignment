@@ -2,19 +2,13 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
 import { Typography } from '@mui/material';
 
-import { SurfaceCard } from '@components';
+import { FeedbackSnackbar, SurfaceCard } from '@components';
 import { AppShell } from '@containers';
+import { useAppDispatch, useAppSelector } from '@store/hooks';
+import { logout } from '@store/slices';
 
 import { GuestRoute, ProtectedRoute } from './routeGuard.component';
 import { ROUTES } from './routes.constant';
-import type { AuthSession } from './routes.types';
-
-/* Temporary session stub until Redux auth slice is connected */
-const DEFAULT_SESSION: AuthSession = {
-    isAuthenticated: true,
-    role: 'customer',
-    userName: 'Alex Rivera',
-};
 
 const RoutePlaceholder = ({ title }: { title: string }) => (
     <SurfaceCard>
@@ -25,10 +19,25 @@ const RoutePlaceholder = ({ title }: { title: string }) => (
 );
 
 /**
- * Top-level React Router v7 configuration for ZestPlate.
+ * Top-level React Router v7 configuration for ZestPlate, wired to Redux auth and cart state.
  */
 export const AppRoutes = () => {
-    const { isAuthenticated, role, userName } = DEFAULT_SESSION;
+    const dispatch = useAppDispatch();
+    const { isAuthenticated, currentUser } = useAppSelector(
+        (state) => state.auth,
+    );
+    const cartItems = useAppSelector((state) => state.cart.items);
+
+    const role = currentUser?.role ?? 'customer';
+    const userName = currentUser?.name ?? '';
+    const cartItemCount = cartItems.reduce(
+        (sum, item) => sum + item.quantity,
+        0,
+    );
+
+    const handleLogout = () => {
+        dispatch(logout());
+    };
 
     return (
         <BrowserRouter>
@@ -48,7 +57,12 @@ export const AppRoutes = () => {
                             isAuthenticated={isAuthenticated}
                             role={role}
                         >
-                            <AppShell role={role} userName={userName} />
+                            <AppShell
+                                role={role}
+                                userName={userName}
+                                cartItemCount={cartItemCount}
+                                onLogout={handleLogout}
+                            />
                         </ProtectedRoute>
                     }
                 >
@@ -121,6 +135,7 @@ export const AppRoutes = () => {
                     }
                 />
             </Routes>
+            <FeedbackSnackbar />
         </BrowserRouter>
     );
 };
