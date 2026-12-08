@@ -1,4 +1,4 @@
-import type { UserRole } from '@routes/routes.types';
+import type { UserRole } from '@models';
 
 export interface NavItem {
     label: string;

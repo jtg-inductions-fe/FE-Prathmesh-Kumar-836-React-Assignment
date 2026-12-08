@@ -1,4 +1,4 @@
-import type { UserRole } from '@routes/routes.types';
+import type { UserRole } from '@models';
 
 export const NAVBAR_TEXT = {
     BRAND_NAME: 'ZestPlate',
