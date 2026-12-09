@@ -6,7 +6,6 @@
             "@constants": ["./src/constants/index"],
             "@containers": ["./src/containers/index"],
             "@features": ["./src/features/index"],
-            "@layout": ["./src/layout/index"],
             "@mocks": ["./src/mocks/index"],
             "@routes": ["./src/routes/index"],
             "@store": ["./src/store/index"],
