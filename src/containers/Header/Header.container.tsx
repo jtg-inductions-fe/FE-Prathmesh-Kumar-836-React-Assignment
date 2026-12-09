@@ -22,7 +22,9 @@ import { HEADER_TEXT } from './Header.constants';
 
 export const HeaderContainer = () => {
     const dispatch = useAppDispatch();
-    const { currentUser } = useAppSelector((state) => state.auth);
+    const { isAuthenticated, currentUser } = useAppSelector(
+        (state) => state.auth,
+    );
     const { items: cartItems } = useAppSelector((state) => state.cart);
 
     const role = currentUser?.role ?? 'customer';
@@ -100,10 +102,10 @@ export const HeaderContainer = () => {
     return (
         <Header
             brandName={HEADER_TEXT.BRAND_NAME}
-            brandPath={ROUTES.RESTAURANTS}
+            brandPath={isAuthenticated ? ROUTES.RESTAURANTS : ROUTES.AUTH}
             brandIcon={<RestaurantIcon fontSize="small" />}
-            navItems={navItems}
-            actions={actions}
+            navItems={isAuthenticated ? navItems : []}
+            actions={isAuthenticated ? actions : undefined}
             primaryNavAriaLabel={HEADER_TEXT.ARIA.PRIMARY_NAVIGATION}
             openMenuAriaLabel={HEADER_TEXT.ARIA.OPEN_MENU}
         />
