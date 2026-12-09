@@ -20,8 +20,9 @@ import { HEADER_TEXT } from './Header.constants';
 import type { HeaderContainerProps } from './Header.types';
 
 export const HeaderContainer = ({
-    role,
-    userName,
+    isAuthenticated = true,
+    role = 'customer',
+    userName = '',
     cartItemCount = 0,
     onLogout,
 }: HeaderContainerProps) => {

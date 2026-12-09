@@ -13,7 +13,9 @@ import { HeaderContainer } from '../Header';
  */
 export const MainLayoutContainer = () => {
     const dispatch = useAppDispatch();
-    const { currentUser } = useAppSelector((state) => state.auth);
+    const { isAuthenticated, currentUser } = useAppSelector(
+        (state) => state.auth,
+    );
     const cartItems = useAppSelector((state) => state.cart.items);
 
     const role = currentUser?.role ?? 'customer';
@@ -36,6 +38,7 @@ export const MainLayoutContainer = () => {
             }}
         >
             <HeaderContainer
+                isAuthenticated={isAuthenticated}
                 role={role}
                 userName={userName}
                 cartItemCount={cartItemCount}
