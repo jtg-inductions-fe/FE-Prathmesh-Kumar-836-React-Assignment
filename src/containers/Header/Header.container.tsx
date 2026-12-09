@@ -41,7 +41,9 @@ import type { HeaderItem } from './Header.types';
  */
 export const HeaderContainer = () => {
     const dispatch = useAppDispatch();
-    const { currentUser } = useAppSelector((state) => state.auth);
+    const { isAuthenticated, currentUser } = useAppSelector(
+        (state) => state.auth,
+    );
     const { items: cartItems } = useAppSelector((state) => state.cart);
 
     const role = currentUser?.role ?? 'customer';
@@ -87,7 +89,10 @@ export const HeaderContainer = () => {
     };
 
     const renderBrand = (onClick?: () => void) => (
-        <StyledBrandLink to={ROUTES.RESTAURANTS} onClick={onClick}>
+        <StyledBrandLink
+            to={isAuthenticated ? ROUTES.RESTAURANTS : ROUTES.AUTH}
+            onClick={onClick}
+        >
             <StyledBrandIconBadge component="span">
                 <RestaurantIcon fontSize="small" />
             </StyledBrandIconBadge>
@@ -111,78 +116,95 @@ export const HeaderContainer = () => {
                         {renderBrand()}
                     </StyledHeaderBrandGroup>
 
-                    <StyledDesktopNav
-                        component="nav"
-                        aria-label={HEADER_TEXT.ARIA.PRIMARY_NAVIGATION}
-                    >
-                        {navItems.map((item) => (
-                            <StyledNavLink key={item.path} to={item.path}>
-                                {item.label}
-                            </StyledNavLink>
-                        ))}
-                    </StyledDesktopNav>
-
-                    <Stack direction="row" alignItems="center" spacing={2}>
-                        {!isOwner && (
-                            <IconButton
-                                component={NavLink}
-                                to={ROUTES.CART}
-                                aria-label={HEADER_TEXT.ARIA.CART}
+                    {isAuthenticated && (
+                        <>
+                            <StyledDesktopNav
+                                component="nav"
+                                aria-label={
+                                    HEADER_TEXT.ARIA.PRIMARY_NAVIGATION
+                                }
                             >
-                                <Badge
-                                    badgeContent={cartItemCount}
-                                    color="primary"
+                                {navItems.map((item) => (
+                                    <StyledNavLink
+                                        key={item.path}
+                                        to={item.path}
+                                    >
+                                        {item.label}
+                                    </StyledNavLink>
+                                ))}
+                            </StyledDesktopNav>
+
+                            <Stack
+                                direction="row"
+                                alignItems="center"
+                                spacing={2}
+                            >
+                                {!isOwner && (
+                                    <IconButton
+                                        component={NavLink}
+                                        to={ROUTES.CART}
+                                        aria-label={HEADER_TEXT.ARIA.CART}
+                                    >
+                                        <Badge
+                                            badgeContent={cartItemCount}
+                                            color="primary"
+                                        >
+                                            <ShoppingCartOutlinedIcon />
+                                        </Badge>
+                                    </IconButton>
+                                )}
+
+                                <IconButton
+                                    aria-label={
+                                        HEADER_TEXT.ARIA.ACCOUNT_MENU
+                                    }
+                                    onClick={handleOpenAccountMenu}
+                                    size="small"
                                 >
-                                    <ShoppingCartOutlinedIcon />
-                                </Badge>
-                            </IconButton>
-                        )}
+                                    <Avatar>{userInitial}</Avatar>
+                                </IconButton>
 
-                        <IconButton
-                            aria-label={HEADER_TEXT.ARIA.ACCOUNT_MENU}
-                            onClick={handleOpenAccountMenu}
-                            size="small"
-                        >
-                            <Avatar>{userInitial}</Avatar>
-                        </IconButton>
-
-                        <Menu
-                            anchorEl={accountMenuAnchor}
-                            open={Boolean(accountMenuAnchor)}
-                            onClose={handleCloseAccountMenu}
-                        >
-                            <MenuItem disabled>{userName}</MenuItem>
-                            <Divider />
-                            <MenuItem onClick={handleLogout}>
-                                {HEADER_TEXT.LOGOUT}
-                            </MenuItem>
-                        </Menu>
-                    </Stack>
+                                <Menu
+                                    anchorEl={accountMenuAnchor}
+                                    open={Boolean(accountMenuAnchor)}
+                                    onClose={handleCloseAccountMenu}
+                                >
+                                    <MenuItem disabled>{userName}</MenuItem>
+                                    <Divider />
+                                    <MenuItem onClick={handleLogout}>
+                                        {HEADER_TEXT.LOGOUT}
+                                    </MenuItem>
+                                </Menu>
+                            </Stack>
+                        </>
+                    )}
                 </StyledToolbar>
             </StyledAppBar>
 
-            <Drawer
-                anchor="left"
-                open={isDrawerOpen}
-                onClose={handleDrawerClose}
-            >
-                <Stack width={260} p={4} spacing={2}>
-                    {renderBrand(handleDrawerClose)}
-                    <Divider />
-                    <List>
-                        {navItems.map((item) => (
-                            <ListItemButton
-                                key={item.path}
-                                component={NavLink}
-                                to={item.path}
-                                onClick={handleDrawerClose}
-                            >
-                                <ListItemText primary={item.label} />
-                            </ListItemButton>
-                        ))}
-                    </List>
-                </Stack>
-            </Drawer>
+            {isAuthenticated && (
+                <Drawer
+                    anchor="left"
+                    open={isDrawerOpen}
+                    onClose={handleDrawerClose}
+                >
+                    <Stack width={260} p={4} spacing={2}>
+                        {renderBrand(handleDrawerClose)}
+                        <Divider />
+                        <List>
+                            {navItems.map((item) => (
+                                <ListItemButton
+                                    key={item.path}
+                                    component={NavLink}
+                                    to={item.path}
+                                    onClick={handleDrawerClose}
+                                >
+                                    <ListItemText primary={item.label} />
+                                </ListItemButton>
+                            ))}
+                        </List>
+                    </Stack>
+                </Drawer>
+            )}
         </>
     );
 };

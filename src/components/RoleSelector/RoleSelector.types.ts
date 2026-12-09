@@ -1,4 +1,4 @@
-import type { UserRole } from '@features';
+import type { UserRole } from '@slices';
 
 export interface RoleSelectorProps {
     value: UserRole;
