@@ -76,10 +76,9 @@ export const DesktopNav = styled('nav')(({ theme }) => ({
 }));
 
 export const StyledNavLink = styled(NavLink)(({ theme }) => ({
-    position: 'relative',
     textDecoration: 'none',
     color: theme.palette.text.secondary,
-    fontWeight: 500,
+    fontWeight: 600,
     fontSize: theme.typography.pxToRem(14),
     paddingBlock: theme.spacing(2),
     transition: 'color 150ms ease',
@@ -88,17 +87,9 @@ export const StyledNavLink = styled(NavLink)(({ theme }) => ({
     },
     '&.active': {
         color: theme.palette.primary.main,
-        fontWeight: 600,
-        '&::after': {
-            content: '""',
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            bottom: -2,
-            height: 2,
-            backgroundColor: theme.palette.primary.main,
-            borderRadius: LAYOUT.BORDER_RADIUS.PILL,
-        },
+        textDecoration: 'underline',
+        textDecorationThickness: '2px',
+        textUnderlineOffset: theme.spacing(2),
     },
 }));
 
