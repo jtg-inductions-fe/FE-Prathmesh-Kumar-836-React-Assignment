@@ -2,13 +2,13 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
 import { Typography } from '@mui/material';
 
-import { FeedbackSnackbar, SurfaceCard } from '@components';
-import { AppShell } from '@containers';
+import { SurfaceCard } from '@components';
+import { ROUTES } from '@constants';
+import { AppShell, FeedbackSnackbarContainer } from '@containers';
 import { useAppDispatch, useAppSelector } from '@store/hooks';
 import { logout } from '@store/slices';
 
 import { GuestRoute, ProtectedRoute } from './routeGuard.component';
-import { ROUTES } from './routes.constant';
 
 const RoutePlaceholder = ({ title }: { title: string }) => (
     <SurfaceCard>
@@ -135,7 +135,7 @@ export const AppRoutes = () => {
                     }
                 />
             </Routes>
-            <FeedbackSnackbar />
+            <FeedbackSnackbarContainer />
         </BrowserRouter>
     );
 };

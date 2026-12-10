@@ -1,6 +1,6 @@
 import { Button, Dialog, DialogContentText } from '@mui/material';
 
-import { CONFIRM_DIALOG_TEXT } from './confirmDialog.constant';
+import { CONFIRM_DIALOG_TEXT } from './confirmDialog.constants';
 import {
     StyledDialogActions,
     StyledDialogContent,

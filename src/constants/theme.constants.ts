@@ -1,7 +1,3 @@
-/**
- * Color palette used in the ZestPlate application.
- * @constant
- */
 export const COLORS = {
     PRIMARY: {
         MAIN: '#D95312',
@@ -52,32 +48,20 @@ export const COLORS = {
     DIVIDER: '#E4E7EC',
 } as const;
 
-/**
- * Base font size in pixels.
- * @constant
- */
 export const HTML_FONT_SIZE = 10;
 
-/**
- * Scaling factor used for spacing.
- * @constant
- */
 export const SCALING_FACTOR = 4;
 
-/**
- * Layout and shape constants aligned with responsive breakpoints.
- * @constant
- */
 export const LAYOUT = {
     MAX_CONTENT_WIDTH: 1280,
     HEADER_HEIGHT: {
         MOBILE: 56,
         DESKTOP: 64,
     },
-    BORDER_RADIUS: {
-        SM: 6,
-        MD: 8,
-        LG: 12,
-        PILL: 999,
+    borderRadius: {
+        sm: 6,
+        md: 8,
+        lg: 12,
+        pill: 999,
     },
 } as const;

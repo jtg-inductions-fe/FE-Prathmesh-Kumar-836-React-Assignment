@@ -1,7 +1,7 @@
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import { Button, Typography } from '@mui/material';
 
-import { EMPTY_STATE_TEXT } from './emptyState.constant';
+import { EMPTY_STATE_TEXT } from './emptyState.constants';
 import { EmptyIconWrapper, EmptyRoot } from './emptyState.styles';
 import type { EmptyStateProps } from './emptyState.types';
 

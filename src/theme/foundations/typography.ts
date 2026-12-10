@@ -4,7 +4,7 @@ import type {
     TypographyUtils,
 } from '@mui/material/styles/createTypography';
 
-import { HTML_FONT_SIZE } from '@constant';
+import { HTML_FONT_SIZE } from '@constants';
 
 /* Custom px to rem function */
 const typographyUtil: TypographyUtils = {
@@ -26,15 +26,14 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
     htmlFontSize: HTML_FONT_SIZE,
 
     fontWeightLight: 400,
-    fontWeightRegular: 400,
-    fontWeightMedium: 500,
+    fontWeightRegular: 500,
+    fontWeightMedium: 600,
     fontWeightBold: 700,
 
     h1: {
         fontSize: typographyUtil.pxToRem(24),
         fontWeight: 700,
         lineHeight: typographyUtil.pxToRem(32),
-        letterSpacing: '-0.02em',
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(28),
             lineHeight: typographyUtil.pxToRem(36),
@@ -44,7 +43,6 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
         fontSize: typographyUtil.pxToRem(20),
         fontWeight: 700,
         lineHeight: typographyUtil.pxToRem(28),
-        letterSpacing: '-0.015em',
         [theme.breakpoints.up('md')]: {
             fontSize: typographyUtil.pxToRem(24),
             lineHeight: typographyUtil.pxToRem(32),

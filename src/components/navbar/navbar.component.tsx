@@ -18,9 +18,9 @@ import {
     MenuItem,
 } from '@mui/material';
 
-import { ROUTES } from '@routes/routes.constant';
+import { ROUTES } from '@constants/routes.constants';
 
-import { NAVBAR_TEXT } from './navbar.constant';
+import { NAVBAR_TEXT } from './navbar.constants';
 import {
     BrandIconBadge,
     BrandLink,

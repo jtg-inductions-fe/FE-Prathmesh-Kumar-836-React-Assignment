@@ -7,7 +7,7 @@ import react from '@vitejs/plugin-react';
 
 /* Common Config for both PROD and DEV mode */
 const commonConfig: UserConfig = {
-    plugins: [react(), tsconfigPaths()],
+    plugins: [react(), tsconfigPaths({ projects: ['./tsconfig.app.json'] })],
     /* Customizing build folder structure */
     build: {
         /* 

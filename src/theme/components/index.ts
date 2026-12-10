@@ -1,23 +1,19 @@
-import type { Components } from '@mui/material/styles';
+import type { Components, Theme } from '@mui/material/styles';
 
 import InterRegularTTF from '@assets/fonts/inter/inter-regular.ttf';
 import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
-import { COLORS, LAYOUT } from '@constant';
+import { COLORS } from '@constants';
 
-const fontFaceDeclarations = `
-    @font-face {
-        font-display: swap;
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 400 700;
-        src: url(${InterRegularWOFF2}) format('woff2'),
-             url(${InterRegularTTF}) format('truetype');
-    }
-`;
-
-export const components: Components = {
+export const components: Components<Theme> = {
     MuiCssBaseline: {
         styleOverrides: {
+            '@font-face': {
+                fontDisplay: 'swap',
+                fontFamily: 'Inter',
+                fontStyle: 'normal',
+                fontWeight: '400 700',
+                src: `url(${InterRegularWOFF2}) format('woff2'), url(${InterRegularTTF}) format('truetype')`,
+            },
             html: {
                 fontSize: '62.5%',
             },
@@ -26,7 +22,6 @@ export const components: Components = {
                 color: COLORS.TEXT.PRIMARY,
                 margin: 0,
             },
-            fontFaceDeclarations,
         },
     },
     MuiButton: {
@@ -35,7 +30,6 @@ export const components: Components = {
         },
         styleOverrides: {
             root: {
-                borderRadius: LAYOUT.BORDER_RADIUS.MD,
                 fontWeight: 600,
                 textTransform: 'none',
             },
@@ -49,26 +43,25 @@ export const components: Components = {
             elevation: 0,
         },
         styleOverrides: {
-            root: {
-                borderRadius: LAYOUT.BORDER_RADIUS.LG,
+            root: ({ theme }) => ({
+                borderRadius: theme.layout.borderRadius.lg,
                 border: `1px solid ${COLORS.DIVIDER}`,
                 backgroundColor: COLORS.BACKGROUND.PAPER,
                 boxShadow:
                     '0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04)',
-            },
+            }),
         },
     },
     MuiPaper: {
         styleOverrides: {
-            rounded: {
-                borderRadius: LAYOUT.BORDER_RADIUS.LG,
-            },
+            rounded: ({ theme }) => ({
+                borderRadius: theme.layout.borderRadius.lg,
+            }),
         },
     },
     MuiOutlinedInput: {
         styleOverrides: {
             root: {
-                borderRadius: LAYOUT.BORDER_RADIUS.MD,
                 backgroundColor: COLORS.BACKGROUND.PAPER,
                 '& .MuiOutlinedInput-notchedOutline': {
                     borderColor: COLORS.DIVIDER,
@@ -78,10 +71,10 @@ export const components: Components = {
     },
     MuiChip: {
         styleOverrides: {
-            root: {
+            root: ({ theme }) => ({
                 fontWeight: 600,
-                borderRadius: LAYOUT.BORDER_RADIUS.PILL,
-            },
+                borderRadius: theme.layout.borderRadius.pill,
+            }),
         },
     },
     MuiTab: {
@@ -95,9 +88,9 @@ export const components: Components = {
     },
     MuiDialog: {
         styleOverrides: {
-            paper: {
-                borderRadius: LAYOUT.BORDER_RADIUS.LG,
-            },
+            paper: ({ theme }) => ({
+                borderRadius: theme.layout.borderRadius.lg,
+            }),
         },
     },
 };

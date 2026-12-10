@@ -1,8 +1,8 @@
 import { DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const StyledDialogTitle = styled(DialogTitle)(() => ({
-    fontWeight: 600,
+export const StyledDialogTitle = styled(DialogTitle)(({ theme }) => ({
+    fontWeight: theme.typography.fontWeightMedium,
 }));
 
 export const StyledDialogContent = styled(DialogContent)(({ theme }) => ({

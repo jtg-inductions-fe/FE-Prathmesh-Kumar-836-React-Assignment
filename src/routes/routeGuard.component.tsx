@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router';
 
+import { ROUTES } from '@constants';
 import type { UserRole } from '@models';
-
-import { ROUTES } from './routes.constant';
 
 export interface ProtectedRouteProps {
     isAuthenticated: boolean;

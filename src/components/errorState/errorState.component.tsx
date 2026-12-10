@@ -1,6 +1,6 @@
 import { AlertTitle, Button } from '@mui/material';
 
-import { ERROR_STATE_TEXT } from './errorState.constant';
+import { ERROR_STATE_TEXT } from './errorState.constants';
 import { ErrorRoot, StyledErrorAlert } from './errorState.styles';
 import type { ErrorStateProps } from './errorState.types';
 

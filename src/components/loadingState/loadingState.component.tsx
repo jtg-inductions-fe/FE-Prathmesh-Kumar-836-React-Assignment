@@ -1,6 +1,6 @@
 import { CircularProgress, Typography } from '@mui/material';
 
-import { LOADING_STATE_TEXT } from './loadingState.constant';
+import { LOADING_STATE_TEXT } from './loadingState.constants';
 import { LoadingRoot } from './loadingState.styles';
 import type { LoadingStateProps } from './loadingState.types';
 

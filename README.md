@@ -59,21 +59,22 @@ A unified food-delivery web platform built with React, TypeScript, and Material 
 ```text
 src/
 ├── assets/         # Static fonts and media
-├── components/     # Reusable UI components (<name>/ with .component.tsx, .styles.ts, .types.ts, .constant.ts, index.ts)
-├── constant/       # Theme & application-wide constants (COLORS, LAYOUT, HTML_FONT_SIZE, SCALING_FACTOR)
+├── components/     # Reusable UI components (<name>/ with .component.tsx, .styles.ts, .types.ts, index.ts)
+├── constants/      # Shared/global app, API, route, and theme constants
 ├── containers/     # Mounted page/shell containers (<name>/ with .container.tsx, .styles.ts, .types.ts, .constant.ts, index.ts)
 ├── mocks/          # Mock application data
 ├── models/         # Shared TypeScript types and data models
 ├── routes/         # React Router v7 route definitions and role-based guards (ProtectedRoute, GuestRoute)
 ├── store/          # Redux Toolkit store, slices, hooks, and state types
-├── theme/          # MUI theme, foundations (palette, typography, breakpoints, mixins), and component overrides
+├── theme/          # MUI theme setup, foundations (palette, typography, breakpoints, mixins), and component overrides
 ├── utils/          # Shared utility functions
 └── index.tsx       # Application entry point
 ```
 
 - **Styling:** Uses MUI `styled` components in `*.styles.ts` files (no inline `sx` props).
+- **Constants:** Global constants belong in `constants/`; component-specific text and configuration stay in the component folder.
 - **Responsive Breakpoints:** `xs: 0`, `sm: 480`, `md: 1024`, `lg: 1440`, `xl: 1920`.
-- **Path Aliases:** Configured in `tsconfig.paths.json` with `baseUrl: "./src"`. Available aliases include `@assets/*`, `@components`, `@constant`, `@containers`, `@layout`, `@mocks`, `@models`, `@routes`, `@store`, `@theme`, and `@utils`.
+- **Path Aliases:** Configured in `tsconfig.paths.json`, with paths mapped into `src/`. Available aliases include `@assets/*`, `@components`, `@constants`, `@containers`, `@layout`, `@mocks`, `@models`, `@routes`, `@store`, `@theme`, and `@utils`.
 - **Implementation Status:** Route shells, role-based guards, mock Redux state, and the application shell are implemented. Page-specific functionality is still in placeholder state.
 - **Commit Convention:** `[<INITIALS>_A<num>_<2-digit>]: <Message>` (enforced by `.husky/commit-msg`).
 

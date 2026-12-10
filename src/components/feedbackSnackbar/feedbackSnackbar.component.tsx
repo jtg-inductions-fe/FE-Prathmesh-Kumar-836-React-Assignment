@@ -3,7 +3,7 @@ import { Snackbar } from '@mui/material';
 import { useAppDispatch, useAppSelector } from '@store/hooks';
 import { hideNotification } from '@store/slices';
 
-import { FEEDBACK_SNACKBAR_CONFIG } from './feedbackSnackbar.constant';
+import { FEEDBACK_SNACKBAR_CONFIG } from './feedbackSnackbar.constants';
 import { StyledFeedbackAlert } from './feedbackSnackbar.styles';
 import type { FeedbackSnackbarProps } from './feedbackSnackbar.types';
 

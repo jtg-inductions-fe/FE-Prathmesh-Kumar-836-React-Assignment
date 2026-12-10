@@ -3,20 +3,20 @@ import { NavLink } from 'react-router';
 import { AppBar, Box, Chip, IconButton, Toolbar } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { COLORS, LAYOUT } from '@constant';
+import { COLORS } from '@constants';
 
 export const StyledAppBar = styled(AppBar)(({ theme }) => ({
     backgroundColor: theme.palette.background.paper,
     color: theme.palette.text.primary,
-    borderBottom: `1px solid ${COLORS.DIVIDER}`,
+    borderBottom: `1px solid ${theme.palette.divider}`,
     boxShadow: 'none',
 }));
 
 export const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     width: '100%',
-    maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
+    maxWidth: theme.layout.MAX_CONTENT_WIDTH,
     marginInline: 'auto',
-    minHeight: LAYOUT.HEADER_HEIGHT.MOBILE,
+    minHeight: theme.layout.HEADER_HEIGHT.MOBILE,
     paddingInline: theme.spacing(4),
     display: 'flex',
     alignItems: 'center',
@@ -26,7 +26,7 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => ({
         paddingInline: theme.spacing(6),
     },
     [theme.breakpoints.up('md')]: {
-        minHeight: LAYOUT.HEADER_HEIGHT.DESKTOP,
+        minHeight: theme.layout.HEADER_HEIGHT.DESKTOP,
         paddingInline: theme.spacing(8),
     },
 }));
@@ -45,7 +45,6 @@ export const BrandLink = styled(NavLink)(({ theme }) => ({
     color: theme.palette.primary.main,
     fontWeight: 700,
     fontSize: theme.typography.pxToRem(18),
-    letterSpacing: '-0.02em',
     [theme.breakpoints.up('sm')]: {
         fontSize: theme.typography.pxToRem(20),
     },
@@ -54,7 +53,7 @@ export const BrandLink = styled(NavLink)(({ theme }) => ({
 export const BrandIconBadge = styled(Box)(({ theme }) => ({
     width: 30,
     height: 30,
-    borderRadius: LAYOUT.BORDER_RADIUS.PILL,
+    borderRadius: theme.layout.borderRadius.pill,
     backgroundColor: theme.palette.primary.main,
     color: theme.palette.primary.contrastText,
     display: 'inline-flex',
