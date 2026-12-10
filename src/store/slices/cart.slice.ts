@@ -3,6 +3,8 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 import { loadFromStorage, STORAGE_KEYS } from '@utils';
 
+import { logout } from './auth.slice';
+
 const initialState: CartState = loadFromStorage<CartState>(STORAGE_KEYS.CART, {
     restaurantId: null,
     items: [],
@@ -83,6 +85,13 @@ const cartSlice = createSlice({
         removeCoupon: (state) => {
             state.appliedCouponCode = null;
         },
+    },
+    extraReducers: (builder) => {
+        builder.addCase(logout, (state) => {
+            state.restaurantId = null;
+            state.items = [];
+            state.appliedCouponCode = null;
+        });
     },
 });
 
