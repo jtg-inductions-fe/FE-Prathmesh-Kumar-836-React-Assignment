@@ -1,16 +1,18 @@
 import type { FormEvent, ReactNode } from 'react';
+import type { Control } from 'react-hook-form';
 
-import type { UserRole } from '@slices';
+import type { LoginFormValues, SignupFormValues } from '@slices';
 
 export type AuthTab = 'login' | 'signup';
 
 export interface AuthPageProps {
     header: ReactNode;
     activeTab: AuthTab;
-    role: UserRole;
     showPassword: boolean;
+    loginControl: Control<LoginFormValues>;
+    signupControl: Control<SignupFormValues>;
     onTabChange: (tab: AuthTab) => void;
-    onRoleChange: (role: UserRole) => void;
     onTogglePassword: () => void;
-    onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+    onLoginSubmit: (event: FormEvent<HTMLFormElement>) => void;
+    onSignupSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }

@@ -1,39 +1,81 @@
-import { useState } from 'react';
+import { type FormEvent, useState } from 'react';
 
-import type { FormEvent } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import type { AuthTab } from '@components';
 import { AuthPage } from '@components';
-import type { UserRole } from '@slices';
+import {
+    type LoginFormValues,
+    loginSchema,
+    type SignupFormValues,
+    signupSchema,
+} from '@slices';
 
 import { HeaderContainer } from '../Header';
 
 /**
- * Smart authentication page container managing tab, role, and password visibility state.
+ * Smart authentication page container managing RHF + Zod forms, tab state, and password visibility.
  */
 export const AuthPageContainer = () => {
     const [activeTab, setActiveTab] = useState<AuthTab>('signup');
-    const [role, setRole] = useState<UserRole>('customer');
     const [showPassword, setShowPassword] = useState(false);
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
+    const loginForm = useForm<LoginFormValues>({
+        resolver: zodResolver(loginSchema),
+        defaultValues: {
+            email: '',
+            password: '',
+        },
+        mode: 'onTouched',
+    });
+
+    const signupForm = useForm<SignupFormValues>({
+        resolver: zodResolver(signupSchema),
+        defaultValues: {
+            role: 'customer',
+            firstName: '',
+            lastName: '',
+            email: '',
+            password: '',
+        },
+        mode: 'onTouched',
+    });
+
+    const handleTabChange = (nextTab: AuthTab) => {
+        setActiveTab(nextTab);
+        setShowPassword(false);
+        loginForm.reset();
+        signupForm.reset();
     };
 
     const handleTogglePassword = () => {
         setShowPassword((prev) => !prev);
     };
 
+    const handleLoginValid = () => {};
+
+    const handleSignupValid = () => {};
+
+    const handleLoginSubmit = (event: FormEvent<HTMLFormElement>) => {
+        void loginForm.handleSubmit(handleLoginValid)(event);
+    };
+
+    const handleSignupSubmit = (event: FormEvent<HTMLFormElement>) => {
+        void signupForm.handleSubmit(handleSignupValid)(event);
+    };
+
     return (
         <AuthPage
             header={<HeaderContainer />}
             activeTab={activeTab}
-            role={role}
             showPassword={showPassword}
-            onTabChange={setActiveTab}
-            onRoleChange={setRole}
+            loginControl={loginForm.control}
+            signupControl={signupForm.control}
+            onTabChange={handleTabChange}
             onTogglePassword={handleTogglePassword}
-            onSubmit={handleSubmit}
+            onLoginSubmit={handleLoginSubmit}
+            onSignupSubmit={handleSignupSubmit}
         />
     );
 };
