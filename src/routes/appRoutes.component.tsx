@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
 import { Typography } from '@mui/material';
 
-import { SurfaceCard } from '@components';
+import { LoadingState, SurfaceCard } from '@components';
 import { ROUTES } from '@constants';
 import { AppShell, FeedbackSnackbarContainer } from '@containers';
 import { logout, useAppDispatch, useAppSelector } from '@store';
@@ -40,100 +42,102 @@ export const AppRoutes = () => {
 
     return (
         <BrowserRouter>
-            <Routes>
-                <Route
-                    path={ROUTES.AUTH}
-                    element={
-                        <GuestRoute isAuthenticated={isAuthenticated}>
-                            <RoutePlaceholder title="Sign In / Sign Up" />
-                        </GuestRoute>
-                    }
-                />
+            <Suspense fallback={<LoadingState isFullHeight />}>
+                <Routes>
+                    <Route
+                        path={ROUTES.AUTH}
+                        element={
+                            <GuestRoute isAuthenticated={isAuthenticated}>
+                                <RoutePlaceholder title="Sign In / Sign Up" />
+                            </GuestRoute>
+                        }
+                    />
 
-                <Route
-                    element={
-                        <ProtectedRoute
-                            isAuthenticated={isAuthenticated}
-                            role={role}
-                        >
-                            <AppShell
+                    <Route
+                        element={
+                            <ProtectedRoute
+                                isAuthenticated={isAuthenticated}
                                 role={role}
-                                userName={userName}
-                                cartItemCount={cartItemCount}
-                                onLogout={handleLogout}
+                            >
+                                <AppShell
+                                    role={role}
+                                    userName={userName}
+                                    cartItemCount={cartItemCount}
+                                    onLogout={handleLogout}
+                                />
+                            </ProtectedRoute>
+                        }
+                    >
+                        <Route
+                            path={ROUTES.RESTAURANTS}
+                            element={
+                                <RoutePlaceholder title="Restaurant Discovery" />
+                            }
+                        />
+                        <Route
+                            path={ROUTES.RESTAURANT_DETAILS}
+                            element={
+                                <RoutePlaceholder title="Restaurant Details & Menu" />
+                            }
+                        />
+                        <Route
+                            path={ROUTES.ORDERS}
+                            element={<RoutePlaceholder title="Orders Portal" />}
+                        />
+                        <Route
+                            path={ROUTES.CART}
+                            element={
+                                <ProtectedRoute
+                                    isAuthenticated={isAuthenticated}
+                                    role={role}
+                                    allowedRoles={['customer']}
+                                >
+                                    <RoutePlaceholder title="Cart & Checkout" />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path={ROUTES.COUPONS}
+                            element={
+                                <ProtectedRoute
+                                    isAuthenticated={isAuthenticated}
+                                    role={role}
+                                    allowedRoles={['owner']}
+                                >
+                                    <RoutePlaceholder title="Manage Coupons" />
+                                </ProtectedRoute>
+                            }
+                        />
+                    </Route>
+
+                    <Route
+                        path={ROUTES.ROOT}
+                        element={
+                            <Navigate
+                                to={
+                                    isAuthenticated
+                                        ? ROUTES.RESTAURANTS
+                                        : ROUTES.AUTH
+                                }
+                                replace
                             />
-                        </ProtectedRoute>
-                    }
-                >
-                    <Route
-                        path={ROUTES.RESTAURANTS}
-                        element={
-                            <RoutePlaceholder title="Restaurant Discovery" />
                         }
                     />
                     <Route
-                        path={ROUTES.RESTAURANT_DETAILS}
+                        path="*"
                         element={
-                            <RoutePlaceholder title="Restaurant Details & Menu" />
+                            <Navigate
+                                to={
+                                    isAuthenticated
+                                        ? ROUTES.RESTAURANTS
+                                        : ROUTES.AUTH
+                                }
+                                replace
+                            />
                         }
                     />
-                    <Route
-                        path={ROUTES.ORDERS}
-                        element={<RoutePlaceholder title="Orders Portal" />}
-                    />
-                    <Route
-                        path={ROUTES.CART}
-                        element={
-                            <ProtectedRoute
-                                isAuthenticated={isAuthenticated}
-                                role={role}
-                                allowedRoles={['customer']}
-                            >
-                                <RoutePlaceholder title="Cart & Checkout" />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path={ROUTES.COUPONS}
-                        element={
-                            <ProtectedRoute
-                                isAuthenticated={isAuthenticated}
-                                role={role}
-                                allowedRoles={['owner']}
-                            >
-                                <RoutePlaceholder title="Manage Coupons" />
-                            </ProtectedRoute>
-                        }
-                    />
-                </Route>
-
-                <Route
-                    path={ROUTES.ROOT}
-                    element={
-                        <Navigate
-                            to={
-                                isAuthenticated
-                                    ? ROUTES.RESTAURANTS
-                                    : ROUTES.AUTH
-                            }
-                            replace
-                        />
-                    }
-                />
-                <Route
-                    path="*"
-                    element={
-                        <Navigate
-                            to={
-                                isAuthenticated
-                                    ? ROUTES.RESTAURANTS
-                                    : ROUTES.AUTH
-                            }
-                            replace
-                        />
-                    }
-                />
-            </Routes>
+                </Routes>
+            </Suspense>
             <FeedbackSnackbarContainer />
         </BrowserRouter>
     );
