@@ -1,12 +1,3 @@
-export const STORAGE_KEYS = {
-    AUTH: 'zestplate_auth',
-    RESTAURANTS: 'zestplate_restaurants',
-    MENU_ITEMS: 'zestplate_menu_items',
-    CART: 'zestplate_cart',
-    ORDERS: 'zestplate_orders',
-    COUPONS: 'zestplate_coupons',
-} as const;
-
 /**
  * Safely reads and parses JSON from localStorage with fallback.
  */

@@ -1,8 +1,9 @@
+import { STORAGE_KEYS } from '@constants';
 import { MOCK_MENU_ITEMS, MOCK_RESTAURANTS } from '@mocks';
 import type { DailyStoreHours, MenuItem, Restaurant } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { loadFromStorage, STORAGE_KEYS } from '@utils';
+import { loadFromStorage } from '@utils';
 
 export interface RestaurantsSliceState {
     restaurants: Restaurant[];

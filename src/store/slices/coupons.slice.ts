@@ -1,8 +1,9 @@
+import { STORAGE_KEYS } from '@constants';
 import { MOCK_COUPONS } from '@mocks';
 import type { Coupon } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { loadFromStorage, STORAGE_KEYS } from '@utils';
+import { loadFromStorage } from '@utils';
 
 export interface CouponsSliceState {
     coupons: Coupon[];

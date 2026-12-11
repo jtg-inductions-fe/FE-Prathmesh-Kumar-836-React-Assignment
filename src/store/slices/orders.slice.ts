@@ -1,8 +1,9 @@
+import { STORAGE_KEYS } from '@constants';
 import { MOCK_ORDERS } from '@mocks';
 import type { Order, OrderStatus } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { loadFromStorage, STORAGE_KEYS } from '@utils';
+import { loadFromStorage } from '@utils';
 
 export interface OrdersSliceState {
     orders: Order[];

@@ -1,5 +1,6 @@
+import { STORAGE_KEYS } from '@constants';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { saveToStorage, STORAGE_KEYS } from '@utils';
+import { saveToStorage } from '@utils';
 
 import {
     authReducer,

@@ -1,7 +1,8 @@
+import { STORAGE_KEYS } from '@constants';
 import type { CartState } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { loadFromStorage, STORAGE_KEYS } from '@utils';
+import { loadFromStorage } from '@utils';
 
 import { logout } from './auth.slice';
 
