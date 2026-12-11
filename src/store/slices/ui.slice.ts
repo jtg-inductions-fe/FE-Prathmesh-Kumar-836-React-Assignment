@@ -5,7 +5,7 @@ export type NotificationSeverity = 'success' | 'error' | 'warning' | 'info';
 
 export interface UiSliceState {
     notification: {
-        open: boolean;
+        isOpen: boolean;
         message: string;
         severity: NotificationSeverity;
     };
@@ -13,7 +13,7 @@ export interface UiSliceState {
 
 const initialState: UiSliceState = {
     notification: {
-        open: false,
+        isOpen: false,
         message: '',
         severity: 'info',
     },
@@ -31,13 +31,13 @@ const uiSlice = createSlice({
             }>,
         ) => {
             state.notification = {
-                open: true,
+                isOpen: true,
                 message: action.payload.message,
                 severity: action.payload.severity ?? 'info',
             };
         },
         hideNotification: (state) => {
-            state.notification.open = false;
+            state.notification.isOpen = false;
         },
     },
 });

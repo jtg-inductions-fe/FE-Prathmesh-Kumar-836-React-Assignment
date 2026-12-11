@@ -14,7 +14,6 @@ import {
     MenuItem,
 } from '@mui/material';
 
-import { NAVBAR_TEXT } from './navbar.constants';
 import {
     BrandIconBadge,
     BrandLink,
@@ -35,13 +34,14 @@ import type { NavbarProps } from './navbar.types';
  */
 export const Navbar = ({
     isOwner,
+    text,
     roleLabel,
     userName,
     userInitial,
     cartItemCount,
     navItems,
     brandPath,
-    drawerOpen,
+    isDrawerOpen,
     accountMenuAnchor,
     onOpenDrawer,
     onCloseDrawer,
@@ -57,7 +57,7 @@ export const Navbar = ({
                 <LeftGroup>
                     <MobileMenuButton
                         edge="start"
-                        aria-label={NAVBAR_TEXT.ARIA.OPEN_MENU}
+                        aria-label={text.aria.openMenu}
                         onClick={onOpenDrawer}
                     >
                         <MenuIcon />
@@ -67,11 +67,11 @@ export const Navbar = ({
                         <BrandIconBadge>
                             <RestaurantIcon fontSize="small" />
                         </BrandIconBadge>
-                        <span>{NAVBAR_TEXT.BRAND_NAME}</span>
+                        <span>{text.brandName}</span>
                     </BrandLink>
                 </LeftGroup>
 
-                <DesktopNav aria-label="Primary navigation">
+                <DesktopNav aria-label={text.aria.primaryNavigation}>
                     {navItems.map((item) => (
                         <StyledNavLink key={item.path} to={item.path}>
                             {item.label}
@@ -88,7 +88,7 @@ export const Navbar = ({
 
                     {!isOwner && (
                         <IconButton
-                            aria-label={NAVBAR_TEXT.ARIA.CART}
+                            aria-label={text.aria.cart}
                             onClick={onCartClick}
                         >
                             <Badge badgeContent={cartItemCount} color="primary">
@@ -98,7 +98,7 @@ export const Navbar = ({
                     )}
 
                     <IconButton
-                        aria-label={NAVBAR_TEXT.ARIA.ACCOUNT_MENU}
+                        aria-label={text.aria.accountMenu}
                         onClick={onOpenAccountMenu}
                         size="small"
                     >
@@ -108,13 +108,13 @@ export const Navbar = ({
             </StyledToolbar>
         </StyledAppBar>
 
-        <Drawer anchor="left" open={drawerOpen} onClose={onCloseDrawer}>
+        <Drawer anchor="left" open={isDrawerOpen} onClose={onCloseDrawer}>
             <DrawerContent>
                 <BrandLink to={brandPath} onClick={onCloseDrawer}>
                     <BrandIconBadge>
                         <RestaurantIcon fontSize="small" />
                     </BrandIconBadge>
-                    <span>{NAVBAR_TEXT.BRAND_NAME}</span>
+                    <span>{text.brandName}</span>
                 </BrandLink>
                 <Divider />
                 <List>
@@ -137,7 +137,7 @@ export const Navbar = ({
         >
             <MenuItem disabled>{userName}</MenuItem>
             <Divider />
-            <MenuItem onClick={onLogout}>{NAVBAR_TEXT.LOGOUT}</MenuItem>
+            <MenuItem onClick={onLogout}>{text.logout}</MenuItem>
         </Menu>
     </>
 );

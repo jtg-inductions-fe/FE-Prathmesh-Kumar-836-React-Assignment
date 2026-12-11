@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
-export interface EmptyStateProps {
+export type EmptyStateProps = {
     title?: string;
     description?: string;
     icon?: ReactNode;
     actionLabel?: string;
-    onAction?: () => void;
-}
+    handleAction?: () => void;
+};

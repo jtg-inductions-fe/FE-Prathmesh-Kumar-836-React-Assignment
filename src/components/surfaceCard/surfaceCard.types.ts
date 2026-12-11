@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export interface SurfaceCardProps {
+export type SurfaceCardProps = {
     children: ReactNode;
     className?: string;
-}
+};

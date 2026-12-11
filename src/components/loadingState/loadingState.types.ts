@@ -1,4 +1,4 @@
-export interface LoadingStateProps {
+export type LoadingStateProps = {
     message?: string;
-    fullHeight?: boolean;
-}
+    isFullHeight?: boolean;
+};

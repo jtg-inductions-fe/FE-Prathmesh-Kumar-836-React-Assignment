@@ -1,6 +1,6 @@
 import { CircularProgress, Typography } from '@mui/material';
 
-import { LOADING_STATE_TEXT } from './loadingState.constants';
+import { LOADING_STATE } from './loadingState.constants';
 import { LoadingRoot } from './loadingState.styles';
 import type { LoadingStateProps } from './loadingState.types';
 
@@ -8,10 +8,10 @@ import type { LoadingStateProps } from './loadingState.types';
  * Accessible loading spinner with optional status message.
  */
 export const LoadingState = ({
-    message = LOADING_STATE_TEXT.DEFAULT_MESSAGE,
-    fullHeight = false,
+    message = LOADING_STATE.DEFAULT_MESSAGE,
+    isFullHeight = false,
 }: LoadingStateProps) => (
-    <LoadingRoot fullHeight={fullHeight} role="status" aria-live="polite">
+    <LoadingRoot isFullHeight={isFullHeight} role="status" aria-live="polite">
         <CircularProgress color="primary" size={36} />
         {message && (
             <Typography variant="body2" color="text.secondary">

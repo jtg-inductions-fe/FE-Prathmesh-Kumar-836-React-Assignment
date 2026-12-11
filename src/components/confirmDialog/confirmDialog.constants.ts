@@ -1,4 +1,4 @@
-export const CONFIRM_DIALOG_TEXT = {
+export const CONFIRM_DIALOG = {
     CANCEL: 'Cancel',
     CONFIRM: 'Confirm',
 } as const;

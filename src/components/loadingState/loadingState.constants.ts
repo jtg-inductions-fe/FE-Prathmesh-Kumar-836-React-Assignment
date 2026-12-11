@@ -1,3 +1,3 @@
-export const LOADING_STATE_TEXT = {
+export const LOADING_STATE = {
     DEFAULT_MESSAGE: 'Loading...',
 } as const;

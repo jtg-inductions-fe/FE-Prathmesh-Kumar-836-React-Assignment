@@ -8,7 +8,7 @@ export const FeedbackSnackbarContainer = () => {
 
     return (
         <FeedbackSnackbar
-            open={notification.open}
+            isOpen={notification.isOpen}
             message={notification.message}
             severity={notification.severity}
             onClose={() => dispatch(hideNotification())}

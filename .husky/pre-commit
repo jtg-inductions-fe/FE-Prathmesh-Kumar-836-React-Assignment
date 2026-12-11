@@ -17,4 +17,3 @@ fi
 
 # Run pre-commit script
 npm run pre-commit
-npm run prettier

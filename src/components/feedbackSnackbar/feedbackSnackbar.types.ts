@@ -1,8 +1,8 @@
 import type { NotificationSeverity } from '@store/slices';
 
-export interface FeedbackSnackbarProps {
-    open?: boolean;
+export type FeedbackSnackbarProps = {
+    isOpen?: boolean;
     message?: string;
     severity?: NotificationSeverity;
     onClose?: () => void;
-}
+};

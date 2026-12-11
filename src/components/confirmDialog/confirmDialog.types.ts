@@ -1,10 +1,10 @@
-export interface ConfirmDialogProps {
-    open: boolean;
+export type ConfirmDialogProps = {
+    isOpen: boolean;
     title: string;
     message: string;
     confirmLabel?: string;
     cancelLabel?: string;
     isDestructive?: boolean;
-    onConfirm: () => void;
-    onCancel: () => void;
-}
+    handleConfirm: () => void;
+    handleCancel: () => void;
+};

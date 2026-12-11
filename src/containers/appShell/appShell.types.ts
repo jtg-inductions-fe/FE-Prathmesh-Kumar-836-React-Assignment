@@ -1,8 +1,8 @@
-import type { UserRole } from '@routes/routes.types';
+import type { UserRole } from '@routes';
 
-export interface AppShellProps {
+export type AppShellProps = {
     role: UserRole;
     userName: string;
     cartItemCount?: number;
     onLogout?: () => void;
-}
+};

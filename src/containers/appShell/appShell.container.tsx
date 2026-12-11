@@ -1,10 +1,10 @@
 import { Outlet } from 'react-router';
 
 import { PageContainer } from '@components';
+import { NavbarContainer } from '@containers';
 
 import { ShellRoot } from './appShell.styles';
 import type { AppShellProps } from './appShell.types';
-import { NavbarContainer } from '../navbar';
 
 /**
  * Authenticated application shell rendering the shared Navbar and main PageContainer.

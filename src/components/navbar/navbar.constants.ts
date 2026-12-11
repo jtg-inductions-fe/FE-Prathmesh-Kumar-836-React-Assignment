@@ -13,6 +13,7 @@ export const NAVBAR_TEXT = {
         COUPONS: 'Coupons',
     },
     ARIA: {
+        PRIMARY_NAVIGATION: 'Primary navigation',
         OPEN_MENU: 'Open navigation menu',
         CART: 'View cart',
         ACCOUNT_MENU: 'Account options',

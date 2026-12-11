@@ -1,27 +1,34 @@
 import { Box } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const EmptyRoot = styled(Box)(({ theme }) => ({
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    textAlign: 'center',
-    gap: theme.spacing(2),
-    padding: theme.spacing(8),
-    borderRadius: theme.layout.borderRadius.lg,
-    border: `1px dashed ${theme.palette.divider}`,
-    backgroundColor: theme.palette.background.paper,
-}));
+export const EmptyRoot = styled('div')(
+    ({ theme: { spacing, layout, palette, mixins } }) => ({
+        ...mixins.flexBox({ flexDirection: 'column' }),
+        textAlign: 'center',
+        gap: spacing(2),
+        padding: spacing(8),
+        borderRadius: layout.borderRadius.lg,
+        border: `1px dashed ${palette.divider}`,
+        backgroundColor: palette.background.paper,
+    }),
+);
 
-export const EmptyIconWrapper = styled(Box)(({ theme }) => ({
-    width: 48,
-    height: 48,
-    borderRadius: theme.layout.borderRadius.pill,
-    backgroundColor: theme.palette.background.default,
-    color: theme.palette.text.secondary,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: theme.spacing(1),
-}));
+export const EmptyIconWrapper = styled(Box)(
+    ({
+        theme: {
+            layout,
+            palette,
+            mixins,
+            spacing,
+            typography: { pxToRem },
+        },
+    }) => ({
+        ...mixins.flexBox(),
+        width: pxToRem(12),
+        height: pxToRem(12),
+        borderRadius: layout.borderRadius.pill,
+        backgroundColor: palette.background.default,
+        color: palette.text.secondary,
+        marginBottom: spacing(1),
+    }),
+);

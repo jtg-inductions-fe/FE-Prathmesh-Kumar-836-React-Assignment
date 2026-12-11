@@ -1,6 +1,6 @@
 import { Button, Dialog, DialogContentText } from '@mui/material';
 
-import { CONFIRM_DIALOG_TEXT } from './confirmDialog.constants';
+import { CONFIRM_DIALOG } from './confirmDialog.constants';
 import {
     StyledDialogActions,
     StyledDialogContent,
@@ -12,28 +12,28 @@ import type { ConfirmDialogProps } from './confirmDialog.types';
  * Reusable confirmation modal for destructive or irreversible actions.
  */
 export const ConfirmDialog = ({
-    open,
+    isOpen,
     title,
     message,
-    confirmLabel = CONFIRM_DIALOG_TEXT.CONFIRM,
-    cancelLabel = CONFIRM_DIALOG_TEXT.CANCEL,
+    confirmLabel = CONFIRM_DIALOG.CONFIRM,
+    cancelLabel = CONFIRM_DIALOG.CANCEL,
     isDestructive = false,
-    onConfirm,
-    onCancel,
+    handleConfirm,
+    handleCancel,
 }: ConfirmDialogProps) => (
-    <Dialog open={open} onClose={onCancel} maxWidth="xs" fullWidth>
+    <Dialog open={isOpen} onClose={handleCancel} maxWidth="xs" fullWidth>
         <StyledDialogTitle>{title}</StyledDialogTitle>
         <StyledDialogContent>
             <DialogContentText>{message}</DialogContentText>
         </StyledDialogContent>
         <StyledDialogActions>
-            <Button variant="outlined" color="inherit" onClick={onCancel}>
+            <Button variant="outlined" color="inherit" onClick={handleCancel}>
                 {cancelLabel}
             </Button>
             <Button
                 variant="contained"
                 color={isDestructive ? 'error' : 'primary'}
-                onClick={onConfirm}
+                onClick={handleConfirm}
             >
                 {confirmLabel}
             </Button>

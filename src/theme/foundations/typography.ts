@@ -6,7 +6,6 @@ import type {
 
 import { HTML_FONT_SIZE } from '@constants';
 
-/* Custom px to rem function */
 const typographyUtil: TypographyUtils = {
     /**
      * Converts a pixel value to rem units.

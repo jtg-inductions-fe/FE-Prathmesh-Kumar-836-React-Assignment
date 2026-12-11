@@ -8,13 +8,13 @@ import type { FeedbackSnackbarProps } from './feedbackSnackbar.types';
  * Reusable toast notification.
  */
 export const FeedbackSnackbar = ({
-    open,
+    isOpen,
     message,
     severity,
     onClose,
 }: FeedbackSnackbarProps) => (
     <Snackbar
-        open={open}
+        open={isOpen}
         autoHideDuration={FEEDBACK_SNACKBAR_CONFIG.AUTO_HIDE_DURATION_MS}
         onClose={onClose}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}

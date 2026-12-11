@@ -1,11 +1,24 @@
 import type { MouseEvent } from 'react';
 
-export interface NavItem {
+import type { UserRole } from '@models';
+export type NavItem = {
     label: string;
     path: string;
-}
+};
 
-export interface NavbarProps {
+export type NavbarText = {
+    brandName: string;
+    logout: string;
+    aria: {
+        primaryNavigation: string;
+        openMenu: string;
+        cart: string;
+        accountMenu: string;
+    };
+};
+
+export type NavbarProps = {
+    text: NavbarText;
     isOwner: boolean;
     roleLabel: string;
     userName: string;
@@ -13,7 +26,7 @@ export interface NavbarProps {
     cartItemCount: number;
     navItems: NavItem[];
     brandPath: string;
-    drawerOpen: boolean;
+    isDrawerOpen: boolean;
     accountMenuAnchor: HTMLElement | null;
     onOpenDrawer: () => void;
     onCloseDrawer: () => void;
@@ -22,4 +35,11 @@ export interface NavbarProps {
     onOpenAccountMenu: (event: MouseEvent<HTMLElement>) => void;
     onCloseAccountMenu: () => void;
     onLogout: () => void;
-}
+};
+
+export type NavbarContainerProps = {
+    role: UserRole;
+    userName: string;
+    cartItemCount?: number;
+    onLogout?: () => void;
+};
