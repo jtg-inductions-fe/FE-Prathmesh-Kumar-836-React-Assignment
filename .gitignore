@@ -5,10 +5,10 @@ yarn-debug.log*
 yarn-error.log*
 
 # Files
-.yarn
 node_modules
 dist
 .env
+*.tsbuildinfo
 
 # Editor directories and files
 !.vscode/extensions.json

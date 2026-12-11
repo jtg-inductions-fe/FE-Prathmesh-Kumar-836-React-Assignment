@@ -15,7 +15,22 @@ const lineClamp = (lines: number = 1): CSSProperties => ({
     WebkitBoxOrient: 'vertical',
     WebkitLineClamp: lines,
 });
+type FlexBoxOptions = {
+    flexDirection?: 'row' | 'column';
+    justifyContent?: 'center' | 'space-between';
+};
+
+const flexBox = ({
+    flexDirection = 'row',
+    justifyContent = 'center',
+}: FlexBoxOptions = {}): CSSProperties => ({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent,
+    flexDirection,
+});
 
 export const mixins: MixinsOptions = {
     lineClamp,
+    flexBox,
 };

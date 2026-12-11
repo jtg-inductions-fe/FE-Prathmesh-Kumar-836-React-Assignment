@@ -1,28 +1,96 @@
-import type { Components } from '@mui/material/styles';
+import type { Components, Theme } from '@mui/material/styles';
 
-// Local Font files
 import InterRegularTTF from '@assets/fonts/inter/inter-regular.ttf';
 import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
+import { COLORS, LAYOUT } from '@constants';
 
-// TODO: Add necessary font face declarations here
-const fontFaceDeclarations = `
-       @font-face {
-        font-display: swap; 
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 500;
-        src: url(${InterRegularWOFF2}) format('woff2'), 
-        url(${InterRegularTTF}) format('truetype');
-      };
-    `;
-
-export const components: Components = {
+export const components: Components<Theme> = {
     MuiCssBaseline: {
         styleOverrides: {
+            '@font-face': {
+                fontDisplay: 'swap',
+                fontFamily: 'Inter',
+                fontStyle: 'normal',
+                fontWeight: '400 700',
+                src: `url(${InterRegularWOFF2}) format('woff2'), url(${InterRegularTTF}) format('truetype')`,
+            },
             html: {
                 fontSize: '62.5%',
             },
-            fontFaceDeclarations,
+            body: {
+                backgroundColor: COLORS.BACKGROUND.DEFAULT,
+                color: COLORS.TEXT.PRIMARY,
+                margin: 0,
+            },
+        },
+    },
+    MuiButton: {
+        defaultProps: {
+            disableElevation: true,
+        },
+        styleOverrides: {
+            root: {
+                fontWeight: 600,
+                textTransform: 'none',
+            },
+            outlined: {
+                borderColor: COLORS.DIVIDER,
+            },
+        },
+    },
+    MuiCard: {
+        defaultProps: {
+            elevation: 0,
+        },
+        styleOverrides: {
+            root: {
+                borderRadius: LAYOUT.borderRadius.lg,
+                border: `1px solid ${COLORS.DIVIDER}`,
+                backgroundColor: COLORS.BACKGROUND.PAPER,
+                boxShadow:
+                    '0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04)',
+            },
+        },
+    },
+    MuiPaper: {
+        styleOverrides: {
+            rounded: {
+                borderRadius: LAYOUT.borderRadius.lg,
+            },
+        },
+    },
+    MuiOutlinedInput: {
+        styleOverrides: {
+            root: {
+                backgroundColor: COLORS.BACKGROUND.PAPER,
+                '& .MuiOutlinedInput-notchedOutline': {
+                    borderColor: COLORS.DIVIDER,
+                },
+            },
+        },
+    },
+    MuiChip: {
+        styleOverrides: {
+            root: {
+                fontWeight: 600,
+                borderRadius: LAYOUT.borderRadius.pill,
+            },
+        },
+    },
+    MuiTab: {
+        styleOverrides: {
+            root: {
+                textTransform: 'none',
+                fontWeight: 600,
+                minHeight: 44,
+            },
+        },
+    },
+    MuiDialog: {
+        styleOverrides: {
+            paper: {
+                borderRadius: LAYOUT.borderRadius.lg,
+            },
         },
     },
 };

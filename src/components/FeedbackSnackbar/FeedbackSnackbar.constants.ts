@@ -1,0 +1,3 @@
+export const FEEDBACK_SNACKBAR_CONFIG = {
+    AUTO_HIDE_DURATION_MS: 4000,
+} as const;
