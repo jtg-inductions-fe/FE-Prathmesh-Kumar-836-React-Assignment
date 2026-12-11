@@ -1,8 +1,7 @@
-import { Alert, Box } from '@mui/material';
+import { Alert, alertClasses } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const ErrorRoot = styled(Box)(({ theme: { spacing } }) => ({
-    width: '100%',
+export const ErrorRoot = styled('div')(({ theme: { spacing } }) => ({
     paddingBlock: spacing(2),
 }));
 
@@ -10,7 +9,7 @@ export const StyledErrorAlert = styled(Alert)(
     ({ theme: { layout, spacing } }) => ({
         borderRadius: layout.borderRadius.md,
         alignItems: 'center',
-        '& .MuiAlert-message': {
+        [`& .${alertClasses.message}`]: {
             flex: 1,
         },
         paddingInline: spacing(4),
