@@ -1,7 +1,9 @@
 import { Alert } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const StyledFeedbackAlert = styled(Alert)(({ theme: { layout } }) => ({
+import { LAYOUT } from '@constants';
+
+export const StyledFeedbackAlert = styled(Alert)(() => ({
     width: '100%',
-    borderRadius: layout.borderRadius.md,
+    borderRadius: LAYOUT.borderRadius.md,
 }));

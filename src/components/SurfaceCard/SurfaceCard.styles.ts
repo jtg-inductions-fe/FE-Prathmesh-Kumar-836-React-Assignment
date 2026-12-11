@@ -1,12 +1,12 @@
 import { Paper } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { COLORS } from '@constants';
+import { COLORS, LAYOUT } from '@constants';
 
 export const StyledSurfaceCard = styled(Paper)(
-    ({ theme: { spacing, palette, layout, breakpoints } }) => ({
+    ({ theme: { spacing, palette, breakpoints } }) => ({
         padding: spacing(4),
-        borderRadius: layout.borderRadius.lg,
+        borderRadius: LAYOUT.borderRadius.lg,
         border: `1px solid ${COLORS.DIVIDER}`,
         backgroundColor: palette.background.paper,
         boxShadow:

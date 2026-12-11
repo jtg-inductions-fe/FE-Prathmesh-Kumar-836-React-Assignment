@@ -23,7 +23,7 @@ export const loadFromStorage = <T>(key: string, fallback: T): T => {
 /**
  * Safely serializes and writes a value to localStorage.
  */
-export const saveToStorage = <T>(key: string, value: T): void => {
+export const saveToStorage = (key: string, value: unknown): void => {
     try {
         window.localStorage.setItem(key, JSON.stringify(value));
     } catch {

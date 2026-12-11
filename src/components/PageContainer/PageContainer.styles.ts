@@ -1,11 +1,13 @@
 import { styled } from '@mui/material/styles';
 
+import { LAYOUT } from '@constants';
+
 export const StyledPageContainer = styled('main', {
     shouldForwardProp: (prop) => prop !== 'maxContentWidth',
 })<{ maxContentWidth?: number | string }>(
-    ({ theme: { spacing, breakpoints, layout }, maxContentWidth }) => ({
+    ({ theme: { spacing, breakpoints }, maxContentWidth }) => ({
         width: '100%',
-        maxWidth: maxContentWidth ?? layout.MAX_CONTENT_WIDTH,
+        maxWidth: maxContentWidth ?? LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
         padding: `${spacing(4)} ${spacing(4)}`,
         [breakpoints.up('sm')]: {

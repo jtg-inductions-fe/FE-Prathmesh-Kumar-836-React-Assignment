@@ -2,7 +2,7 @@ import type { Components, Theme } from '@mui/material/styles';
 
 import InterRegularTTF from '@assets/fonts/inter/inter-regular.ttf';
 import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
-import { COLORS } from '@constants';
+import { COLORS, LAYOUT } from '@constants';
 
 export const components: Components<Theme> = {
     MuiCssBaseline: {
@@ -43,20 +43,20 @@ export const components: Components<Theme> = {
             elevation: 0,
         },
         styleOverrides: {
-            root: ({ theme }) => ({
-                borderRadius: theme.layout.borderRadius.lg,
+            root: {
+                borderRadius: LAYOUT.borderRadius.lg,
                 border: `1px solid ${COLORS.DIVIDER}`,
                 backgroundColor: COLORS.BACKGROUND.PAPER,
                 boxShadow:
                     '0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04)',
-            }),
+            },
         },
     },
     MuiPaper: {
         styleOverrides: {
-            rounded: ({ theme }) => ({
-                borderRadius: theme.layout.borderRadius.lg,
-            }),
+            rounded: {
+                borderRadius: LAYOUT.borderRadius.lg,
+            },
         },
     },
     MuiOutlinedInput: {
@@ -71,10 +71,10 @@ export const components: Components<Theme> = {
     },
     MuiChip: {
         styleOverrides: {
-            root: ({ theme }) => ({
+            root: {
                 fontWeight: 600,
-                borderRadius: theme.layout.borderRadius.pill,
-            }),
+                borderRadius: LAYOUT.borderRadius.pill,
+            },
         },
     },
     MuiTab: {
@@ -88,9 +88,9 @@ export const components: Components<Theme> = {
     },
     MuiDialog: {
         styleOverrides: {
-            paper: ({ theme }) => ({
-                borderRadius: theme.layout.borderRadius.lg,
-            }),
+            paper: {
+                borderRadius: LAYOUT.borderRadius.lg,
+            },
         },
     },
 };

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 import { AppBar, Chip, IconButton, Toolbar } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { COLORS } from '@constants';
+import { COLORS, LAYOUT } from '@constants';
 
 export const StyledAppBar = styled(AppBar)(({ theme: { palette } }) => ({
     backgroundColor: palette.background.paper,
@@ -12,19 +12,19 @@ export const StyledAppBar = styled(AppBar)(({ theme: { palette } }) => ({
 }));
 
 export const StyledToolbar = styled(Toolbar)(
-    ({ theme: { spacing, layout, breakpoints, mixins } }) => ({
+    ({ theme: { spacing, breakpoints, mixins } }) => ({
         ...mixins.flexBox({ justifyContent: 'space-between' }),
         width: '100%',
-        maxWidth: layout.MAX_CONTENT_WIDTH,
+        maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
-        minHeight: layout.HEADER_HEIGHT.MOBILE,
+        minHeight: LAYOUT.HEADER_HEIGHT.MOBILE,
         paddingInline: spacing(4),
         gap: spacing(3),
         [breakpoints.up('sm')]: {
             paddingInline: spacing(6),
         },
         [breakpoints.up('md')]: {
-            minHeight: layout.HEADER_HEIGHT.DESKTOP,
+            minHeight: LAYOUT.HEADER_HEIGHT.DESKTOP,
             paddingInline: spacing(8),
         },
     }),
@@ -51,10 +51,10 @@ export const BrandLink = styled(NavLink)(
 );
 
 export const BrandIconBadge = styled('span')(
-    ({ theme: { palette, layout, typography } }) => ({
+    ({ theme: { palette, typography } }) => ({
         width: typography.pxToRem(30),
         height: typography.pxToRem(30),
-        borderRadius: layout.borderRadius.pill,
+        borderRadius: LAYOUT.borderRadius.pill,
         backgroundColor: palette.primary.main,
         color: palette.primary.contrastText,
         display: 'inline-flex',

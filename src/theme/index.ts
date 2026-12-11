@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 
-import { LAYOUT, SCALING_FACTOR } from '@constants';
+import { SCALING_FACTOR } from '@constants';
 
 /* Customized MUI components themes */
 import { components } from './components';
@@ -15,7 +15,6 @@ let theme = createTheme({
     breakpoints,
     mixins,
     components,
-    layout: LAYOUT,
     typography: {
         fontFamily: 'Inter',
         ...typography.typographyUtil,
