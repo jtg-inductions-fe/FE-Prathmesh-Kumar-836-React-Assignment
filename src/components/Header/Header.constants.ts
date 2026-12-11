@@ -1,6 +1,6 @@
 import type { UserRole } from '@models';
 
-export const NAVBAR_TEXT = {
+export const HEADER_TEXT = {
     BRAND_NAME: 'ZestPlate',
     ROLE_LABELS: {
         customer: 'Customer',

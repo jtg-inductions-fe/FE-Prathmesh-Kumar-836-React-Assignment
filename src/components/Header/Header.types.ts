@@ -1,12 +1,12 @@
 import type { MouseEvent } from 'react';
 
 import type { UserRole } from '@models';
-export type NavItem = {
+export type HeaderItem = {
     label: string;
     path: string;
 };
 
-export type NavbarText = {
+export type HeaderText = {
     brandName: string;
     logout: string;
     aria: {
@@ -17,14 +17,14 @@ export type NavbarText = {
     };
 };
 
-export type NavbarProps = {
-    text: NavbarText;
+export type HeaderProps = {
+    text: HeaderText;
     isOwner: boolean;
     roleLabel: string;
     userName: string;
     userInitial: string;
     cartItemCount: number;
-    navItems: NavItem[];
+    navItems: HeaderItem[];
     brandPath: string;
     isDrawerOpen: boolean;
     accountMenuAnchor: HTMLElement | null;
@@ -37,7 +37,7 @@ export type NavbarProps = {
     onLogout: () => void;
 };
 
-export type NavbarContainerProps = {
+export type HeaderContainerProps = {
     role: UserRole;
     userName: string;
     cartItemCount?: number;

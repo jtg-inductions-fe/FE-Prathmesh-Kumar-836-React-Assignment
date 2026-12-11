@@ -3,33 +3,33 @@ import { useState } from 'react';
 import type { MouseEvent } from 'react';
 import { useNavigate } from 'react-router';
 
-import type { NavbarContainerProps, NavItem } from '@components';
-import { Navbar } from '@components';
-import { NAVBAR_TEXT } from '@components';
+import type { HeaderContainerProps, HeaderItem } from '@components';
+import { Header } from '@components';
+import { HEADER_TEXT } from '@components';
 import { ROUTES } from '@constants';
 
-export const NavbarContainer = ({
+export const HeaderContainer = ({
     role,
     userName,
     cartItemCount = 0,
     onLogout,
-}: NavbarContainerProps) => {
+}: HeaderContainerProps) => {
     const navigate = useNavigate();
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [accountMenuAnchor, setAccountMenuAnchor] =
         useState<HTMLElement | null>(null);
 
     const isOwner = role === 'owner';
-    const navItems: NavItem[] = [
+    const navItems: HeaderItem[] = [
         {
             label: isOwner
-                ? NAVBAR_TEXT.NAV_LABELS.RESTAURANTS_OWNER
-                : NAVBAR_TEXT.NAV_LABELS.RESTAURANTS_CUSTOMER,
+                ? HEADER_TEXT.NAV_LABELS.RESTAURANTS_OWNER
+                : HEADER_TEXT.NAV_LABELS.RESTAURANTS_CUSTOMER,
             path: ROUTES.RESTAURANTS,
         },
-        { label: NAVBAR_TEXT.NAV_LABELS.ORDERS, path: ROUTES.ORDERS },
+        { label: HEADER_TEXT.NAV_LABELS.ORDERS, path: ROUTES.ORDERS },
         ...(isOwner
-            ? [{ label: NAVBAR_TEXT.NAV_LABELS.COUPONS, path: ROUTES.COUPONS }]
+            ? [{ label: HEADER_TEXT.NAV_LABELS.COUPONS, path: ROUTES.COUPONS }]
             : []),
     ];
 
@@ -52,19 +52,19 @@ export const NavbarContainer = ({
     };
 
     return (
-        <Navbar
+        <Header
             text={{
-                brandName: NAVBAR_TEXT.BRAND_NAME,
-                logout: NAVBAR_TEXT.LOGOUT,
+                brandName: HEADER_TEXT.BRAND_NAME,
+                logout: HEADER_TEXT.LOGOUT,
                 aria: {
-                    primaryNavigation: NAVBAR_TEXT.ARIA.PRIMARY_NAVIGATION,
-                    openMenu: NAVBAR_TEXT.ARIA.OPEN_MENU,
-                    cart: NAVBAR_TEXT.ARIA.CART,
-                    accountMenu: NAVBAR_TEXT.ARIA.ACCOUNT_MENU,
+                    primaryNavigation: HEADER_TEXT.ARIA.PRIMARY_NAVIGATION,
+                    openMenu: HEADER_TEXT.ARIA.OPEN_MENU,
+                    cart: HEADER_TEXT.ARIA.CART,
+                    accountMenu: HEADER_TEXT.ARIA.ACCOUNT_MENU,
                 },
             }}
             isOwner={isOwner}
-            roleLabel={NAVBAR_TEXT.ROLE_LABELS[role]}
+            roleLabel={HEADER_TEXT.ROLE_LABELS[role]}
             userName={userName}
             userInitial={userName.trim().charAt(0).toUpperCase() || 'U'}
             cartItemCount={cartItemCount}

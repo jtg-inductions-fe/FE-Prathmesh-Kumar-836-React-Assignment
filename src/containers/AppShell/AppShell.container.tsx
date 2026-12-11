@@ -1,13 +1,13 @@
 import { Outlet } from 'react-router';
 
 import { PageContainer } from '@components';
-import { NavbarContainer } from '@containers';
+import { HeaderContainer } from '@containers';
 
 import { ShellRoot } from './AppShell.styles';
 import type { AppShellProps } from './AppShell.types';
 
 /**
- * Authenticated application shell rendering the shared Navbar and main PageContainer.
+ * Authenticated application shell rendering the shared Header and main PageContainer.
  */
 export const AppShell = ({
     role,
@@ -16,7 +16,7 @@ export const AppShell = ({
     onLogout,
 }: AppShellProps) => (
     <ShellRoot>
-        <NavbarContainer
+        <HeaderContainer
             role={role}
             userName={userName}
             cartItemCount={cartItemCount}

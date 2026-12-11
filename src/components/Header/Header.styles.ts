@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router';
 
-import { AppBar, Box, Chip, IconButton, Toolbar } from '@mui/material';
+import { AppBar, Chip, IconButton, Toolbar } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 import { COLORS } from '@constants';
@@ -9,7 +9,6 @@ export const StyledAppBar = styled(AppBar)(({ theme: { palette } }) => ({
     backgroundColor: palette.background.paper,
     color: palette.text.primary,
     borderBottom: `1px solid ${palette.divider}`,
-    boxShadow: 'none',
 }));
 
 export const StyledToolbar = styled(Toolbar)(
@@ -31,7 +30,7 @@ export const StyledToolbar = styled(Toolbar)(
     }),
 );
 
-export const LeftGroup = styled(Box)(({ theme: { spacing, mixins } }) => ({
+export const LeftGroup = styled('div')(({ theme: { spacing, mixins } }) => ({
     ...mixins.flexBox(),
     gap: spacing(2),
 }));
@@ -51,7 +50,7 @@ export const BrandLink = styled(NavLink)(
     }),
 );
 
-export const BrandIconBadge = styled(Box)(
+export const BrandIconBadge = styled('span')(
     ({ theme: { palette, layout, typography } }) => ({
         width: typography.pxToRem(30),
         height: typography.pxToRem(30),
@@ -99,10 +98,9 @@ export const StyledNavLink = styled(NavLink)(
     }),
 );
 
-export const RightGroup = styled(Box)(
-    ({ theme: { spacing, breakpoints } }) => ({
-        display: 'flex',
-        alignItems: 'center',
+export const RightGroup = styled('div')(
+    ({ theme: { spacing, breakpoints, mixins } }) => ({
+        ...mixins.flexBox(),
         gap: spacing(2),
         [breakpoints.up('sm')]: {
             gap: spacing(3),
@@ -112,7 +110,6 @@ export const RightGroup = styled(Box)(
 
 export const MobileMenuButton = styled(IconButton)(
     ({ theme: { breakpoints } }) => ({
-        display: 'inline-flex',
         [breakpoints.up('sm')]: {
             display: 'none',
         },
@@ -132,12 +129,12 @@ export const RoleChip = styled(Chip, {
     },
 }));
 
-export const DrawerContent = styled(Box)(
-    ({ theme: { spacing, typography } }) => ({
+export const DrawerContent = styled('div')(
+    ({ theme: { spacing, typography, mixins } }) => ({
+        ...mixins.flexBox({ flexDirection: 'column' }),
+        alignItems: 'stretch',
         width: typography.pxToRem(260),
         padding: spacing(4),
-        display: 'flex',
-        flexDirection: 'column',
         gap: spacing(2),
     }),
 );

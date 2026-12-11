@@ -9,12 +9,12 @@ export { FEEDBACK_SNACKBAR_CONFIG, FeedbackSnackbar } from './FeedbackSnackbar';
 export type { LoadingStateProps } from './LoadingState';
 export { LOADING_STATE, LoadingState } from './LoadingState';
 export type {
-    NavItem,
-    NavbarText,
-    NavbarProps,
-    NavbarContainerProps,
-} from './Navbar';
-export { Navbar, NAVBAR_TEXT } from './Navbar';
+    HeaderItem,
+    HeaderText,
+    HeaderProps,
+    HeaderContainerProps,
+} from './Header';
+export { Header, HEADER_TEXT } from './Header';
 export type { PageContainerProps } from './PageContainer';
 export { PageContainer } from './PageContainer';
 export type { SurfaceCardProps } from './SurfaceCard';
