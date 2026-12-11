@@ -1,11 +1,13 @@
-import { Button, Dialog, DialogContentText } from '@mui/material';
+import {
+    Button,
+    Dialog,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+} from '@mui/material';
 
 import { CONFIRM_DIALOG } from './ConfirmDialog.constants';
-import {
-    StyledDialogActions,
-    StyledDialogContent,
-    StyledDialogTitle,
-} from './ConfirmDialog.styles';
+import { StyledDialogActions } from './ConfirmDialog.styles';
 import type { ConfirmDialogProps } from './ConfirmDialog.types';
 
 /**
@@ -22,10 +24,16 @@ export const ConfirmDialog = ({
     handleCancel,
 }: ConfirmDialogProps) => (
     <Dialog open={isOpen} onClose={handleCancel} maxWidth="xs" fullWidth>
-        <StyledDialogTitle>{title}</StyledDialogTitle>
-        <StyledDialogContent>
+        <DialogTitle
+            sx={{
+                fontWeight: (theme) => theme.typography.fontWeightMedium,
+            }}
+        >
+            {title}
+        </DialogTitle>
+        <DialogContent sx={{ pt: 1 }}>
             <DialogContentText>{message}</DialogContentText>
-        </StyledDialogContent>
+        </DialogContent>
         <StyledDialogActions>
             <Button variant="outlined" color="inherit" onClick={handleCancel}>
                 {cancelLabel}

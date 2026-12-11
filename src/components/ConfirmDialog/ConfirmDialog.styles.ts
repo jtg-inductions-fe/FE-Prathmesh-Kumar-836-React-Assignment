@@ -1,17 +1,5 @@
-import { DialogActions, DialogContent, DialogTitle } from '@mui/material';
+import { DialogActions } from '@mui/material';
 import { styled } from '@mui/material/styles';
-
-export const StyledDialogTitle = styled(DialogTitle)(
-    ({ theme: { typography } }) => ({
-        fontWeight: typography.fontWeightMedium,
-    }),
-);
-
-export const StyledDialogContent = styled(DialogContent)(
-    ({ theme: { spacing } }) => ({
-        paddingTop: spacing(1),
-    }),
-);
 
 export const StyledDialogActions = styled(DialogActions)(
     ({ theme: { spacing } }) => ({
