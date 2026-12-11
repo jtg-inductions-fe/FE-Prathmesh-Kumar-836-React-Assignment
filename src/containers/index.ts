@@ -1,5 +1,5 @@
-export type { AppShellProps } from './appShell';
-export { AppShell } from './appShell';
-export { FeedbackSnackbarContainer } from './feedbackSnackbar';
-export type { NavbarContainerProps } from './navbar';
-export { NavbarContainer } from './navbar';
+export type { AppShellProps } from './AppShell';
+export { AppShell } from './AppShell';
+export { FeedbackSnackbarContainer } from './FeedbackSnackbar';
+export type { NavbarContainerProps } from './Navbar';
+export { NavbarContainer } from './Navbar';

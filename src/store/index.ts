@@ -59,3 +59,7 @@ store.subscribe(() => {
 
     prevState = nextState;
 });
+
+export { useAppDispatch, useAppSelector } from './hooks';
+export { hideNotification, logout } from './slices';
+export type { NotificationSeverity } from './slices';

@@ -5,8 +5,7 @@ import { Typography } from '@mui/material';
 import { SurfaceCard } from '@components';
 import { ROUTES } from '@constants';
 import { AppShell, FeedbackSnackbarContainer } from '@containers';
-import { useAppDispatch, useAppSelector } from '@store/hooks';
-import { logout } from '@store/slices';
+import { logout, useAppDispatch, useAppSelector } from '@store';
 
 import { GuestRoute, ProtectedRoute } from './routeGuard.component';
 
