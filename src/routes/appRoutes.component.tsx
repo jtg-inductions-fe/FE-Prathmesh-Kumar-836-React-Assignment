@@ -1,12 +1,18 @@
 import { Suspense } from 'react';
 
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import {
+    createBrowserRouter,
+    Navigate,
+    Outlet,
+    RouterProvider,
+} from 'react-router';
 
 import { Typography } from '@mui/material';
 
 import { LoadingState, SurfaceCard } from '@components';
 import { ROUTES } from '@constants';
 import { AppShell, FeedbackSnackbarContainer } from '@containers';
+import type { UserRole } from '@models';
 import { logout, useAppDispatch, useAppSelector } from '@store';
 
 import { GuestRoute, ProtectedRoute } from './routeGuard.component';
@@ -19,10 +25,17 @@ const RoutePlaceholder = ({ title }: { title: string }) => (
     </SurfaceCard>
 );
 
-/**
- * Top-level React Router v7 configuration for ZestPlate, wired to Redux auth and cart state.
- */
-export const AppRoutes = () => {
+const AuthRoute = () => {
+    const { isAuthenticated } = useAppSelector((state) => state.auth);
+
+    return (
+        <GuestRoute isAuthenticated={isAuthenticated}>
+            <RoutePlaceholder title="Sign In / Sign Up" />
+        </GuestRoute>
+    );
+};
+
+const ProtectedAppRoute = () => {
     const dispatch = useAppDispatch();
     const { isAuthenticated, currentUser } = useAppSelector(
         (state) => state.auth,
@@ -41,104 +54,103 @@ export const AppRoutes = () => {
     };
 
     return (
-        <BrowserRouter>
-            <Suspense fallback={<LoadingState isFullHeight />}>
-                <Routes>
-                    <Route
-                        path={ROUTES.AUTH}
-                        element={
-                            <GuestRoute isAuthenticated={isAuthenticated}>
-                                <RoutePlaceholder title="Sign In / Sign Up" />
-                            </GuestRoute>
-                        }
-                    />
-
-                    <Route
-                        element={
-                            <ProtectedRoute
-                                isAuthenticated={isAuthenticated}
-                                role={role}
-                            >
-                                <AppShell
-                                    role={role}
-                                    userName={userName}
-                                    cartItemCount={cartItemCount}
-                                    onLogout={handleLogout}
-                                />
-                            </ProtectedRoute>
-                        }
-                    >
-                        <Route
-                            path={ROUTES.RESTAURANTS}
-                            element={
-                                <RoutePlaceholder title="Restaurant Discovery" />
-                            }
-                        />
-                        <Route
-                            path={ROUTES.RESTAURANT_DETAILS}
-                            element={
-                                <RoutePlaceholder title="Restaurant Details & Menu" />
-                            }
-                        />
-                        <Route
-                            path={ROUTES.ORDERS}
-                            element={<RoutePlaceholder title="Orders Portal" />}
-                        />
-                        <Route
-                            path={ROUTES.CART}
-                            element={
-                                <ProtectedRoute
-                                    isAuthenticated={isAuthenticated}
-                                    role={role}
-                                    allowedRoles={['customer']}
-                                >
-                                    <RoutePlaceholder title="Cart & Checkout" />
-                                </ProtectedRoute>
-                            }
-                        />
-                        <Route
-                            path={ROUTES.COUPONS}
-                            element={
-                                <ProtectedRoute
-                                    isAuthenticated={isAuthenticated}
-                                    role={role}
-                                    allowedRoles={['owner']}
-                                >
-                                    <RoutePlaceholder title="Manage Coupons" />
-                                </ProtectedRoute>
-                            }
-                        />
-                    </Route>
-
-                    <Route
-                        path={ROUTES.ROOT}
-                        element={
-                            <Navigate
-                                to={
-                                    isAuthenticated
-                                        ? ROUTES.RESTAURANTS
-                                        : ROUTES.AUTH
-                                }
-                                replace
-                            />
-                        }
-                    />
-                    <Route
-                        path="*"
-                        element={
-                            <Navigate
-                                to={
-                                    isAuthenticated
-                                        ? ROUTES.RESTAURANTS
-                                        : ROUTES.AUTH
-                                }
-                                replace
-                            />
-                        }
-                    />
-                </Routes>
-            </Suspense>
-            <FeedbackSnackbarContainer />
-        </BrowserRouter>
+        <ProtectedRoute isAuthenticated={isAuthenticated} role={role}>
+            <AppShell
+                role={role}
+                userName={userName}
+                cartItemCount={cartItemCount}
+                onLogout={handleLogout}
+            />
+        </ProtectedRoute>
     );
 };
+
+const RoleProtectedRoute = ({ allowedRoles }: { allowedRoles: UserRole[] }) => {
+    const { isAuthenticated, currentUser } = useAppSelector(
+        (state) => state.auth,
+    );
+    const role = currentUser?.role ?? 'customer';
+
+    return (
+        <ProtectedRoute
+            isAuthenticated={isAuthenticated}
+            role={role}
+            allowedRoles={allowedRoles}
+        >
+            <Outlet />
+        </ProtectedRoute>
+    );
+};
+
+const HomeRedirect = () => {
+    const { isAuthenticated } = useAppSelector((state) => state.auth);
+
+    return (
+        <Navigate
+            to={isAuthenticated ? ROUTES.RESTAURANTS : ROUTES.AUTH}
+            replace
+        />
+    );
+};
+
+const router = createBrowserRouter([
+    {
+        path: ROUTES.AUTH,
+        element: <AuthRoute />,
+    },
+    {
+        element: <ProtectedAppRoute />,
+        children: [
+            {
+                path: ROUTES.RESTAURANTS,
+                element: <RoutePlaceholder title="Restaurant Discovery" />,
+            },
+            {
+                path: ROUTES.RESTAURANT_DETAILS,
+                element: <RoutePlaceholder title="Restaurant Details & Menu" />,
+            },
+            {
+                path: ROUTES.ORDERS,
+                element: <RoutePlaceholder title="Orders Portal" />,
+            },
+            {
+                element: <RoleProtectedRoute allowedRoles={['customer']} />,
+                children: [
+                    {
+                        path: ROUTES.CART,
+                        element: <RoutePlaceholder title="Cart & Checkout" />,
+                    },
+                ],
+            },
+            {
+                element: <RoleProtectedRoute allowedRoles={['owner']} />,
+                children: [
+                    {
+                        path: ROUTES.COUPONS,
+                        element: <RoutePlaceholder title="Manage Coupons" />,
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        path: ROUTES.ROOT,
+        element: <HomeRedirect />,
+    },
+    {
+        path: '*',
+        element: <HomeRedirect />,
+    },
+]);
+
+/**
+ * Top-level React Router v7 data-router configuration for ZestPlate.
+ */
+export const AppRoutes = () => (
+    <>
+        <Suspense fallback={<LoadingState isFullHeight />}>
+            <RouterProvider router={router} />
+        </Suspense>
+        <FeedbackSnackbarContainer />
+    </>
+);
