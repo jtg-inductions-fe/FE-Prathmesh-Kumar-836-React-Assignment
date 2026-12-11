@@ -1,12 +1,8 @@
+import { Controller } from 'react-hook-form';
+
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import {
-    Button,
-    IconButton,
-    InputAdornment,
-    Tabs,
-    TextField,
-} from '@mui/material';
+import { Button, IconButton, InputAdornment, Tabs } from '@mui/material';
 
 import { AUTH_PAGE } from './AuthPage.constants';
 import {
@@ -20,22 +16,37 @@ import {
     AuthSplitCard,
 } from './AuthPage.styles';
 import type { AuthPageProps, AuthTab } from './AuthPage.types';
+import { FormTextField } from '../FormTextField';
 import { RoleSelector } from '../RoleSelector';
 
 /**
- * Presentational layout for Login and Sign Up with responsive split card and role selection.
+ * Presentational layout for Login and Sign Up with RHF-controlled fields and role selection.
  */
 export const AuthPage = ({
     header,
     activeTab,
-    role,
     showPassword,
+    loginControl,
+    signupControl,
     onTabChange,
-    onRoleChange,
     onTogglePassword,
-    onSubmit,
+    onLoginSubmit,
+    onSignupSubmit,
 }: AuthPageProps) => {
     const isSignup = activeTab === 'signup';
+    const passwordType = showPassword ? 'text' : 'password';
+
+    const passwordEndAdornment = (
+        <InputAdornment position="end">
+            <IconButton
+                aria-label={AUTH_PAGE.ARIA.TOGGLE_PASSWORD}
+                onClick={onTogglePassword}
+                edge="end"
+            >
+                {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+            </IconButton>
+        </InputAdornment>
+    );
 
     return (
         <AuthPageRoot>
@@ -68,73 +79,102 @@ export const AuthPage = ({
                             />
                         </Tabs>
 
-                        <AuthForm onSubmit={onSubmit}>
-                            {isSignup && (
-                                <RoleSelector
-                                    value={role}
-                                    onChange={onRoleChange}
+                        {isSignup ? (
+                            <AuthForm noValidate onSubmit={onSignupSubmit}>
+                                <Controller
+                                    name="role"
+                                    control={signupControl}
+                                    render={({ field }) => (
+                                        <RoleSelector
+                                            value={field.value}
+                                            onChange={field.onChange}
+                                        />
+                                    )}
                                 />
-                            )}
 
-                            {isSignup && (
-                                <TextField
+                                <FormTextField
+                                    name="firstName"
+                                    control={signupControl}
                                     label={AUTH_PAGE.FIELDS.FIRST_NAME}
+                                    autoComplete="given-name"
                                     fullWidth
                                 />
-                            )}
 
-                            {isSignup && (
-                                <TextField
+                                <FormTextField
+                                    name="lastName"
+                                    control={signupControl}
                                     label={AUTH_PAGE.FIELDS.LAST_NAME}
+                                    autoComplete="family-name"
                                     fullWidth
                                 />
-                            )}
 
-                            <TextField
-                                label={AUTH_PAGE.FIELDS.EMAIL}
-                                type="email"
-                                fullWidth
-                            />
+                                <FormTextField
+                                    name="email"
+                                    control={signupControl}
+                                    label={AUTH_PAGE.FIELDS.EMAIL}
+                                    type="email"
+                                    autoComplete="email"
+                                    fullWidth
+                                />
 
-                            <TextField
-                                label={AUTH_PAGE.FIELDS.PASSWORD}
-                                type={showPassword ? 'text' : 'password'}
-                                fullWidth
-                                slotProps={{
-                                    input: {
-                                        endAdornment: (
-                                            <InputAdornment position="end">
-                                                <IconButton
-                                                    aria-label={
-                                                        AUTH_PAGE.ARIA
-                                                            .TOGGLE_PASSWORD
-                                                    }
-                                                    onClick={onTogglePassword}
-                                                    edge="end"
-                                                >
-                                                    {showPassword ? (
-                                                        <VisibilityOffIcon />
-                                                    ) : (
-                                                        <VisibilityIcon />
-                                                    )}
-                                                </IconButton>
-                                            </InputAdornment>
-                                        ),
-                                    },
-                                }}
-                            />
+                                <FormTextField
+                                    name="password"
+                                    control={signupControl}
+                                    label={AUTH_PAGE.FIELDS.PASSWORD}
+                                    type={passwordType}
+                                    autoComplete="new-password"
+                                    fullWidth
+                                    slotProps={{
+                                        input: {
+                                            endAdornment: passwordEndAdornment,
+                                        },
+                                    }}
+                                />
 
-                            <Button
-                                type="submit"
-                                variant="contained"
-                                size="large"
-                                fullWidth
-                            >
-                                {isSignup
-                                    ? AUTH_PAGE.SUBMIT.SIGNUP
-                                    : AUTH_PAGE.SUBMIT.LOGIN}
-                            </Button>
-                        </AuthForm>
+                                <Button
+                                    type="submit"
+                                    variant="contained"
+                                    size="large"
+                                    fullWidth
+                                >
+                                    {AUTH_PAGE.SUBMIT.SIGNUP}
+                                </Button>
+                            </AuthForm>
+                        ) : (
+                            <AuthForm noValidate onSubmit={onLoginSubmit}>
+                                <FormTextField
+                                    name="email"
+                                    control={loginControl}
+                                    label={AUTH_PAGE.FIELDS.EMAIL}
+                                    type="email"
+                                    autoComplete="email"
+                                    fullWidth
+                                />
+
+                                <FormTextField
+                                    name="password"
+                                    control={loginControl}
+                                    label={AUTH_PAGE.FIELDS.PASSWORD}
+                                    type={passwordType}
+                                    autoComplete="current-password"
+                                    fullWidth
+                                    slotProps={{
+                                        input: {
+                                            endAdornment: passwordEndAdornment,
+                                        },
+                                    }}
+                                />
+
+                                <Button
+                                    type="submit"
+                                    variant="contained"
+                                    size="large"
+                                    fullWidth
+                                >
+                                    {AUTH_PAGE.SUBMIT.LOGIN}
+                                </Button>
+                            </AuthForm>
+                        )}
                     </AuthFormPanel>
                 </AuthSplitCard>
             </AuthMain>
