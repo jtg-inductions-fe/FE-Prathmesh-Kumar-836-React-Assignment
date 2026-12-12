@@ -1,9 +1,8 @@
-import { Box } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const EmptyRoot = styled('div')(
+export const StyledEmptyRoot = styled('div')(
     ({ theme: { spacing, palette, mixins } }) => ({
         ...mixins.flexBox({ flexDirection: 'column' }),
         textAlign: 'center',
@@ -15,7 +14,7 @@ export const EmptyRoot = styled('div')(
     }),
 );
 
-export const EmptyIconWrapper = styled(Box)(
+export const StyledEmptyIconWrapper = styled('div')(
     ({
         theme: {
             palette,

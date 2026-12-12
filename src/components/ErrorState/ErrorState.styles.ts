@@ -3,13 +3,10 @@ import { styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const ErrorRoot = styled('div')(({ theme: { spacing } }) => ({
-    paddingBlock: spacing(2),
-}));
-
 export const StyledErrorAlert = styled(Alert)(({ theme: { spacing } }) => ({
     borderRadius: LAYOUT.borderRadius.md,
     alignItems: 'center',
+    marginBlock: spacing(2),
     [`& .${alertClasses.message}`]: {
         flex: 1,
     },

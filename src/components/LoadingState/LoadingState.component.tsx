@@ -1,7 +1,7 @@
 import { CircularProgress, Typography } from '@mui/material';
 
 import { LOADING_STATE } from './LoadingState.constants';
-import { LoadingRoot } from './LoadingState.styles';
+import { StyledLoadingRoot } from './LoadingState.styles';
 import type { LoadingStateProps } from './LoadingState.types';
 
 /**
@@ -11,7 +11,11 @@ export const LoadingState = ({
     message = LOADING_STATE.DEFAULT_MESSAGE,
     isFullHeight = false,
 }: LoadingStateProps) => (
-    <LoadingRoot isFullHeight={isFullHeight} role="status" aria-live="polite">
+    <StyledLoadingRoot
+        isFullHeight={isFullHeight}
+        role="status"
+        aria-live="polite"
+    >
         <CircularProgress
             color="primary"
             size={36}
@@ -22,5 +26,5 @@ export const LoadingState = ({
                 {message}
             </Typography>
         )}
-    </LoadingRoot>
+    </StyledLoadingRoot>
 );

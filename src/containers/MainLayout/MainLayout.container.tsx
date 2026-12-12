@@ -1,16 +1,16 @@
 import { Outlet } from 'react-router';
 
-import { PageContainer } from '@components';
+import { Box, Container } from '@mui/material';
+
+import { LAYOUT } from '@constants';
 import { HeaderContainer } from '@containers';
 import { logout } from '@features';
 import { useAppDispatch, useAppSelector } from '@store';
 
-import { StyledAppShell } from './AppShell.styles';
-
 /**
- * Authenticated application shell rendering the shared Header and main PageContainer.
+ * Authenticated main layout rendering the shared Header and responsive main content container.
  */
-export const AppShell = () => {
+export const MainLayoutContainer = () => {
     const dispatch = useAppDispatch();
     const { currentUser } = useAppSelector((state) => state.auth);
     const cartItems = useAppSelector((state) => state.cart.items);
@@ -27,16 +27,30 @@ export const AppShell = () => {
     };
 
     return (
-        <StyledAppShell>
+        <Box
+            sx={{
+                minHeight: '100vh',
+                display: 'flex',
+                flexDirection: 'column',
+            }}
+        >
             <HeaderContainer
                 role={role}
                 userName={userName}
                 cartItemCount={cartItemCount}
                 onLogout={handleLogout}
             />
-            <PageContainer>
+            <Container
+                component="main"
+                maxWidth={false}
+                sx={{
+                    maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
+                    py: { xs: 4, sm: 5, md: 6 },
+                    px: { xs: 4, sm: 6, md: 8 },
+                }}
+            >
                 <Outlet />
-            </PageContainer>
-        </StyledAppShell>
+            </Container>
+        </Box>
     );
 };

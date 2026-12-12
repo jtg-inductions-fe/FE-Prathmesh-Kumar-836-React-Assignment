@@ -2,7 +2,7 @@ import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import { Button, Typography } from '@mui/material';
 
 import { EMPTY_STATE } from './EmptyState.constants';
-import { EmptyIconWrapper, EmptyRoot } from './EmptyState.styles';
+import { StyledEmptyIconWrapper, StyledEmptyRoot } from './EmptyState.styles';
 import type { EmptyStateProps } from './EmptyState.types';
 
 /**
@@ -15,10 +15,10 @@ export const EmptyState = ({
     actionLabel,
     handleAction,
 }: EmptyStateProps) => (
-    <EmptyRoot>
-        <EmptyIconWrapper>
+    <StyledEmptyRoot>
+        <StyledEmptyIconWrapper>
             {icon ?? <InboxOutlinedIcon fontSize="medium" />}
-        </EmptyIconWrapper>
+        </StyledEmptyIconWrapper>
         <Typography variant="h4" component="h2">
             {title}
         </Typography>
@@ -32,5 +32,5 @@ export const EmptyState = ({
                 {actionLabel}
             </Button>
         )}
-    </EmptyRoot>
+    </StyledEmptyRoot>
 );

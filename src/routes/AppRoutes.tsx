@@ -2,21 +2,23 @@ import { Suspense } from 'react';
 
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 
-import { Typography } from '@mui/material';
+import { Card, CardContent, Typography } from '@mui/material';
 
-import { LoadingState, SurfaceCard } from '@components';
+import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
-import { AppShell, FeedbackSnackbarContainer } from '@containers';
+import { FeedbackSnackbarContainer, MainLayoutContainer } from '@containers';
 import { useAppSelector } from '@store';
 
 import { RouteGuard } from './RouteGuard';
 
 const RoutePlaceholder = ({ title }: { title: string }) => (
-    <SurfaceCard>
-        <Typography variant="h2" component="h1">
-            {title}
-        </Typography>
-    </SurfaceCard>
+    <Card>
+        <CardContent sx={{ p: { xs: 4, md: 6 } }}>
+            <Typography variant="h2" component="h1">
+                {title}
+            </Typography>
+        </CardContent>
+    </Card>
 );
 
 const HomeRedirect = () => {
@@ -43,7 +45,7 @@ const router = createBrowserRouter([
     {
         element: (
             <RouteGuard>
-                <AppShell />
+                <MainLayoutContainer />
             </RouteGuard>
         ),
         children: [
@@ -52,7 +54,7 @@ const router = createBrowserRouter([
                 element: <RoutePlaceholder title="Restaurant Discovery" />,
             },
             {
-                path: ROUTES.RESTAURANT_DETAILS,
+                path: ROUTES.RESTAURANT_DETAILS(),
                 element: <RoutePlaceholder title="Restaurant Details & Menu" />,
             },
             {

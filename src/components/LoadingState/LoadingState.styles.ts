@@ -1,7 +1,6 @@
-import { Box } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const LoadingRoot = styled(Box, {
+export const StyledLoadingRoot = styled('div', {
     shouldForwardProp: (prop) => prop !== 'isFullHeight',
 })<{ isFullHeight?: boolean }>(
     ({ theme: { spacing, mixins }, isFullHeight }) => ({
