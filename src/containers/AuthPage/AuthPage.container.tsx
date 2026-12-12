@@ -5,11 +5,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import type { AuthTab } from '@components';
 import { AuthPage } from '@components';
+import { useAppDispatch, useAppSelector } from '@hooks';
 import {
+    type AuthUser,
     type LoginFormValues,
     loginSchema,
+    loginSuccess,
+    showNotification,
     type SignupFormValues,
     signupSchema,
+    signupSuccess,
 } from '@slices';
 
 import { HeaderContainer } from '../Header';
@@ -18,6 +23,9 @@ import { HeaderContainer } from '../Header';
  * Smart authentication page container managing RHF + Zod forms, tab state, and password visibility.
  */
 export const AuthPageContainer = () => {
+    const dispatch = useAppDispatch();
+    const { users } = useAppSelector((state) => state.auth);
+
     const [activeTab, setActiveTab] = useState<AuthTab>('signup');
     const [showPassword, setShowPassword] = useState(false);
 
@@ -53,9 +61,72 @@ export const AuthPageContainer = () => {
         setShowPassword((prev) => !prev);
     };
 
-    const handleLoginValid = () => {};
+    const handleLoginValid = (values: LoginFormValues) => {
+        const normalizedEmail = values.email.trim().toLowerCase();
+        const existingUser = users.find(
+            (user) => user.email.toLowerCase() === normalizedEmail,
+        );
 
-    const handleSignupValid = () => {};
+        if (!existingUser) {
+            loginForm.setError('email', {
+                type: 'manual',
+                message:
+                    'No account found with this email. Please sign up first.',
+            });
+            dispatch(
+                showNotification({
+                    message: 'Account not found. Please sign up first.',
+                    severity: 'error',
+                }),
+            );
+            return;
+        }
+
+        dispatch(loginSuccess(existingUser));
+        dispatch(
+            showNotification({
+                message: `Welcome back, ${existingUser.name}!`,
+                severity: 'success',
+            }),
+        );
+    };
+
+    const handleSignupValid = (values: SignupFormValues) => {
+        const normalizedEmail = values.email.trim().toLowerCase();
+        const emailExists = users.some(
+            (user) => user.email.toLowerCase() === normalizedEmail,
+        );
+
+        if (emailExists) {
+            signupForm.setError('email', {
+                type: 'manual',
+                message: 'An account with this email already exists',
+            });
+            dispatch(
+                showNotification({
+                    message: 'Email is already registered. Try logging in.',
+                    severity: 'error',
+                }),
+            );
+            return;
+        }
+
+        const newUser: AuthUser = {
+            id: crypto.randomUUID(),
+            name: `${values.firstName.trim()} ${values.lastName.trim()}`,
+            email: normalizedEmail,
+            role: values.role,
+            createdAt: new Date().toISOString(),
+        };
+
+        dispatch(signupSuccess(newUser));
+        dispatch(
+            showNotification({
+                message: `Account created! Welcome, ${newUser.name}.`,
+                severity: 'success',
+            }),
+        );
+    };
 
     const handleLoginSubmit = (event: FormEvent<HTMLFormElement>) => {
         void loginForm.handleSubmit(handleLoginValid)(event);
