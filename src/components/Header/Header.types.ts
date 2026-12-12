@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 
-import type { UserRole } from '@models';
+import type { UserRole } from '@features';
 export type HeaderItem = {
     label: string;
     path: string;

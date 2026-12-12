@@ -35,9 +35,3 @@ export interface Order {
 export interface OrdersSliceState {
     orders: Order[];
 }
-
-export interface UpdateOrderStatusPayload {
-    orderId: string;
-    status: OrderStatus;
-    updatedAt: string;
-}

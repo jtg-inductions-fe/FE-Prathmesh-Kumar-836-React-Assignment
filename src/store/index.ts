@@ -1,15 +1,15 @@
 import { STORAGE_KEYS } from '@constants';
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { saveToStorage } from '@utils';
-
 import {
     authReducer,
     cartReducer,
     couponsReducer,
     ordersReducer,
     restaurantsReducer,
-    uiReducer,
-} from './slices';
+} from '@features';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { saveToStorage } from '@utils';
+
+import { uiReducer } from './ui.slice';
 
 const rootReducer = combineReducers({
     auth: authReducer,
@@ -62,5 +62,10 @@ store.subscribe(() => {
 });
 
 export { useAppDispatch, useAppSelector } from './hooks';
-export { hideNotification, logout } from './slices';
-export type { NotificationSeverity } from '@models';
+export type {
+    NotificationSeverity,
+    ShowNotificationPayload,
+    UiNotificationState,
+    UiSliceState,
+} from './store.types';
+export { hideNotification, showNotification } from './ui.slice';

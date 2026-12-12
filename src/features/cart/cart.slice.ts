@@ -1,9 +1,9 @@
 import { STORAGE_KEYS } from '@constants';
-import type { CartState } from '@models';
 import { createSlice } from '@reduxjs/toolkit';
 import { isRecord, loadFromStorage } from '@utils';
 
-import { logout } from './auth.slice';
+import type { CartState } from './cart.types';
+import { logout } from '../auth';
 
 const isValidCartState = (value: unknown): value is CartState =>
     isRecord(value) &&

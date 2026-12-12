@@ -1,8 +1,5 @@
-export { AppRoutes } from './appRoutes.component';
-export type {
-    GuestRouteProps,
-    ProtectedRouteProps,
-} from './routeGuard.component';
-export { GuestRoute, ProtectedRoute } from './routeGuard.component';
+export { AppRoutes } from './AppRoutes';
+export type { RouteGuardProps } from './RouteGuard';
+export { RouteGuard } from './RouteGuard';
 export { ROUTES } from '@constants';
 export type { AuthSession, UserRole } from './routes.types';

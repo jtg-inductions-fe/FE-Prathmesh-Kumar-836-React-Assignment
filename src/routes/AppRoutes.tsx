@@ -1,21 +1,15 @@
 import { Suspense } from 'react';
 
-import {
-    createBrowserRouter,
-    Navigate,
-    Outlet,
-    RouterProvider,
-} from 'react-router';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
 
 import { Typography } from '@mui/material';
 
 import { LoadingState, SurfaceCard } from '@components';
 import { ROUTES } from '@constants';
 import { AppShell, FeedbackSnackbarContainer } from '@containers';
-import type { UserRole } from '@models';
-import { logout, useAppDispatch, useAppSelector } from '@store';
+import { useAppSelector } from '@store';
 
-import { GuestRoute, ProtectedRoute } from './routeGuard.component';
+import { RouteGuard } from './RouteGuard';
 
 const RoutePlaceholder = ({ title }: { title: string }) => (
     <SurfaceCard>
@@ -24,63 +18,6 @@ const RoutePlaceholder = ({ title }: { title: string }) => (
         </Typography>
     </SurfaceCard>
 );
-
-const AuthRoute = () => {
-    const { isAuthenticated } = useAppSelector((state) => state.auth);
-
-    return (
-        <GuestRoute isAuthenticated={isAuthenticated}>
-            <RoutePlaceholder title="Sign In / Sign Up" />
-        </GuestRoute>
-    );
-};
-
-const ProtectedAppRoute = () => {
-    const dispatch = useAppDispatch();
-    const { isAuthenticated, currentUser } = useAppSelector(
-        (state) => state.auth,
-    );
-    const cartItems = useAppSelector((state) => state.cart.items);
-
-    const role = currentUser?.role ?? 'customer';
-    const userName = currentUser?.name ?? '';
-    const cartItemCount = cartItems.reduce(
-        (sum, item) => sum + item.quantity,
-        0,
-    );
-
-    const handleLogout = () => {
-        dispatch(logout());
-    };
-
-    return (
-        <ProtectedRoute isAuthenticated={isAuthenticated} role={role}>
-            <AppShell
-                role={role}
-                userName={userName}
-                cartItemCount={cartItemCount}
-                onLogout={handleLogout}
-            />
-        </ProtectedRoute>
-    );
-};
-
-const RoleProtectedRoute = ({ allowedRoles }: { allowedRoles: UserRole[] }) => {
-    const { isAuthenticated, currentUser } = useAppSelector(
-        (state) => state.auth,
-    );
-    const role = currentUser?.role ?? 'customer';
-
-    return (
-        <ProtectedRoute
-            isAuthenticated={isAuthenticated}
-            role={role}
-            allowedRoles={allowedRoles}
-        >
-            <Outlet />
-        </ProtectedRoute>
-    );
-};
 
 const HomeRedirect = () => {
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -95,11 +32,20 @@ const HomeRedirect = () => {
 
 const router = createBrowserRouter([
     {
-        path: ROUTES.AUTH,
-        element: <AuthRoute />,
+        element: <RouteGuard requireAuth={false} />,
+        children: [
+            {
+                path: ROUTES.AUTH,
+                element: <RoutePlaceholder title="Sign In / Sign Up" />,
+            },
+        ],
     },
     {
-        element: <ProtectedAppRoute />,
+        element: (
+            <RouteGuard>
+                <AppShell />
+            </RouteGuard>
+        ),
         children: [
             {
                 path: ROUTES.RESTAURANTS,
@@ -114,7 +60,7 @@ const router = createBrowserRouter([
                 element: <RoutePlaceholder title="Orders Portal" />,
             },
             {
-                element: <RoleProtectedRoute allowedRoles={['customer']} />,
+                element: <RouteGuard allowedRoles={['customer']} />,
                 children: [
                     {
                         path: ROUTES.CART,
@@ -123,7 +69,7 @@ const router = createBrowserRouter([
                 ],
             },
             {
-                element: <RoleProtectedRoute allowedRoles={['owner']} />,
+                element: <RouteGuard allowedRoles={['owner']} />,
                 children: [
                     {
                         path: ROUTES.COUPONS,

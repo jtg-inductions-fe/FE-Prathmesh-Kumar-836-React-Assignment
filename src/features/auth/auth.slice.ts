@@ -1,9 +1,9 @@
 import { STORAGE_KEYS } from '@constants';
-import { MOCK_USERS } from '@mocks';
-import type { AuthSliceState, AuthUser, User } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 import { isRecord, loadFromStorage } from '@utils';
+
+import type { AuthSliceState, AuthUser, User } from './auth.types';
 
 const isValidUserRole = (role: unknown): boolean =>
     role === 'customer' || role === 'owner';
@@ -33,7 +33,7 @@ const isValidAuthState = (value: unknown): value is AuthSliceState =>
 const initialState: AuthSliceState = loadFromStorage<AuthSliceState>(
     STORAGE_KEYS.AUTH,
     {
-        users: MOCK_USERS,
+        users: [],
         currentUser: null,
         isAuthenticated: false,
     },

@@ -1,8 +1,8 @@
 import { STORAGE_KEYS } from '@constants';
-import { MOCK_COUPONS } from '@mocks';
-import type { Coupon, CouponsSliceState } from '@models';
 import { createSlice } from '@reduxjs/toolkit';
 import { isRecord, loadFromStorage } from '@utils';
+
+import type { Coupon, CouponsSliceState } from './coupons.types';
 
 const isValidCouponList = (value: unknown): value is Coupon[] =>
     Array.isArray(value) &&
@@ -20,7 +20,7 @@ const isValidCouponList = (value: unknown): value is Coupon[] =>
 const initialState: CouponsSliceState = {
     coupons: loadFromStorage<Coupon[]>(
         STORAGE_KEYS.COUPONS,
-        MOCK_COUPONS,
+        [],
         isValidCouponList,
     ),
 };
