@@ -7,6 +7,7 @@ export const FeedbackSnackbarContainer = () => {
 
     return (
         <FeedbackSnackbar
+            notificationKey={notification.id}
             isOpen={notification.isOpen}
             message={notification.message}
             severity={notification.severity}

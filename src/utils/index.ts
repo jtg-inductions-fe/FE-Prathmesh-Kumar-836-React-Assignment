@@ -1,4 +1,5 @@
 export {
+    isRecord,
     loadFromStorage,
     removeFromStorage,
     saveToStorage,

@@ -8,12 +8,14 @@ import type { FeedbackSnackbarProps } from './FeedbackSnackbar.types';
  * Reusable toast notification.
  */
 export const FeedbackSnackbar = ({
+    notificationKey,
     isOpen,
     message,
-    severity,
+    severity = 'info',
     onClose,
 }: FeedbackSnackbarProps) => (
     <Snackbar
+        key={notificationKey}
         open={isOpen}
         autoHideDuration={FEEDBACK_SNACKBAR_CONFIG.AUTO_HIDE_DURATION_MS}
         onClose={onClose}
@@ -22,6 +24,11 @@ export const FeedbackSnackbar = ({
         <StyledFeedbackAlert
             onClose={onClose}
             severity={severity}
+            role={
+                severity === 'error' || severity === 'warning'
+                    ? 'alert'
+                    : 'status'
+            }
             variant="filled"
         >
             {message}

@@ -3,21 +3,49 @@ import { MOCK_MENU_ITEMS, MOCK_RESTAURANTS } from '@mocks';
 import type { DailyStoreHours, MenuItem, Restaurant } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { loadFromStorage } from '@utils';
+import { isRecord, loadFromStorage } from '@utils';
 
 export interface RestaurantsSliceState {
     restaurants: Restaurant[];
     menuItems: MenuItem[];
 }
 
+const isValidRestaurantList = (value: unknown): value is Restaurant[] =>
+    Array.isArray(value) &&
+    value.every(
+        (restaurant) =>
+            isRecord(restaurant) &&
+            typeof restaurant.id === 'string' &&
+            typeof restaurant.ownerId === 'string' &&
+            typeof restaurant.name === 'string' &&
+            Array.isArray(restaurant.cuisines) &&
+            Array.isArray(restaurant.storeHours),
+    );
+
+const isValidMenuItemList = (value: unknown): value is MenuItem[] =>
+    Array.isArray(value) &&
+    value.every(
+        (item) =>
+            isRecord(item) &&
+            typeof item.id === 'string' &&
+            typeof item.restaurantId === 'string' &&
+            typeof item.name === 'string' &&
+            typeof item.price === 'number' &&
+            Number.isFinite(item.price) &&
+            typeof item.stock === 'number' &&
+            Number.isFinite(item.stock),
+    );
+
 const initialState: RestaurantsSliceState = {
     restaurants: loadFromStorage<Restaurant[]>(
         STORAGE_KEYS.RESTAURANTS,
         MOCK_RESTAURANTS,
+        isValidRestaurantList,
     ),
     menuItems: loadFromStorage<MenuItem[]>(
         STORAGE_KEYS.MENU_ITEMS,
         MOCK_MENU_ITEMS,
+        isValidMenuItemList,
     ),
 };
 

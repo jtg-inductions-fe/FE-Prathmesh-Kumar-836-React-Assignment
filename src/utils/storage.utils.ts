@@ -1,11 +1,34 @@
 /**
- * Safely reads and parses JSON from localStorage with fallback.
+ * Runtime type guard for plain object records.
  */
-export const loadFromStorage = <T>(key: string, fallback: T): T => {
+export const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/**
+ * Safely reads, parses, and optionally validates JSON from localStorage with fallback.
+ */
+export const loadFromStorage = <T>(
+    key: string,
+    fallback: T,
+    isValid?: (value: unknown) => value is T,
+): T => {
     try {
         const raw = window.localStorage.getItem(key);
         if (!raw) return fallback;
-        return JSON.parse(raw) as T;
+        const parsed: unknown = JSON.parse(raw);
+
+        if (isValid) {
+            return isValid(parsed) ? parsed : fallback;
+        }
+
+        if (Array.isArray(fallback) && !Array.isArray(parsed)) {
+            return fallback;
+        }
+        if (isRecord(fallback) && !isRecord(parsed)) {
+            return fallback;
+        }
+
+        return parsed as T;
     } catch {
         return fallback;
     }

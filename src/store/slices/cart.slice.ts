@@ -2,15 +2,34 @@ import { STORAGE_KEYS } from '@constants';
 import type { CartState } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { loadFromStorage } from '@utils';
+import { isRecord, loadFromStorage } from '@utils';
 
 import { logout } from './auth.slice';
 
-const initialState: CartState = loadFromStorage<CartState>(STORAGE_KEYS.CART, {
-    restaurantId: null,
-    items: [],
-    appliedCouponCode: null,
-});
+const isValidCartState = (value: unknown): value is CartState =>
+    isRecord(value) &&
+    (value.restaurantId === null || typeof value.restaurantId === 'string') &&
+    Array.isArray(value.items) &&
+    value.items.every(
+        (item) =>
+            isRecord(item) &&
+            typeof item.menuItemId === 'string' &&
+            typeof item.quantity === 'number' &&
+            Number.isFinite(item.quantity) &&
+            item.quantity > 0,
+    ) &&
+    (value.appliedCouponCode === null ||
+        typeof value.appliedCouponCode === 'string');
+
+const initialState: CartState = loadFromStorage<CartState>(
+    STORAGE_KEYS.CART,
+    {
+        restaurantId: null,
+        items: [],
+        appliedCouponCode: null,
+    },
+    isValidCartState,
+);
 
 const cartSlice = createSlice({
     name: 'cart',

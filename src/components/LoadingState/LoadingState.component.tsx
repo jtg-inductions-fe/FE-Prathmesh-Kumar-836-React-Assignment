@@ -12,7 +12,11 @@ export const LoadingState = ({
     isFullHeight = false,
 }: LoadingStateProps) => (
     <LoadingRoot isFullHeight={isFullHeight} role="status" aria-live="polite">
-        <CircularProgress color="primary" size={36} />
+        <CircularProgress
+            color="primary"
+            size={36}
+            aria-label={message || LOADING_STATE.DEFAULT_MESSAGE}
+        />
         {message && (
             <Typography variant="body2" color="text.secondary">
                 {message}
