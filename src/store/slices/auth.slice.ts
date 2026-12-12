@@ -1,15 +1,9 @@
 import { STORAGE_KEYS } from '@constants';
 import { MOCK_USERS } from '@mocks';
-import type { AuthUser, User } from '@models';
+import type { AuthSliceState, AuthUser, User } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 import { isRecord, loadFromStorage } from '@utils';
-
-export interface AuthSliceState {
-    users: User[];
-    currentUser: AuthUser | null;
-    isAuthenticated: boolean;
-}
 
 const isValidUserRole = (role: unknown): boolean =>
     role === 'customer' || role === 'owner';

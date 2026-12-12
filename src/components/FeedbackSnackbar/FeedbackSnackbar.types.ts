@@ -1,4 +1,4 @@
-import type { NotificationSeverity } from '@store';
+import type { NotificationSeverity } from '@models';
 
 export type FeedbackSnackbarProps = {
     notificationKey?: number | string;

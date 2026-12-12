@@ -1,16 +1,6 @@
+import type { ShowNotificationPayload, UiSliceState } from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-
-export type NotificationSeverity = 'success' | 'error' | 'warning' | 'info';
-
-export interface UiSliceState {
-    notification: {
-        id: number;
-        isOpen: boolean;
-        message: string;
-        severity: NotificationSeverity;
-    };
-}
 
 const initialState: UiSliceState = {
     notification: {
@@ -27,10 +17,7 @@ const uiSlice = createSlice({
     reducers: {
         showNotification: (
             state,
-            action: PayloadAction<{
-                message: string;
-                severity?: NotificationSeverity;
-            }>,
+            action: PayloadAction<ShowNotificationPayload>,
         ) => {
             state.notification = {
                 id: state.notification.id + 1,

@@ -1,14 +1,16 @@
 import { STORAGE_KEYS } from '@constants';
 import { MOCK_MENU_ITEMS, MOCK_RESTAURANTS } from '@mocks';
-import type { DailyStoreHours, MenuItem, Restaurant } from '@models';
+import type {
+    DecrementMenuItemStockPayload,
+    MenuItem,
+    Restaurant,
+    RestaurantsSliceState,
+    UpdateMenuItemStockPayload,
+    UpdateStoreHoursPayload,
+} from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 import { isRecord, loadFromStorage } from '@utils';
-
-export interface RestaurantsSliceState {
-    restaurants: Restaurant[];
-    menuItems: MenuItem[];
-}
 
 const isValidRestaurantList = (value: unknown): value is Restaurant[] =>
     Array.isArray(value) &&
@@ -74,10 +76,7 @@ const restaurantsSlice = createSlice({
         },
         updateStoreHours: (
             state,
-            action: PayloadAction<{
-                restaurantId: string;
-                storeHours: DailyStoreHours[];
-            }>,
+            action: PayloadAction<UpdateStoreHoursPayload>,
         ) => {
             const target = state.restaurants.find(
                 (r) => r.id === action.payload.restaurantId,
@@ -104,7 +103,7 @@ const restaurantsSlice = createSlice({
         },
         updateMenuItemStock: (
             state,
-            action: PayloadAction<{ menuItemId: string; stock: number }>,
+            action: PayloadAction<UpdateMenuItemStockPayload>,
         ) => {
             const target = state.menuItems.find(
                 (item) => item.id === action.payload.menuItemId,
@@ -115,7 +114,7 @@ const restaurantsSlice = createSlice({
         },
         decrementMenuItemStock: (
             state,
-            action: PayloadAction<{ menuItemId: string; quantity: number }>,
+            action: PayloadAction<DecrementMenuItemStockPayload>,
         ) => {
             const target = state.menuItems.find(
                 (item) => item.id === action.payload.menuItemId,

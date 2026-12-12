@@ -10,3 +10,9 @@ export interface User {
 }
 
 export type AuthUser = Omit<User, 'password'>;
+
+export interface AuthSliceState {
+    users: User[];
+    currentUser: AuthUser | null;
+    isAuthenticated: boolean;
+}

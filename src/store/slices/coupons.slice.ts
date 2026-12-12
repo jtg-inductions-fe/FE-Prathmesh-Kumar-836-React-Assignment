@@ -1,12 +1,8 @@
 import { STORAGE_KEYS } from '@constants';
 import { MOCK_COUPONS } from '@mocks';
-import type { Coupon } from '@models';
+import type { Coupon, CouponsSliceState } from '@models';
 import { createSlice } from '@reduxjs/toolkit';
 import { isRecord, loadFromStorage } from '@utils';
-
-export interface CouponsSliceState {
-    coupons: Coupon[];
-}
 
 const isValidCouponList = (value: unknown): value is Coupon[] =>
     Array.isArray(value) &&

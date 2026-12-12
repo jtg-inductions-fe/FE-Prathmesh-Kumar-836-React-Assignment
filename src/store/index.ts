@@ -63,4 +63,4 @@ store.subscribe(() => {
 
 export { useAppDispatch, useAppSelector } from './hooks';
 export { hideNotification, logout } from './slices';
-export type { NotificationSeverity } from './slices';
+export type { NotificationSeverity } from '@models';

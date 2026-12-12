@@ -1,13 +1,13 @@
 import { STORAGE_KEYS } from '@constants';
 import { MOCK_ORDERS } from '@mocks';
-import type { Order, OrderStatus } from '@models';
+import type {
+    Order,
+    OrdersSliceState,
+    UpdateOrderStatusPayload,
+} from '@models';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 import { isRecord, loadFromStorage } from '@utils';
-
-export interface OrdersSliceState {
-    orders: Order[];
-}
 
 const isValidOrderList = (value: unknown): value is Order[] =>
     Array.isArray(value) &&
@@ -40,11 +40,7 @@ const ordersSlice = createSlice({
         },
         updateOrderStatus: (
             state,
-            action: PayloadAction<{
-                orderId: string;
-                status: OrderStatus;
-                updatedAt: string;
-            }>,
+            action: PayloadAction<UpdateOrderStatusPayload>,
         ) => {
             const target = state.orders.find(
                 (o) => o.id === action.payload.orderId,

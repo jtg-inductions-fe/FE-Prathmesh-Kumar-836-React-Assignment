@@ -1,3 +1,5 @@
+import type { MenuItem } from './menuItem.model';
+
 export type DietaryType = 'veg' | 'non-veg' | 'both';
 
 export type DayOfWeek =
@@ -29,4 +31,24 @@ export interface Restaurant {
     isOpen: boolean;
     storeHours: DailyStoreHours[];
     createdAt: string;
+}
+
+export interface RestaurantsSliceState {
+    restaurants: Restaurant[];
+    menuItems: MenuItem[];
+}
+
+export interface UpdateStoreHoursPayload {
+    restaurantId: string;
+    storeHours: DailyStoreHours[];
+}
+
+export interface UpdateMenuItemStockPayload {
+    menuItemId: string;
+    stock: number;
+}
+
+export interface DecrementMenuItemStockPayload {
+    menuItemId: string;
+    quantity: number;
 }

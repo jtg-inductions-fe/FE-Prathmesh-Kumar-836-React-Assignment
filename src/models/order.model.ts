@@ -31,3 +31,13 @@ export interface Order {
     createdAt: string;
     updatedAt: string;
 }
+
+export interface OrdersSliceState {
+    orders: Order[];
+}
+
+export interface UpdateOrderStatusPayload {
+    orderId: string;
+    status: OrderStatus;
+    updatedAt: string;
+}

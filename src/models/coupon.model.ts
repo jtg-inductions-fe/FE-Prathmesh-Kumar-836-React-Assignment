@@ -6,3 +6,7 @@ export interface Coupon {
     isActive: boolean;
     createdAt: string;
 }
+
+export interface CouponsSliceState {
+    coupons: Coupon[];
+}
