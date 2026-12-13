@@ -1,3 +1,7 @@
+import { useId, useRef } from 'react';
+
+import type { KeyboardEvent } from 'react';
+
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import RadioButtonCheckedIcon from '@mui/icons-material/RadioButtonChecked';
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
@@ -20,41 +24,79 @@ export const RoleSelector = ({
     value,
     onChange,
     heading = ROLE_SELECTOR.HEADING,
-}: RoleSelectorProps) => (
-    <RoleSelectorRoot role="radiogroup" aria-label={heading}>
-        <Typography variant="subtitle2">{heading}</Typography>
-        <RoleGrid>
-            {ROLE_SELECTOR.OPTIONS.map((option) => {
-                const isSelected = value === option.value;
-                return (
-                    <RoleCardButton
-                        key={option.value}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        selected={isSelected}
-                        onClick={() => onChange(option.value)}
-                    >
-                        {isSelected ? (
-                            <RadioButtonCheckedIcon
-                                color="primary"
-                                fontSize="small"
-                            />
-                        ) : (
-                            <RadioButtonUncheckedIcon
-                                color="action"
-                                fontSize="small"
-                            />
-                        )}
-                        <RoleLabel variant="body2">{option.label}</RoleLabel>
-                        {isSelected && (
-                            <SelectedBadge aria-hidden="true">
-                                <CheckCircleIcon fontSize="small" />
-                            </SelectedBadge>
-                        )}
-                    </RoleCardButton>
-                );
-            })}
-        </RoleGrid>
-    </RoleSelectorRoot>
-);
+}: RoleSelectorProps) => {
+    const headingId = useId();
+    const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+    const options = ROLE_SELECTOR.OPTIONS;
+
+    const handleOptionKeyDown = (
+        event: KeyboardEvent<HTMLButtonElement>,
+        index: number,
+    ) => {
+        let nextIndex: number | null = null;
+
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+            nextIndex = (index + 1) % options.length;
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+            nextIndex = (index - 1 + options.length) % options.length;
+        }
+
+        if (nextIndex === null) {
+            return;
+        }
+
+        event.preventDefault();
+        onChange(options[nextIndex].value);
+        optionRefs.current[nextIndex]?.focus();
+    };
+
+    return (
+        <RoleSelectorRoot role="radiogroup" aria-labelledby={headingId}>
+            <Typography id={headingId} variant="subtitle2">
+                {heading}
+            </Typography>
+            <RoleGrid>
+                {options.map((option, index) => {
+                    const isSelected = value === option.value;
+                    return (
+                        <RoleCardButton
+                            key={option.value}
+                            ref={(element) => {
+                                optionRefs.current[index] = element;
+                            }}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            tabIndex={isSelected ? 0 : -1}
+                            selected={isSelected}
+                            onClick={() => onChange(option.value)}
+                            onKeyDown={(event) =>
+                                handleOptionKeyDown(event, index)
+                            }
+                        >
+                            {isSelected ? (
+                                <RadioButtonCheckedIcon
+                                    color="primary"
+                                    fontSize="small"
+                                />
+                            ) : (
+                                <RadioButtonUncheckedIcon
+                                    color="action"
+                                    fontSize="small"
+                                />
+                            )}
+                            <RoleLabel variant="body2">
+                                {option.label}
+                            </RoleLabel>
+                            {isSelected && (
+                                <SelectedBadge aria-hidden="true">
+                                    <CheckCircleIcon fontSize="small" />
+                                </SelectedBadge>
+                            )}
+                        </RoleCardButton>
+                    );
+                })}
+            </RoleGrid>
+        </RoleSelectorRoot>
+    );
+};

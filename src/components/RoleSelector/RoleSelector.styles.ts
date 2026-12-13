@@ -47,6 +47,10 @@ export const RoleCardButton = styled('button', {
                 ? palette.primary.main
                 : palette.text.secondary,
         },
+        '&:focus-visible': {
+            outline: `2px solid ${palette.primary.main}`,
+            outlineOffset: 2,
+        },
         [breakpoints.up('sm')]: {
             flexDirection: 'column',
             justifyContent: 'center',
