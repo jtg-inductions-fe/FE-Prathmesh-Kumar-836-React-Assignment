@@ -11,12 +11,15 @@ import {
     type LoginFormValues,
     loginSchema,
     loginSuccess,
+    saveUserCredential,
     showNotification,
     type SignupFormValues,
     signupSchema,
     signupSuccess,
+    verifyUserCredential,
 } from '@slices';
 
+import { AUTH_MESSAGES } from './AuthPage.constants';
 import { HeaderContainer } from '../Header';
 
 /**
@@ -61,7 +64,7 @@ export const AuthPageContainer = () => {
         setShowPassword((prev) => !prev);
     };
 
-    const handleLoginValid = (values: LoginFormValues) => {
+    const handleLoginValid = async (values: LoginFormValues) => {
         const normalizedEmail = values.email.trim().toLowerCase();
         const existingUser = users.find(
             (user) => user.email.toLowerCase() === normalizedEmail,
@@ -70,12 +73,30 @@ export const AuthPageContainer = () => {
         if (!existingUser) {
             loginForm.setError('email', {
                 type: 'manual',
-                message:
-                    'No account found with this email. Please sign up first.',
+                message: AUTH_MESSAGES.LOGIN.ACCOUNT_NOT_FOUND_FIELD,
             });
             dispatch(
                 showNotification({
-                    message: 'Account not found. Please sign up first.',
+                    message: AUTH_MESSAGES.LOGIN.ACCOUNT_NOT_FOUND_TOAST,
+                    severity: 'error',
+                }),
+            );
+            return;
+        }
+
+        const isPasswordValid = await verifyUserCredential(
+            normalizedEmail,
+            values.password,
+        );
+
+        if (!isPasswordValid) {
+            loginForm.setError('password', {
+                type: 'manual',
+                message: AUTH_MESSAGES.LOGIN.INVALID_PASSWORD_FIELD,
+            });
+            dispatch(
+                showNotification({
+                    message: AUTH_MESSAGES.LOGIN.INVALID_PASSWORD_TOAST,
                     severity: 'error',
                 }),
             );
@@ -85,13 +106,13 @@ export const AuthPageContainer = () => {
         dispatch(loginSuccess(existingUser));
         dispatch(
             showNotification({
-                message: `Welcome back, ${existingUser.name}!`,
+                message: AUTH_MESSAGES.LOGIN.SUCCESS(existingUser.name),
                 severity: 'success',
             }),
         );
     };
 
-    const handleSignupValid = (values: SignupFormValues) => {
+    const handleSignupValid = async (values: SignupFormValues) => {
         const normalizedEmail = values.email.trim().toLowerCase();
         const emailExists = users.some(
             (user) => user.email.toLowerCase() === normalizedEmail,
@@ -100,11 +121,11 @@ export const AuthPageContainer = () => {
         if (emailExists) {
             signupForm.setError('email', {
                 type: 'manual',
-                message: 'An account with this email already exists',
+                message: AUTH_MESSAGES.SIGNUP.EMAIL_EXISTS_FIELD,
             });
             dispatch(
                 showNotification({
-                    message: 'Email is already registered. Try logging in.',
+                    message: AUTH_MESSAGES.SIGNUP.EMAIL_EXISTS_TOAST,
                     severity: 'error',
                 }),
             );
@@ -119,10 +140,11 @@ export const AuthPageContainer = () => {
             createdAt: new Date().toISOString(),
         };
 
+        await saveUserCredential(normalizedEmail, values.password);
         dispatch(signupSuccess(newUser));
         dispatch(
             showNotification({
-                message: `Account created! Welcome, ${newUser.name}.`,
+                message: AUTH_MESSAGES.SIGNUP.SUCCESS(newUser.name),
                 severity: 'success',
             }),
         );
