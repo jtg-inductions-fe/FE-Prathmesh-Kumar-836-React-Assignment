@@ -60,6 +60,17 @@ export const AuthHeroTitle = styled(Typography)(
     }),
 );
 
+export const AuthMobileTitle = styled(Typography)(
+    ({ theme: { palette, typography, breakpoints } }) => ({
+        color: palette.text.primary,
+        fontWeight: typography.fontWeightBold,
+        lineHeight: 1.25,
+        [breakpoints.up('md')]: {
+            display: 'none',
+        },
+    }),
+);
+
 export const AuthFormPanel = styled('div')(
     ({ theme: { spacing, breakpoints } }) => ({
         padding: spacing(5),

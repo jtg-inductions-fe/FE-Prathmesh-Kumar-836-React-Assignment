@@ -11,8 +11,10 @@ export {
     loginSchema,
     loginSuccess,
     logout,
+    saveUserCredential,
     signupSchema,
     signupSuccess,
+    verifyUserCredential,
 } from './auth';
 export type { CartItem, CartState } from './cart';
 export { cartReducer } from './cart';
