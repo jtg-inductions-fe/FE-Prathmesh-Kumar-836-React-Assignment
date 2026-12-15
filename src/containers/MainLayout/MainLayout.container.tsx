@@ -31,11 +31,10 @@ export const MainLayoutContainer = () => {
 
     return (
         <Box
-            sx={{
+            sx={({ mixins }) => ({
+                ...mixins.flexColumn(),
                 minHeight: '100vh',
-                display: 'flex',
-                flexDirection: 'column',
-            }}
+            })}
         >
             <HeaderContainer
                 isAuthenticated={isAuthenticated}

@@ -1,9 +1,10 @@
 export declare module '@mui/material/styles/createMixins' {
     interface Mixins {
-        lineClamp: (lines: number) => CSSProperties;
-        flexBox: (options?: {
-            flexDirection?: 'row' | 'column';
-            justifyContent?: 'center' | 'space-between';
-        }) => CSSProperties;
+        lineClamp: (lines?: number) => CSSProperties;
+        flexCenter: () => CSSProperties;
+        flexColumn: () => CSSProperties;
+        flexAlignCenter: () => CSSProperties;
+        flexBetween: () => CSSProperties;
+        formControl: () => CSSProperties;
     }
 }

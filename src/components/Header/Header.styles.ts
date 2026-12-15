@@ -21,7 +21,7 @@ export const StyledAppBar = styled(AppBar)(({ theme: { palette } }) => ({
 
 export const StyledToolbar = styled(Toolbar)(
     ({ theme: { spacing, breakpoints, mixins } }) => ({
-        ...mixins.flexBox({ justifyContent: 'space-between' }),
+        ...mixins.flexBetween(),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
@@ -63,15 +63,11 @@ export const StyledMobileMenuButton = styled(IconButton)(
 export const StyledBrandLink = styled(NavLink)(
     ({ theme: { spacing, typography, palette, breakpoints } }) => ({
         display: 'inline-flex',
-        alignItems: 'center',
         gap: spacing(2),
         textDecoration: 'none',
         color: palette.primary.main,
         fontWeight: typography.fontWeightBold,
-        fontSize: typography.pxToRem(18),
-        [breakpoints.up('sm')]: {
-            fontSize: typography.pxToRem(20),
-        },
+        fontSize: typography.pxToRem(20),
     }),
 );
 
