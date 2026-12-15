@@ -23,17 +23,14 @@ export const StyledAuthSplitCard = styled(Paper)(
     ({ theme: { palette, typography, breakpoints } }) => ({
         width: '100%',
         maxWidth: typography.pxToRem(460),
-        minHeight: typography.pxToRem(675),
         overflow: 'hidden',
         borderRadius: LAYOUT.borderRadius.lg,
         border: `1px solid ${palette.divider}`,
         boxShadow: `0 8px 24px ${alpha(palette.secondary.dark, 0.08)}, 0 2px 6px ${alpha(palette.secondary.dark, 0.04)}`,
         display: 'grid',
         gridTemplateColumns: '1fr',
-        [breakpoints.up('sm')]: {
-            minHeight: typography.pxToRem(620),
-        },
         [breakpoints.up('md')]: {
+            minHeight: typography.pxToRem(620),
             maxWidth: typography.pxToRem(920),
             gridTemplateColumns: '1.05fr 1fr',
         },
