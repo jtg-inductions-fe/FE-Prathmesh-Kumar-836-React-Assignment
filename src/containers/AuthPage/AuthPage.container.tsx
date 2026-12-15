@@ -16,6 +16,7 @@ import {
 } from '@features';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { showNotification, useAppDispatch, useAppSelector } from '@store';
+import { getFirstWord } from '@utils';
 
 import { AUTH_MESSAGES } from './AuthPage.constants';
 import { HeaderContainer } from '../Header';
@@ -104,7 +105,9 @@ export const AuthPageContainer = () => {
         dispatch(loginSuccess(existingUser));
         dispatch(
             showNotification({
-                message: AUTH_MESSAGES.LOGIN.SUCCESS(existingUser.name),
+                message: AUTH_MESSAGES.LOGIN.SUCCESS(
+                    getFirstWord(existingUser.name),
+                ),
                 severity: 'success',
             }),
         );
@@ -142,7 +145,9 @@ export const AuthPageContainer = () => {
         dispatch(signupSuccess(newUser));
         dispatch(
             showNotification({
-                message: AUTH_MESSAGES.SIGNUP.SUCCESS(newUser.name),
+                message: AUTH_MESSAGES.SIGNUP.SUCCESS(
+                    getFirstWord(newUser.name),
+                ),
                 severity: 'success',
             }),
         );

@@ -15,6 +15,7 @@ import {
 
 import { Header, type HeaderItem } from '@components';
 import { ROUTES } from '@constants';
+import { getFirstWord } from '@utils';
 
 import { HEADER_TEXT } from './Header.constants';
 import type { HeaderContainerProps } from './Header.types';
