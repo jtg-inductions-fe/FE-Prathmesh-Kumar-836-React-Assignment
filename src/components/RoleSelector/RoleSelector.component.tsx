@@ -9,11 +9,11 @@ import { Typography } from '@mui/material';
 
 import { ROLE_SELECTOR } from './RoleSelector.constants';
 import {
-    RoleCardButton,
-    RoleGrid,
-    RoleLabel,
-    RoleSelectorRoot,
-    SelectedBadge,
+    StyledRoleCardButton,
+    StyledRoleGrid,
+    StyledRoleLabel,
+    StyledRoleSelectorRoot,
+    StyledSelectedBadge,
 } from './RoleSelector.styles';
 import type { RoleSelectorProps } from './RoleSelector.types';
 
@@ -51,15 +51,15 @@ export const RoleSelector = ({
     };
 
     return (
-        <RoleSelectorRoot role="radiogroup" aria-labelledby={headingId}>
+        <StyledRoleSelectorRoot role="radiogroup" aria-labelledby={headingId}>
             <Typography id={headingId} variant="subtitle2">
                 {heading}
             </Typography>
-            <RoleGrid>
+            <StyledRoleGrid>
                 {options.map((option, index) => {
                     const isSelected = value === option.value;
                     return (
-                        <RoleCardButton
+                        <StyledRoleCardButton
                             key={option.value}
                             ref={(element) => {
                                 optionRefs.current[index] = element;
@@ -85,18 +85,18 @@ export const RoleSelector = ({
                                     fontSize="small"
                                 />
                             )}
-                            <RoleLabel variant="body2">
+                            <StyledRoleLabel variant="body2">
                                 {option.label}
-                            </RoleLabel>
+                            </StyledRoleLabel>
                             {isSelected && (
-                                <SelectedBadge aria-hidden="true">
+                                <StyledSelectedBadge aria-hidden="true">
                                     <CheckCircleIcon fontSize="small" />
-                                </SelectedBadge>
+                                </StyledSelectedBadge>
                             )}
-                        </RoleCardButton>
+                        </StyledRoleCardButton>
                     );
                 })}
-            </RoleGrid>
-        </RoleSelectorRoot>
+            </StyledRoleGrid>
+        </StyledRoleSelectorRoot>
     );
 };

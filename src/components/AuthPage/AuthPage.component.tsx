@@ -6,14 +6,14 @@ import { Button, IconButton, InputAdornment, Tabs } from '@mui/material';
 
 import { AUTH_PAGE } from './AuthPage.constants';
 import {
-    AuthForm,
-    AuthFormPanel,
-    AuthFormTab,
-    AuthHeroPanel,
-    AuthHeroTitle,
-    AuthMain,
-    AuthPageRoot,
-    AuthSplitCard,
+    StyledAuthForm,
+    StyledAuthFormPanel,
+    StyledAuthFormTab,
+    StyledAuthHeroPanel,
+    StyledAuthHeroTitle,
+    StyledAuthMain,
+    StyledAuthPageRoot,
+    StyledAuthSplitCard,
 } from './AuthPage.styles';
 import type { AuthPageProps, AuthTab } from './AuthPage.types';
 import { FormTextField } from '../FormTextField';
@@ -49,18 +49,18 @@ export const AuthPage = ({
     );
 
     return (
-        <AuthPageRoot>
+        <StyledAuthPageRoot>
             {header}
 
-            <AuthMain>
-                <AuthSplitCard elevation={0}>
-                    <AuthHeroPanel imageUrl={AUTH_PAGE.HERO_IMAGE_URL}>
-                        <AuthHeroTitle variant="h1">
+            <StyledAuthMain>
+                <StyledAuthSplitCard elevation={0}>
+                    <StyledAuthHeroPanel imageUrl={AUTH_PAGE.HERO_IMAGE_URL}>
+                        <StyledAuthHeroTitle variant="h1">
                             {AUTH_PAGE.HERO_TITLE}
-                        </AuthHeroTitle>
-                    </AuthHeroPanel>
+                        </StyledAuthHeroTitle>
+                    </StyledAuthHeroPanel>
 
-                    <AuthFormPanel>
+                    <StyledAuthFormPanel>
                         <Tabs
                             value={activeTab}
                             onChange={(_event, nextTab: AuthTab) =>
@@ -69,18 +69,21 @@ export const AuthPage = ({
                             variant="fullWidth"
                             aria-label={AUTH_PAGE.ARIA.AUTH_TABS}
                         >
-                            <AuthFormTab
+                            <StyledAuthFormTab
                                 label={AUTH_PAGE.TABS.SIGNUP}
                                 value="signup"
                             />
-                            <AuthFormTab
+                            <StyledAuthFormTab
                                 label={AUTH_PAGE.TABS.LOGIN}
                                 value="login"
                             />
                         </Tabs>
 
                         {isSignup ? (
-                            <AuthForm noValidate onSubmit={onSignupSubmit}>
+                            <StyledAuthForm
+                                noValidate
+                                onSubmit={onSignupSubmit}
+                            >
                                 <Controller
                                     name="role"
                                     control={signupControl}
@@ -139,9 +142,9 @@ export const AuthPage = ({
                                 >
                                     {AUTH_PAGE.SUBMIT.SIGNUP}
                                 </Button>
-                            </AuthForm>
+                            </StyledAuthForm>
                         ) : (
-                            <AuthForm noValidate onSubmit={onLoginSubmit}>
+                            <StyledAuthForm noValidate onSubmit={onLoginSubmit}>
                                 <FormTextField
                                     name="email"
                                     control={loginControl}
@@ -173,11 +176,11 @@ export const AuthPage = ({
                                 >
                                     {AUTH_PAGE.SUBMIT.LOGIN}
                                 </Button>
-                            </AuthForm>
+                            </StyledAuthForm>
                         )}
-                    </AuthFormPanel>
-                </AuthSplitCard>
-            </AuthMain>
-        </AuthPageRoot>
+                    </StyledAuthFormPanel>
+                </StyledAuthSplitCard>
+            </StyledAuthMain>
+        </StyledAuthPageRoot>
     );
 };
