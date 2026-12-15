@@ -3,7 +3,7 @@ import type { Control } from 'react-hook-form';
 
 import type { LoginFormValues, SignupFormValues } from '@slices';
 
-export type AuthTab = 'login' | 'signup';
+export type AuthTab = 'signup' | 'login';
 
 export interface AuthPageProps {
     header: ReactNode;

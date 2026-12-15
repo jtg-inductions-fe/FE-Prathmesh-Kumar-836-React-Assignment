@@ -11,11 +11,10 @@ import { HeaderContainer } from '../Header';
  */
 export const MainLayoutContainer = () => (
     <Box
-        sx={{
+        sx={({ mixins }) => ({
+            ...mixins.flexColumn(),
             minHeight: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-        }}
+        })}
     >
         <HeaderContainer />
         <Container
