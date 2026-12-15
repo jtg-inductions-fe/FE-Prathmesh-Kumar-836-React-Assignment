@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router';
 
-import { HeaderContainer } from '../Header';
 import { StyledMainContent, StyledMainLayoutRoot } from './MainLayout.styles';
+import { HeaderContainer } from '../Header';
 
 /**
  * Authenticated main layout rendering the shared Header and responsive main content container.
