@@ -1,3 +1,5 @@
+import { NavLink } from 'react-router';
+
 import MenuIcon from '@mui/icons-material/Menu';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
@@ -41,12 +43,11 @@ export const Header = ({
     cartItemCount,
     navItems,
     brandPath,
+    cartPath,
     isDrawerOpen,
     accountMenuAnchor,
     onOpenDrawer,
     onCloseDrawer,
-    onNavigate,
-    onCartClick,
     onOpenAccountMenu,
     onCloseAccountMenu,
     onLogout,
@@ -93,8 +94,9 @@ export const Header = ({
 
                         {!isOwner && (
                             <IconButton
+                                component={NavLink}
+                                to={cartPath}
                                 aria-label={text.aria.cart}
-                                onClick={onCartClick}
                             >
                                 <Badge
                                     badgeContent={cartItemCount}
@@ -124,7 +126,9 @@ export const Header = ({
                         {navItems.map((item) => (
                             <ListItemButton
                                 key={item.path}
-                                onClick={() => onNavigate(item.path)}
+                                component={NavLink}
+                                to={item.path}
+                                onClick={onCloseDrawer}
                             >
                                 <ListItemText primary={item.label} />
                             </ListItemButton>

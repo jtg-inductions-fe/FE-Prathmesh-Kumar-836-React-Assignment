@@ -26,12 +26,11 @@ export type HeaderProps = {
     cartItemCount: number;
     navItems: HeaderItem[];
     brandPath: string;
+    cartPath: string;
     isDrawerOpen: boolean;
     accountMenuAnchor: HTMLElement | null;
     onOpenDrawer: () => void;
     onCloseDrawer: () => void;
-    onNavigate: (path: string) => void;
-    onCartClick: () => void;
     onOpenAccountMenu: (event: MouseEvent<HTMLElement>) => void;
     onCloseAccountMenu: () => void;
     onLogout: () => void;

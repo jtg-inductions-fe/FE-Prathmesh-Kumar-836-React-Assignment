@@ -1,6 +1,6 @@
 import { STORAGE_KEYS } from '@constants';
 import { createSlice } from '@reduxjs/toolkit';
-import { isRecord, loadFromStorage } from '@utils';
+import { isFiniteNumber, isRecord, loadFromStorage } from '@utils';
 
 import type { Coupon, CouponsSliceState } from './coupons.types';
 
@@ -12,9 +12,9 @@ const isValidCouponList = (value: unknown): value is Coupon[] =>
             typeof coupon.id === 'string' &&
             typeof coupon.restaurantId === 'string' &&
             typeof coupon.code === 'string' &&
-            typeof coupon.discountPercent === 'number' &&
-            Number.isFinite(coupon.discountPercent) &&
-            typeof coupon.isActive === 'boolean',
+            isFiniteNumber(coupon.discountPercent) &&
+            typeof coupon.isActive === 'boolean' &&
+            typeof coupon.createdAt === 'string',
     );
 
 const initialState: CouponsSliceState = {

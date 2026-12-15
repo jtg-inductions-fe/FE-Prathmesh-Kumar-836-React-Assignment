@@ -1,4 +1,5 @@
 export {
+    isFiniteNumber,
     isRecord,
     loadFromStorage,
     removeFromStorage,

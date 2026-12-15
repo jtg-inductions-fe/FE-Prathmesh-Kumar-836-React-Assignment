@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import type { MouseEvent } from 'react';
-import { useNavigate } from 'react-router';
 
 import type { HeaderContainerProps, HeaderItem } from '@components';
 import { Header } from '@components';
@@ -14,7 +13,6 @@ export const HeaderContainer = ({
     cartItemCount = 0,
     onLogout,
 }: HeaderContainerProps) => {
-    const navigate = useNavigate();
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [accountMenuAnchor, setAccountMenuAnchor] =
         useState<HTMLElement | null>(null);
@@ -32,15 +30,6 @@ export const HeaderContainer = ({
             ? [{ label: HEADER_TEXT.NAV_LABELS.COUPONS, path: ROUTES.COUPONS }]
             : []),
     ];
-
-    const handleNavigate = (path: string) => {
-        setDrawerOpen(false);
-        void navigate(path);
-    };
-
-    const handleCartClick = () => {
-        void navigate(ROUTES.CART);
-    };
 
     const handleOpenAccountMenu = (event: MouseEvent<HTMLElement>) => {
         setAccountMenuAnchor(event.currentTarget);
@@ -70,12 +59,11 @@ export const HeaderContainer = ({
             cartItemCount={cartItemCount}
             navItems={navItems}
             brandPath={ROUTES.RESTAURANTS}
+            cartPath={ROUTES.CART}
             isDrawerOpen={drawerOpen}
             accountMenuAnchor={accountMenuAnchor}
             onOpenDrawer={() => setDrawerOpen(true)}
             onCloseDrawer={() => setDrawerOpen(false)}
-            onNavigate={handleNavigate}
-            onCartClick={handleCartClick}
             onOpenAccountMenu={handleOpenAccountMenu}
             onCloseAccountMenu={() => setAccountMenuAnchor(null)}
             onLogout={handleLogout}

@@ -1,18 +1,20 @@
 export type UserRole = 'customer' | 'owner';
 
-export interface User {
+export interface AuthUser {
     id: string;
     name: string;
     email: string;
-    password: string;
     role: UserRole;
     createdAt: string;
 }
 
-export type AuthUser = Omit<User, 'password'>;
+/** Transient user input carrying credentials (never persisted to storage). */
+export interface User extends AuthUser {
+    password: string;
+}
 
 export interface AuthSliceState {
-    users: User[];
+    users: AuthUser[];
     currentUser: AuthUser | null;
     isAuthenticated: boolean;
 }

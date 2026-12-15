@@ -5,6 +5,12 @@ export const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /**
+ * Runtime type guard for finite numbers.
+ */
+export const isFiniteNumber = (value: unknown): value is number =>
+    typeof value === 'number' && Number.isFinite(value);
+
+/**
  * Safely reads, parses, and optionally validates JSON from localStorage with fallback.
  */
 export const loadFromStorage = <T>(

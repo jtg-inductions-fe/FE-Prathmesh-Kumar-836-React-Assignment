@@ -1,9 +1,9 @@
 import { STORAGE_KEYS } from '@constants';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
-import { isRecord, loadFromStorage } from '@utils';
+import { isRecord, loadFromStorage, saveToStorage } from '@utils';
 
-import type { AuthSliceState, AuthUser, User } from './auth.types';
+import type { AuthSliceState, AuthUser } from './auth.types';
 
 const isValidUserRole = (role: unknown): boolean =>
     role === 'customer' || role === 'owner';
@@ -16,47 +16,69 @@ const isValidAuthUser = (value: unknown): value is AuthUser =>
     isValidUserRole(value.role) &&
     typeof value.createdAt === 'string';
 
-const isValidUser = (value: unknown): value is User =>
-    isValidAuthUser(value) &&
-    'password' in value &&
-    typeof value.password === 'string';
+const toAuthUser = (user: AuthUser): AuthUser => ({
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    createdAt: user.createdAt,
+});
+
+const hasPasswordField = (value: unknown): boolean =>
+    isRecord(value) && 'password' in value;
 
 const isValidAuthState = (value: unknown): value is AuthSliceState =>
     isRecord(value) &&
     Array.isArray(value.users) &&
-    value.users.every(isValidUser) &&
+    value.users.every(isValidAuthUser) &&
     typeof value.isAuthenticated === 'boolean' &&
     (value.currentUser === null
         ? !value.isAuthenticated
         : isValidAuthUser(value.currentUser));
 
-const initialState: AuthSliceState = loadFromStorage<AuthSliceState>(
-    STORAGE_KEYS.AUTH,
-    {
-        users: [],
-        currentUser: null,
-        isAuthenticated: false,
-    },
-    isValidAuthState,
-);
+const EMPTY_AUTH_STATE: AuthSliceState = {
+    users: [],
+    currentUser: null,
+    isAuthenticated: false,
+};
+
+const loadInitialAuthState = (): AuthSliceState => {
+    const loaded = loadFromStorage<AuthSliceState>(
+        STORAGE_KEYS.AUTH,
+        EMPTY_AUTH_STATE,
+        isValidAuthState,
+    );
+    const hadPersistedPassword =
+        hasPasswordField(loaded.currentUser) ||
+        loaded.users.some(hasPasswordField);
+    const sanitized: AuthSliceState = {
+        users: loaded.users.map(toAuthUser),
+        currentUser: loaded.currentUser ? toAuthUser(loaded.currentUser) : null,
+        isAuthenticated: loaded.isAuthenticated,
+    };
+
+    if (hadPersistedPassword) {
+        saveToStorage(STORAGE_KEYS.AUTH, sanitized);
+    }
+
+    return sanitized;
+};
+
+const initialState: AuthSliceState = loadInitialAuthState();
 
 const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
         loginSuccess: (state, action: PayloadAction<AuthUser>) => {
-            state.currentUser = action.payload;
+            state.currentUser = toAuthUser(action.payload);
             state.isAuthenticated = true;
         },
-        signupSuccess: (state, action: PayloadAction<User>) => {
-            state.users.push(action.payload);
-            state.currentUser = {
-                id: action.payload.id,
-                name: action.payload.name,
-                email: action.payload.email,
-                role: action.payload.role,
-                createdAt: action.payload.createdAt,
-            };
+        signupSuccess: (state, action: PayloadAction<AuthUser>) => {
+            const safeUser = toAuthUser(action.payload);
+
+            state.users.push(safeUser);
+            state.currentUser = safeUser;
             state.isAuthenticated = true;
         },
         logout: (state) => {
