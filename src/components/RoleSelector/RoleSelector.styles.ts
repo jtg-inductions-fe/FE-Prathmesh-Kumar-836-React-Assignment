@@ -1,7 +1,7 @@
 import { Typography } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-export const RoleSelectorRoot = styled('div')(
+export const StyledRoleSelectorRoot = styled('div')(
     ({ theme: { spacing, typography, mixins } }) => ({
         ...mixins.flexColumn(),
         gap: spacing(2),
@@ -9,7 +9,7 @@ export const RoleSelectorRoot = styled('div')(
     }),
 );
 
-export const RoleGrid = styled('div')(
+export const StyledRoleGrid = styled('div')(
     ({ theme: { spacing, breakpoints } }) => ({
         display: 'grid',
         gridTemplateColumns: '1fr',
@@ -21,7 +21,7 @@ export const RoleGrid = styled('div')(
     }),
 );
 
-export const RoleCardButton = styled('button', {
+export const StyledRoleCardButton = styled('button', {
     shouldForwardProp: (prop) => prop !== 'selected',
 })<{ selected: boolean }>(
     ({ theme: { palette, spacing, breakpoints, mixins }, selected }) => ({
@@ -59,11 +59,13 @@ export const RoleCardButton = styled('button', {
     }),
 );
 
-export const RoleLabel = styled(Typography)(({ theme: { typography } }) => ({
-    fontWeight: typography.fontWeightMedium,
-}));
+export const StyledRoleLabel = styled(Typography)(
+    ({ theme: { typography } }) => ({
+        fontWeight: typography.fontWeightMedium,
+    }),
+);
 
-export const SelectedBadge = styled('span')(
+export const StyledSelectedBadge = styled('span')(
     ({ theme: { palette, spacing, breakpoints, mixins } }) => ({
         ...mixins.flexAlignCenter(),
         display: 'inline-flex',

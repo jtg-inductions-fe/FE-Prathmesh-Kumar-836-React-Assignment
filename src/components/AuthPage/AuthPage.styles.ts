@@ -3,19 +3,23 @@ import { alpha, styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const AuthPageRoot = styled('div')(({ theme: { palette, mixins } }) => ({
-    ...mixins.flexColumn(),
-    minHeight: '100vh',
-    backgroundColor: palette.background.default,
-}));
+export const StyledAuthPageRoot = styled('div')(
+    ({ theme: { palette, mixins } }) => ({
+        ...mixins.flexColumn(),
+        minHeight: '100vh',
+        backgroundColor: palette.background.default,
+    }),
+);
 
-export const AuthMain = styled('main')(({ theme: { spacing, mixins } }) => ({
-    ...mixins.flexCenter(),
-    flex: 1,
-    padding: spacing(4),
-}));
+export const StyledAuthMain = styled('main')(
+    ({ theme: { spacing, mixins } }) => ({
+        ...mixins.flexCenter(),
+        flex: 1,
+        padding: spacing(4),
+    }),
+);
 
-export const AuthSplitCard = styled(Paper)(
+export const StyledAuthSplitCard = styled(Paper)(
     ({ theme: { palette, typography, breakpoints } }) => ({
         width: '100%',
         maxWidth: typography.pxToRem(460),
@@ -36,7 +40,7 @@ export const AuthSplitCard = styled(Paper)(
     }),
 );
 
-export const AuthHeroPanel = styled('div', {
+export const StyledAuthHeroPanel = styled('div', {
     shouldForwardProp: (prop) => prop !== 'imageUrl',
 })<{ imageUrl: string }>(
     ({ theme: { palette, spacing, breakpoints, mixins }, imageUrl }) => ({
@@ -54,14 +58,14 @@ export const AuthHeroPanel = styled('div', {
     }),
 );
 
-export const AuthHeroTitle = styled(Typography)(
+export const StyledAuthHeroTitle = styled(Typography)(
     ({ theme: { typography } }) => ({
         fontWeight: typography.fontWeightBold,
         lineHeight: 1.25,
     }),
 );
 
-export const AuthFormPanel = styled('div')(
+export const StyledAuthFormPanel = styled('div')(
     ({ theme: { spacing, breakpoints, mixins } }) => ({
         ...mixins.flexColumn(),
         padding: spacing(5),
@@ -72,13 +76,15 @@ export const AuthFormPanel = styled('div')(
     }),
 );
 
-export const AuthFormTab = styled(Tab)(() => ({
+export const StyledAuthFormTab = styled(Tab)(() => ({
     borderRadius: LAYOUT.borderRadius.sm,
 }));
 
-export const AuthForm = styled('form')(({ theme: { spacing, mixins } }) => ({
-    ...mixins.flexColumn(),
-    flex: 1,
-    justifyContent: 'flex-start',
-    gap: spacing(2.5),
-}));
+export const StyledAuthForm = styled('form')(
+    ({ theme: { spacing, mixins } }) => ({
+        ...mixins.flexColumn(),
+        flex: 1,
+        justifyContent: 'flex-start',
+        gap: spacing(2.5),
+    }),
+);
