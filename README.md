@@ -90,16 +90,16 @@ src/
 - **Constants:** Global constants belong in `constants/`; component-specific text and configuration stay in the component or container folder.
 - **Responsive Breakpoints:** `xs: 0`, `sm: 480`, `md: 1024`, `lg: 1440`, `xl: 1920`.
 - **Path Aliases:** Configured in `tsconfig.paths.json`, mapping `@assets/*`, `@components`, `@constants`, `@containers`, `@hooks`, `@routes`, `@services`, `@slices`, `@store`, `@theme`, and `@utils` into `src/`.
-- **Implementation Status:** App shell (`Header`, `MainLayout`, `Toast`), unified `RouteGuard`, persisted Redux store, RTK Query `baseApi`, and `json-server` mock API setup are implemented. Page views currently render route placeholders.
+- **Implementation Status:** App shell (`Header`, `MainLayout`, `Toast`), unified `RouteGuard`, Sign Up / Login authentication, persisted Redux store, RTK Query `baseApi`, and `json-server` mock API setup are implemented. Page views outside auth currently render route placeholders.
 - **Commit Convention:** `[<INITIALS>_A<num>_<2-digit>]: <Message>` (enforced by `.husky/commit-msg`).
 
 ## Routes
 
-| Route              | Access                  | Current UI                 |
-| ------------------ | ----------------------- | -------------------------- |
-| `/auth`            | Guest only              | Sign In / Sign Up shell    |
-| `/restaurants`     | Authenticated           | Restaurant discovery shell |
-| `/restaurants/:id` | Authenticated           | Restaurant details shell   |
-| `/cart`            | Customer only           | Cart and checkout shell    |
-| `/orders`          | Authenticated           | Orders portal shell        |
-| `/coupons`         | Restaurant Partner only | Coupon management shell    |
+| Route              | Access                  | Current UI                          |
+| ------------------ | ----------------------- | ----------------------------------- |
+| `/auth`            | Guest only              | Sign Up / Login authentication page |
+| `/restaurants`     | Authenticated           | Restaurant discovery shell          |
+| `/restaurants/:id` | Authenticated           | Restaurant details shell            |
+| `/cart`            | Customer only           | Cart and checkout shell             |
+| `/orders`          | Authenticated           | Orders portal shell                 |
+| `/coupons`         | Restaurant Partner only | Coupon management shell             |

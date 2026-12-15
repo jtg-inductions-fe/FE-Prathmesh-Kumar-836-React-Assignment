@@ -22,9 +22,11 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
     };
 });
 
-export const StyledToolbar = styled(Toolbar)(
-    ({ theme: { breakpoints, spacing, mixins } }) => ({
-        ...mixins.flexBetween(),
+export const StyledToolbar = styled(Toolbar, {
+    shouldForwardProp: (prop) => prop !== 'isAuthenticated',
+})<{ isAuthenticated: boolean }>(
+    ({ theme: { spacing, breakpoints, mixins }, isAuthenticated }) => ({
+        ...(isAuthenticated ? mixins.flexBetween() : mixins.flexCenter()),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
