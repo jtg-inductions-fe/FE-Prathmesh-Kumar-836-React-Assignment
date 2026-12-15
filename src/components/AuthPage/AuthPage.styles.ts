@@ -43,7 +43,7 @@ export const AuthSplitCard = styled(Paper)(({ theme }) => {
     };
 });
 
-export const AuthHeroPanel = styled('div', {
+export const StyledAuthHeroPanel = styled('div', {
     shouldForwardProp: (prop) => prop !== 'imageUrl',
 })<{ imageUrl: string }>(({ theme, imageUrl }) => {
     const { palette, spacing, breakpoints, mixins } = theme;
@@ -82,7 +82,7 @@ export const AuthFormPanel = styled('div')(({ theme }) => {
     };
 });
 
-export const AuthFormTab = styled(Tab)(() => ({
+export const StyledAuthFormTab = styled(Tab)(() => ({
     borderRadius: LAYOUT.borderRadius.sm,
 }));
 
