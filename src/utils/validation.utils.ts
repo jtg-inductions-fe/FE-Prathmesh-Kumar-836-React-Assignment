@@ -1,21 +1,39 @@
 import { z } from 'zod';
 
 /**
- * Builds a trimmed string schema requiring non-empty text and optional minimum length.
+ * Builds a trimmed string schema requiring non-empty text and optional min/max lengths.
  */
 export const createRequiredStringSchema = (
     requiredMessage: string,
     minLength?: { value: number; message: string },
+    maxLength?: { value: number; message: string },
 ) => {
-    const base = z.string().trim().min(1, requiredMessage);
+    let schema = z.string().trim().min(1, requiredMessage);
 
-    return minLength ? base.min(minLength.value, minLength.message) : base;
+    if (minLength) {
+        schema = schema.min(minLength.value, minLength.message);
+    }
+
+    if (maxLength) {
+        schema = schema.max(maxLength.value, maxLength.message);
+    }
+
+    return schema;
 };
 
 /**
- * Builds a trimmed email schema with distinct required and format error messages.
+ * Builds a trimmed email schema with required, optional max length, and format error messages.
  */
 export const createEmailSchema = (
     requiredMessage: string,
     invalidMessage: string,
-) => z.string().trim().min(1, requiredMessage).pipe(z.email(invalidMessage));
+    maxLength?: { value: number; message: string },
+) => {
+    let schema = z.string().trim().min(1, requiredMessage);
+
+    if (maxLength) {
+        schema = schema.max(maxLength.value, maxLength.message);
+    }
+
+    return schema.pipe(z.email(invalidMessage));
+};

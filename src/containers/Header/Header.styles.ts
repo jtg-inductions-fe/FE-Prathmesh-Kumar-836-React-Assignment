@@ -22,12 +22,9 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
     };
 });
 
-export const StyledToolbar = styled(Toolbar)(({ theme }) => {
-    const { breakpoints, spacing } = theme;
-    return {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
+export const StyledToolbar = styled(Toolbar)(
+    ({ theme: { breakpoints, spacing, mixins } }) => ({
+        ...mixins.flexBetween(),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
@@ -40,8 +37,8 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => {
         [breakpoints.up('md')]: {
             paddingInline: spacing(6),
         },
-    };
-});
+    }),
+);
 
 export const StyledHeaderBrandGroup = styled(Stack)(({ theme }) => {
     const { breakpoints, spacing } = theme;
@@ -70,7 +67,6 @@ export const StyledBrandLink = styled(NavLink)(({ theme }) => {
     const { palette, typography, breakpoints, spacing } = theme;
     return {
         display: 'inline-flex',
-        alignItems: 'center',
         gap: spacing(2),
         textDecoration: 'none',
         color: palette.primary.main,

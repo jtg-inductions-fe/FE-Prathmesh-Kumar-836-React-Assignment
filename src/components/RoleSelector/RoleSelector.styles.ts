@@ -1,13 +1,13 @@
 import { Typography } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-import { LAYOUT } from '@constants';
-
-export const RoleSelectorRoot = styled('div')(({ theme: { spacing } }) => ({
-    display: 'flex',
-    flexDirection: 'column',
-    gap: spacing(2),
-}));
+export const RoleSelectorRoot = styled('div')(
+    ({ theme: { spacing, typography, mixins } }) => ({
+        ...mixins.flexColumn(),
+        gap: spacing(2),
+        marginBottom: typography.pxToRem(21),
+    }),
+);
 
 export const RoleGrid = styled('div')(
     ({ theme: { spacing, breakpoints } }) => ({
@@ -24,15 +24,13 @@ export const RoleGrid = styled('div')(
 export const RoleCardButton = styled('button', {
     shouldForwardProp: (prop) => prop !== 'selected',
 })<{ selected: boolean }>(
-    ({ theme: { palette, spacing, breakpoints }, selected }) => ({
+    ({ theme: { palette, spacing, breakpoints, mixins }, selected }) => ({
+        ...mixins.flexBetween(),
+        ...mixins.formControl(),
         position: 'relative',
-        display: 'flex',
         flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
         gap: spacing(2),
-        padding: spacing(3),
-        borderRadius: LAYOUT.borderRadius.md,
+        padding: spacing(2, 3),
         border: `1.5px solid ${selected ? palette.primary.main : palette.divider}`,
         backgroundColor: selected
             ? alpha(palette.primary.main, 0.08)
@@ -52,8 +50,9 @@ export const RoleCardButton = styled('button', {
             outlineOffset: 2,
         },
         [breakpoints.up('sm')]: {
+            ...mixins.flexCenter(),
             flexDirection: 'column',
-            justifyContent: 'center',
+            minHeight: 'auto',
             textAlign: 'center',
             paddingBlock: spacing(4),
         },
@@ -65,13 +64,13 @@ export const RoleLabel = styled(Typography)(({ theme: { typography } }) => ({
 }));
 
 export const SelectedBadge = styled('span')(
-    ({ theme: { palette, spacing, breakpoints } }) => ({
+    ({ theme: { palette, spacing, breakpoints, mixins } }) => ({
+        ...mixins.flexAlignCenter(),
+        display: 'inline-flex',
         position: 'absolute',
         top: spacing(1.5),
         right: spacing(1.5),
         color: palette.primary.main,
-        display: 'inline-flex',
-        alignItems: 'center',
         [breakpoints.down('sm')]: {
             display: 'none',
         },

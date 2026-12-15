@@ -1,7 +1,6 @@
 import { Controller, type FieldValues } from 'react-hook-form';
 
-import { TextField } from '@mui/material';
-
+import { StyledFormTextField } from './FormTextField.styles';
 import type { FormTextFieldProps } from './FormTextField.types';
 
 /**
@@ -11,19 +10,38 @@ export const FormTextField = <TFieldValues extends FieldValues>({
     name,
     control,
     helperText,
+    slotProps,
     ...textFieldProps
 }: FormTextFieldProps<TFieldValues>) => (
     <Controller
         name={name}
         control={control}
-        render={({ field, fieldState }) => (
-            <TextField
-                {...textFieldProps}
-                {...field}
-                value={field.value ?? ''}
-                error={Boolean(fieldState.error)}
-                helperText={fieldState.error?.message ?? helperText}
-            />
-        )}
+        render={({ field, fieldState }) => {
+            const resolvedHelperText = fieldState.error?.message ?? helperText;
+            const customFormHelperText =
+                typeof slotProps?.formHelperText === 'function'
+                    ? undefined
+                    : slotProps?.formHelperText;
+
+            return (
+                <StyledFormTextField
+                    {...textFieldProps}
+                    {...field}
+                    value={field.value ?? ''}
+                    error={Boolean(fieldState.error)}
+                    helperText={resolvedHelperText ?? '\u00A0'}
+                    slotProps={{
+                        ...slotProps,
+                        formHelperText:
+                            typeof slotProps?.formHelperText === 'function'
+                                ? slotProps.formHelperText
+                                : {
+                                      'aria-hidden': !resolvedHelperText,
+                                      ...customFormHelperText,
+                                  },
+                    }}
+                />
+            );
+        }}
     />
 );

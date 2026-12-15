@@ -12,7 +12,6 @@ import {
     AuthHeroPanel,
     AuthHeroTitle,
     AuthMain,
-    AuthMobileTitle,
     AuthPageRoot,
     AuthSplitCard,
 } from './AuthPage.styles';
@@ -62,10 +61,6 @@ export const AuthPage = ({
                     </AuthHeroPanel>
 
                     <AuthFormPanel>
-                        <AuthMobileTitle variant="h1">
-                            {AUTH_PAGE.HERO_TITLE}
-                        </AuthMobileTitle>
-
                         <Tabs
                             value={activeTab}
                             onChange={(_event, nextTab: AuthTab) =>
@@ -75,12 +70,12 @@ export const AuthPage = ({
                             aria-label={AUTH_PAGE.ARIA.AUTH_TABS}
                         >
                             <AuthFormTab
-                                label={AUTH_PAGE.TABS.LOGIN}
-                                value="login"
-                            />
-                            <AuthFormTab
                                 label={AUTH_PAGE.TABS.SIGNUP}
                                 value="signup"
+                            />
+                            <AuthFormTab
+                                label={AUTH_PAGE.TABS.LOGIN}
+                                value="login"
                             />
                         </Tabs>
 
