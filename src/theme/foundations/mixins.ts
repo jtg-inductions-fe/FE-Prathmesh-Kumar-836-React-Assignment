@@ -35,7 +35,7 @@ const flexColumn = (): CSSProperties => ({
 });
 
 /**
- * Aligns flex children vertically along the cross axis.
+ * Aligns flex children vertically along the y-axis.
  */
 const flexAlignCenter = (): CSSProperties => ({
     display: 'flex',
@@ -52,7 +52,7 @@ const flexBetween = (): CSSProperties => ({
 });
 
 /**
- * Applies unified width, minimum height, and border radius for interactive form controls.
+ * Applies uniform width, minimum height, and border radius for form controls.
  */
 const formControl = (): CSSProperties => ({
     width: '100%',
