@@ -9,6 +9,7 @@ node_modules
 dist
 .env
 *.tsbuildinfo
+.yarn/*.gz
 
 # Editor directories and files
 !.vscode/extensions.json
