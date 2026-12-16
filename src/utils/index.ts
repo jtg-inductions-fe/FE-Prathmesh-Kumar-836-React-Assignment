@@ -4,6 +4,7 @@ export {
     saveToStorage,
 } from './storage.utils';
 export { getFirstWord } from './string.utils';
+export { useDebouncedValue } from './useDebouncedValue';
 export {
     createEmailSchema,
     createRequiredStringSchema,
