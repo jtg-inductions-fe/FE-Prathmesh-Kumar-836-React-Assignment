@@ -2,6 +2,11 @@ export type { AuthPageProps, AuthTab } from './AuthPage';
 export { AuthPage } from './AuthPage';
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
+export type {
+    DiscoveryPageProps,
+    DiscoveryRestaurantItem,
+} from './DiscoveryPage';
+export { DiscoveryPage } from './DiscoveryPage';
 export type { EmptyStateProps } from './EmptyState';
 export { EmptyState } from './EmptyState';
 export type { ErrorStateProps } from './ErrorState';
