@@ -10,3 +10,8 @@ export type { StatusStateProps } from './StatusState';
 export { StatusState } from './StatusState';
 export type { ToastProps } from './Toast';
 export { Toast } from './Toast';
+export type {
+    RestaurantCardDietaryType,
+    RestaurantCardProps,
+} from './RestaurantCard';
+export { RestaurantCard } from './RestaurantCard';
