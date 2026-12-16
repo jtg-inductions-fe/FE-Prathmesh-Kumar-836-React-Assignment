@@ -10,5 +10,10 @@ export type { HeaderItem, HeaderProps } from './Header';
 export { Header } from './Header';
 export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';
+export type {
+    RestaurantCardDietaryType,
+    RestaurantCardProps,
+} from './RestaurantCard';
+export { RestaurantCard } from './RestaurantCard';
 export type { RoleSelectorProps } from './RoleSelector';
 export { RoleSelector } from './RoleSelector';
