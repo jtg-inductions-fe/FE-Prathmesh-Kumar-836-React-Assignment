@@ -57,12 +57,14 @@ export default tseslint.config(
                 'error',
                 {
                     groups: [
-                        // TODO: Update the groups as per the requirement.
                         ['^react$', '^react-dom'],
-                        ['^\\w'],
+                        [
+                            '^\\w',
+                            '^@(?!mui|assets|components|constants|containers|features|layout|mocks|routes|store|theme|types|utils)\\w',
+                        ],
                         ['^@mui'],
                         [
-                            '^@(?:|assets|components|constants|containers|features|layout|routes|store|theme|utils)',
+                            '^@(?:assets|components|constants|containers|features|layout|mocks|routes|store|theme|types|utils)',
                         ],
                         ['^\\./', '^\\.\\./'],
                     ],

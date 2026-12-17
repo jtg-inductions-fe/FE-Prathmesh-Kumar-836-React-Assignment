@@ -11,6 +11,7 @@
             "@routes": ["./src/routes/index"],
             "@store": ["./src/store/index"],
             "@theme": ["./src/theme/index"],
+            "@types": ["./src/types/index"],
             "@utils": ["./src/utils/index"]
         }
     }
