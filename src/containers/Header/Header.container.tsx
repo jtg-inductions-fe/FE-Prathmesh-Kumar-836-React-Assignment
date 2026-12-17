@@ -1,6 +1,17 @@
-import { useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 
-import type { MouseEvent } from 'react';
+import { NavLink } from 'react-router';
+
+import RestaurantIcon from '@mui/icons-material/Restaurant';
+import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
+import {
+    Avatar,
+    Badge,
+    Divider,
+    IconButton,
+    Menu,
+    MenuItem,
+} from '@mui/material';
 
 import { Header, type HeaderItem } from '@components';
 import { ROUTES } from '@constants';
@@ -14,11 +25,11 @@ export const HeaderContainer = ({
     cartItemCount = 0,
     onLogout,
 }: HeaderContainerProps) => {
-    const [drawerOpen, setDrawerOpen] = useState(false);
     const [accountMenuAnchor, setAccountMenuAnchor] =
         useState<HTMLElement | null>(null);
 
     const isOwner = role === 'owner';
+    const userInitial = userName.trim().charAt(0).toUpperCase() || 'U';
     const navItems: HeaderItem[] = [
         {
             label: isOwner
@@ -36,38 +47,58 @@ export const HeaderContainer = ({
         setAccountMenuAnchor(event.currentTarget);
     };
 
+    const handleCloseAccountMenu = () => {
+        setAccountMenuAnchor(null);
+    };
+
     const handleLogout = () => {
         setAccountMenuAnchor(null);
         onLogout?.();
     };
 
+    const actions = (
+        <>
+            {!isOwner && (
+                <IconButton
+                    component={NavLink}
+                    to={ROUTES.CART}
+                    aria-label={HEADER_TEXT.ARIA.CART}
+                >
+                    <Badge badgeContent={cartItemCount} color="primary">
+                        <ShoppingCartOutlinedIcon />
+                    </Badge>
+                </IconButton>
+            )}
+
+            <IconButton
+                aria-label={HEADER_TEXT.ARIA.ACCOUNT_MENU}
+                onClick={handleOpenAccountMenu}
+                size="small"
+            >
+                <Avatar>{userInitial}</Avatar>
+            </IconButton>
+
+            <Menu
+                anchorEl={accountMenuAnchor}
+                open={Boolean(accountMenuAnchor)}
+                onClose={handleCloseAccountMenu}
+            >
+                <MenuItem disabled>{userName}</MenuItem>
+                <Divider />
+                <MenuItem onClick={handleLogout}>{HEADER_TEXT.LOGOUT}</MenuItem>
+            </Menu>
+        </>
+    );
+
     return (
         <Header
-            text={{
-                brandName: HEADER_TEXT.BRAND_NAME,
-                logout: HEADER_TEXT.LOGOUT,
-                aria: {
-                    primaryNavigation: HEADER_TEXT.ARIA.PRIMARY_NAVIGATION,
-                    openMenu: HEADER_TEXT.ARIA.OPEN_MENU,
-                    cart: HEADER_TEXT.ARIA.CART,
-                    accountMenu: HEADER_TEXT.ARIA.ACCOUNT_MENU,
-                },
-            }}
-            isOwner={isOwner}
-            roleLabel={HEADER_TEXT.ROLE_LABELS[role]}
-            userName={userName}
-            userInitial={userName.trim().charAt(0).toUpperCase() || 'U'}
-            cartItemCount={cartItemCount}
-            navItems={navItems}
+            brandName={HEADER_TEXT.BRAND_NAME}
             brandPath={ROUTES.RESTAURANTS}
-            cartPath={ROUTES.CART}
-            isDrawerOpen={drawerOpen}
-            accountMenuAnchor={accountMenuAnchor}
-            onOpenDrawer={() => setDrawerOpen(true)}
-            onCloseDrawer={() => setDrawerOpen(false)}
-            onOpenAccountMenu={handleOpenAccountMenu}
-            onCloseAccountMenu={() => setAccountMenuAnchor(null)}
-            onLogout={handleLogout}
+            brandIcon={<RestaurantIcon fontSize="small" />}
+            navItems={navItems}
+            actions={actions}
+            primaryNavAriaLabel={HEADER_TEXT.ARIA.PRIMARY_NAVIGATION}
+            openMenuAriaLabel={HEADER_TEXT.ARIA.OPEN_MENU}
         />
     );
 };

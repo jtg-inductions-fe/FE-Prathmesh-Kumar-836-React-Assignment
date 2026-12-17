@@ -6,7 +6,7 @@ export type { ErrorStateProps } from './ErrorState';
 export { ErrorState } from './ErrorState';
 export type { FeedbackSnackbarProps } from './FeedbackSnackbar';
 export { FeedbackSnackbar } from './FeedbackSnackbar';
-export type { HeaderItem, HeaderProps, HeaderText } from './Header';
+export type { HeaderItem, HeaderProps } from './Header';
 export { Header } from './Header';
 export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';

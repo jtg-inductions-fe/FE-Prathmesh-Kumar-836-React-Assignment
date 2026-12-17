@@ -1,36 +1,16 @@
-import type { MouseEvent } from 'react';
+import type { ReactNode } from 'react';
 
 export type HeaderItem = {
     label: string;
     path: string;
 };
 
-export type HeaderText = {
-    brandName: string;
-    logout: string;
-    aria: {
-        primaryNavigation: string;
-        openMenu: string;
-        cart: string;
-        accountMenu: string;
-    };
-};
-
 export type HeaderProps = {
-    text: HeaderText;
-    isOwner: boolean;
-    roleLabel: string;
-    userName: string;
-    userInitial: string;
-    cartItemCount: number;
-    navItems: HeaderItem[];
-    brandPath: string;
-    cartPath: string;
-    isDrawerOpen: boolean;
-    accountMenuAnchor: HTMLElement | null;
-    onOpenDrawer: () => void;
-    onCloseDrawer: () => void;
-    onOpenAccountMenu: (event: MouseEvent<HTMLElement>) => void;
-    onCloseAccountMenu: () => void;
-    onLogout: () => void;
+    brandName: string;
+    brandPath?: string;
+    brandIcon?: ReactNode;
+    navItems?: HeaderItem[];
+    actions?: ReactNode;
+    primaryNavAriaLabel?: string;
+    openMenuAriaLabel?: string;
 };
