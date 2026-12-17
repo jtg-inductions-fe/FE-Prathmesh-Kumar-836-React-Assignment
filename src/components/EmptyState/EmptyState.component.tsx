@@ -15,7 +15,7 @@ export const EmptyState = ({
     actionLabel,
     handleAction,
 }: EmptyStateProps) => (
-    <StyledEmptyRoot>
+    <StyledEmptyRoot elevation={0}>
         <StyledEmptyIconWrapper>
             {icon ?? <InboxOutlinedIcon fontSize="medium" />}
         </StyledEmptyIconWrapper>

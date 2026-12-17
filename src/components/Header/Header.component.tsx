@@ -21,13 +21,11 @@ import {
     BrandLink,
     DesktopNav,
     DrawerContent,
-    LeftGroup,
     MobileMenuButton,
-    RightGroup,
-    RoleChip,
     StyledAppBar,
     StyledNavLink,
     StyledToolbar,
+    ToolbarGroup,
 } from './Header.styles';
 import type { HeaderProps } from './Header.types';
 
@@ -37,7 +35,6 @@ import type { HeaderProps } from './Header.types';
 export const Header = ({
     isOwner,
     text,
-    roleLabel,
     userName,
     userInitial,
     cartItemCount,
@@ -54,7 +51,7 @@ export const Header = ({
 }: HeaderProps) => {
     const renderBrand = (onClick?: () => void) => (
         <BrandLink to={brandPath} onClick={onClick}>
-            <BrandIconBadge>
+            <BrandIconBadge component="span">
                 <RestaurantIcon fontSize="small" />
             </BrandIconBadge>
             <span>{text.brandName}</span>
@@ -65,9 +62,9 @@ export const Header = ({
         <>
             <StyledAppBar position="sticky" elevation={0}>
                 <StyledToolbar>
-                    <LeftGroup>
+                    <ToolbarGroup>
                         <MobileMenuButton
-                            edge="start"
+                            size="small"
                             aria-label={text.aria.openMenu}
                             onClick={onOpenDrawer}
                         >
@@ -75,9 +72,12 @@ export const Header = ({
                         </MobileMenuButton>
 
                         {renderBrand()}
-                    </LeftGroup>
+                    </ToolbarGroup>
 
-                    <DesktopNav aria-label={text.aria.primaryNavigation}>
+                    <DesktopNav
+                        component="nav"
+                        aria-label={text.aria.primaryNavigation}
+                    >
                         {navItems.map((item) => (
                             <StyledNavLink key={item.path} to={item.path}>
                                 {item.label}
@@ -85,13 +85,7 @@ export const Header = ({
                         ))}
                     </DesktopNav>
 
-                    <RightGroup>
-                        <RoleChip
-                            size="small"
-                            label={roleLabel}
-                            isOwner={isOwner}
-                        />
-
+                    <ToolbarGroup>
                         {!isOwner && (
                             <IconButton
                                 component={NavLink}
@@ -114,7 +108,7 @@ export const Header = ({
                         >
                             <Avatar>{userInitial}</Avatar>
                         </IconButton>
-                    </RightGroup>
+                    </ToolbarGroup>
                 </StyledToolbar>
             </StyledAppBar>
 
