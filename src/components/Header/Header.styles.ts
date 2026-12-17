@@ -26,7 +26,7 @@ export const StyledToolbar = styled(Toolbar)(
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
         minHeight: LAYOUT.HEADER_HEIGHT.DESKTOP,
-        paddingInline: spacing(3),
+        paddingInline: spacing(2),
         gap: spacing(3),
         [breakpoints.up('sm')]: {
             paddingInline: spacing(4),
@@ -37,12 +37,30 @@ export const StyledToolbar = styled(Toolbar)(
     }),
 );
 
-export const ToolbarGroup = styled(Stack)(({ theme: { spacing, mixins } }) => ({
-    ...mixins.flexBox(),
-    gap: spacing(2),
-}));
+export const StyledToolbarGroup = styled(Stack, {
+    shouldForwardProp: (prop) => prop !== 'hasStartPadding',
+})<{ hasStartPadding?: boolean }>(
+    ({ theme: { spacing, breakpoints, mixins }, hasStartPadding }) => ({
+        ...mixins.flexBox(),
+        gap: spacing(2),
+        ...(hasStartPadding && {
+            paddingInlineStart: 0,
+            [breakpoints.up('sm')]: {
+                paddingInlineStart: spacing(2),
+            },
+        }),
+    }),
+);
 
-export const BrandLink = styled(NavLink)(
+export const StyledMobileMenuButton = styled(IconButton)(
+    ({ theme: { breakpoints } }) => ({
+        [breakpoints.up('sm')]: {
+            display: 'none',
+        },
+    }),
+);
+
+export const StyledBrandLink = styled(NavLink)(
     ({ theme: { spacing, typography, palette, breakpoints } }) => ({
         display: 'inline-flex',
         alignItems: 'center',
@@ -57,7 +75,7 @@ export const BrandLink = styled(NavLink)(
     }),
 );
 
-export const BrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(
+export const StyledBrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(
     ({ theme: { palette, typography } }) => ({
         width: typography.pxToRem(30),
         height: typography.pxToRem(30),
@@ -66,7 +84,7 @@ export const BrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(
     }),
 );
 
-export const DesktopNav = styled(Stack)<StackProps<'nav'>>(
+export const StyledDesktopNav = styled(Stack)<StackProps<'nav'>>(
     ({ theme: { breakpoints, spacing } }) => ({
         display: 'none',
         flexDirection: 'row',
@@ -98,15 +116,7 @@ export const StyledNavLink = styled(NavLink)(
     }),
 );
 
-export const MobileMenuButton = styled(IconButton)(
-    ({ theme: { breakpoints } }) => ({
-        [breakpoints.up('sm')]: {
-            display: 'none',
-        },
-    }),
-);
-
-export const DrawerContent = styled(Stack)(
+export const StyledDrawerContent = styled(Stack)(
     ({ theme: { spacing, typography } }) => ({
         width: typography.pxToRem(260),
         padding: spacing(4),

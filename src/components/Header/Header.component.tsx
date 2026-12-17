@@ -17,15 +17,15 @@ import {
 } from '@mui/material';
 
 import {
-    BrandIconBadge,
-    BrandLink,
-    DesktopNav,
-    DrawerContent,
-    MobileMenuButton,
     StyledAppBar,
+    StyledBrandIconBadge,
+    StyledBrandLink,
+    StyledDesktopNav,
+    StyledDrawerContent,
+    StyledMobileMenuButton,
     StyledNavLink,
     StyledToolbar,
-    ToolbarGroup,
+    StyledToolbarGroup,
 } from './Header.styles';
 import type { HeaderProps } from './Header.types';
 
@@ -50,31 +50,31 @@ export const Header = ({
     onLogout,
 }: HeaderProps) => {
     const renderBrand = (onClick?: () => void) => (
-        <BrandLink to={brandPath} onClick={onClick}>
-            <BrandIconBadge component="span">
+        <StyledBrandLink to={brandPath} onClick={onClick}>
+            <StyledBrandIconBadge component="span">
                 <RestaurantIcon fontSize="small" />
-            </BrandIconBadge>
+            </StyledBrandIconBadge>
             <span>{text.brandName}</span>
-        </BrandLink>
+        </StyledBrandLink>
     );
 
     return (
         <>
             <StyledAppBar position="sticky" elevation={0}>
                 <StyledToolbar>
-                    <ToolbarGroup>
-                        <MobileMenuButton
+                    <StyledToolbarGroup hasStartPadding>
+                        <StyledMobileMenuButton
                             size="small"
                             aria-label={text.aria.openMenu}
                             onClick={onOpenDrawer}
                         >
                             <MenuIcon />
-                        </MobileMenuButton>
+                        </StyledMobileMenuButton>
 
                         {renderBrand()}
-                    </ToolbarGroup>
+                    </StyledToolbarGroup>
 
-                    <DesktopNav
+                    <StyledDesktopNav
                         component="nav"
                         aria-label={text.aria.primaryNavigation}
                     >
@@ -83,9 +83,9 @@ export const Header = ({
                                 {item.label}
                             </StyledNavLink>
                         ))}
-                    </DesktopNav>
+                    </StyledDesktopNav>
 
-                    <ToolbarGroup>
+                    <StyledToolbarGroup>
                         {!isOwner && (
                             <IconButton
                                 component={NavLink}
@@ -108,12 +108,12 @@ export const Header = ({
                         >
                             <Avatar>{userInitial}</Avatar>
                         </IconButton>
-                    </ToolbarGroup>
+                    </StyledToolbarGroup>
                 </StyledToolbar>
             </StyledAppBar>
 
             <Drawer anchor="left" open={isDrawerOpen} onClose={onCloseDrawer}>
-                <DrawerContent>
+                <StyledDrawerContent>
                     {renderBrand(onCloseDrawer)}
                     <Divider />
                     <List>
@@ -128,7 +128,7 @@ export const Header = ({
                             </ListItemButton>
                         ))}
                     </List>
-                </DrawerContent>
+                </StyledDrawerContent>
             </Drawer>
 
             <Menu
