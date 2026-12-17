@@ -7,6 +7,7 @@ import {
 } from 'react-router';
 
 import { ROUTES } from '@constants';
+import { DiscoveryPageContainer } from '@containers';
 import { useAppSelector } from '@hooks';
 import { AuthLayout, MainLayout, RootLayout } from '@layout';
 import { AuthPage, ErrorPage, NotFoundPage } from '@pages';
@@ -68,6 +69,10 @@ const router = createBrowserRouter([
                     </RouteGuard>
                 ),
                 children: [
+                    {
+                        path: ROUTES.RESTAURANTS,
+                        element: <DiscoveryPageContainer />,
+                    },
                     {
                         element: <RouteGuard allowedRoles={['customer']} />,
                         children: [],

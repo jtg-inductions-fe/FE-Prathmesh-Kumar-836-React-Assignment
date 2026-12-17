@@ -1,3 +1,4 @@
+export { DiscoveryPageContainer } from './DiscoveryPage';
 export { HeaderContainer } from './Header';
 export { LoginFormContainer } from './LoginForm';
 export { RoleSelectorContainer } from './RoleSelector';
