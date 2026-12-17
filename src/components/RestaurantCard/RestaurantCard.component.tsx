@@ -1,6 +1,8 @@
 import type { ElementType } from 'react';
 import { NavLink } from 'react-router';
 
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Typography } from '@mui/material';
 
 import { RESTAURANT_CARD_DEFAULTS } from './RestaurantCard.constants';
@@ -9,6 +11,8 @@ import {
     StyledCardContent,
     StyledCardMedia,
     StyledCardMediaWrapper,
+    StyledCardOverlayActions,
+    StyledCardOverlayButton,
     StyledCuisinesText,
     StyledDietaryGroup,
     StyledDietaryIcon,
@@ -53,9 +57,14 @@ export const RestaurantCard = ({
     detailsPath,
     openLabel = RESTAURANT_CARD_DEFAULTS.OPEN_LABEL,
     closedLabel = RESTAURANT_CARD_DEFAULTS.CLOSED_LABEL,
+    onEdit,
+    onDelete,
+    editAriaLabel = RESTAURANT_CARD_DEFAULTS.EDIT_ARIA(name),
+    deleteAriaLabel = RESTAURANT_CARD_DEFAULTS.DELETE_ARIA(name),
 }: RestaurantCardProps) => {
     const showVeg = dietaryType === 'veg' || dietaryType === 'both';
     const showNonVeg = dietaryType === 'non-veg' || dietaryType === 'both';
+    const hasOverlayActions = Boolean(onEdit || onDelete);
 
     return (
         <StyledRestaurantCard>
@@ -117,6 +126,30 @@ export const RestaurantCard = ({
                     </StyledMetaRow>
                 </StyledCardContent>
             </StyledCardActionArea>
+
+            {hasOverlayActions && (
+                <StyledCardOverlayActions>
+                    {onEdit && (
+                        <StyledCardOverlayButton
+                            size="small"
+                            aria-label={editAriaLabel}
+                            onClick={onEdit}
+                        >
+                            <EditOutlinedIcon fontSize="small" />
+                        </StyledCardOverlayButton>
+                    )}
+                    {onDelete && (
+                        <StyledCardOverlayButton
+                            size="small"
+                            isDestructive
+                            aria-label={deleteAriaLabel}
+                            onClick={onDelete}
+                        >
+                            <DeleteOutlineOutlinedIcon fontSize="small" />
+                        </StyledCardOverlayButton>
+                    )}
+                </StyledCardOverlayActions>
+            )}
         </StyledRestaurantCard>
     );
 };

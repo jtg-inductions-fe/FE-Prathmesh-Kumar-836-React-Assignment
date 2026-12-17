@@ -11,4 +11,8 @@ export type RestaurantCardProps = {
     detailsPath: string;
     openLabel?: string;
     closedLabel?: string;
+    onEdit?: () => void;
+    onDelete?: () => void;
+    editAriaLabel?: string;
+    deleteAriaLabel?: string;
 };
