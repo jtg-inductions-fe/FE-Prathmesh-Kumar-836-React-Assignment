@@ -20,10 +20,10 @@ export const StyledAppBar = styled(AppBar)(({ theme: { palette } }) => ({
 }));
 
 export const StyledToolbar = styled(Toolbar, {
-    shouldForwardProp: (prop) => prop !== 'isAuthenticated',
-})<{ isAuthenticated: boolean }>(
-    ({ theme: { spacing, breakpoints, mixins }, isAuthenticated }) => ({
-        ...(isAuthenticated ? mixins.flexBetween() : mixins.flexCenter()),
+    shouldForwardProp: (prop) => prop !== 'isCentered',
+})<{ isCentered?: boolean }>(
+    ({ theme: { spacing, breakpoints, mixins }, isCentered }) => ({
+        ...(isCentered ? mixins.flexCenter() : mixins.flexBetween()),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
@@ -43,7 +43,8 @@ export const StyledToolbarGroup = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'hasStartPadding',
 })<{ hasStartPadding?: boolean }>(
     ({ theme: { spacing, breakpoints, mixins }, hasStartPadding }) => ({
-        ...mixins.flexBox(),
+        ...mixins.flexCenter(),
+        flexDirection: 'row',
         gap: spacing(2),
         ...(hasStartPadding && {
             paddingInlineStart: 0,
@@ -63,7 +64,8 @@ export const StyledMobileMenuButton = styled(IconButton)(
 );
 
 export const StyledBrandLink = styled(NavLink)(
-    ({ theme: { spacing, typography, palette, breakpoints } }) => ({
+    ({ theme: { spacing, typography, palette, mixins } }) => ({
+        ...mixins.flexAlignCenter(),
         display: 'inline-flex',
         gap: spacing(2),
         textDecoration: 'none',

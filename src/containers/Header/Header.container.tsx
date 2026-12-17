@@ -31,6 +31,9 @@ export const HeaderContainer = ({
         useState<HTMLElement | null>(null);
 
     const isOwner = role === 'owner';
+    const profileGreeting = HEADER_TEXT.PROFILE_GREETING(
+        getFirstWord(userName),
+    );
     const userInitial = userName.trim().charAt(0).toUpperCase() || 'U';
     const navItems: HeaderItem[] = [
         {
@@ -85,7 +88,7 @@ export const HeaderContainer = ({
                 open={Boolean(accountMenuAnchor)}
                 onClose={handleCloseAccountMenu}
             >
-                <MenuItem disabled>{userName}</MenuItem>
+                <MenuItem disabled>{profileGreeting}</MenuItem>
                 <Divider />
                 <MenuItem onClick={handleLogout}>{HEADER_TEXT.LOGOUT}</MenuItem>
             </Menu>
@@ -95,10 +98,10 @@ export const HeaderContainer = ({
     return (
         <Header
             brandName={HEADER_TEXT.BRAND_NAME}
-            brandPath={ROUTES.RESTAURANTS}
+            brandPath={isAuthenticated ? ROUTES.RESTAURANTS : ROUTES.AUTH}
             brandIcon={<RestaurantIcon fontSize="small" />}
-            navItems={navItems}
-            actions={actions}
+            navItems={isAuthenticated ? navItems : []}
+            actions={isAuthenticated ? actions : undefined}
             primaryNavAriaLabel={HEADER_TEXT.ARIA.PRIMARY_NAVIGATION}
             openMenuAriaLabel={HEADER_TEXT.ARIA.OPEN_MENU}
         />

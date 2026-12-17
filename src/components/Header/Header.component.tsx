@@ -58,7 +58,7 @@ export const Header = ({
     return (
         <>
             <StyledAppBar position="sticky" elevation={0}>
-                <StyledToolbar>
+                <StyledToolbar isCentered={!hasNavItems && !actions}>
                     <StyledToolbarGroup hasStartPadding>
                         {hasNavItems && (
                             <StyledMobileMenuButton

@@ -16,7 +16,7 @@ let theme = createTheme({
     mixins,
     components,
     typography: {
-        fontFamily: 'Inter',
+        fontFamily: 'Roboto Slab',
         ...typography.typographyUtil,
     },
     spacing: (factor: number) =>

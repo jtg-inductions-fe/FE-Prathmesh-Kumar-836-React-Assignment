@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import type { FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import type { AuthTab } from '@components';
 import { AuthPage } from '@components';
@@ -14,7 +15,6 @@ import {
     signupSuccess,
     verifyUserCredential,
 } from '@features';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { showNotification, useAppDispatch, useAppSelector } from '@store';
 import { getFirstWord } from '@utils';
 
