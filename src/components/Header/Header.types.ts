@@ -1,6 +1,5 @@
 import type { MouseEvent } from 'react';
 
-import type { UserRole } from '@features';
 export type HeaderItem = {
     label: string;
     path: string;
@@ -34,11 +33,4 @@ export type HeaderProps = {
     onOpenAccountMenu: (event: MouseEvent<HTMLElement>) => void;
     onCloseAccountMenu: () => void;
     onLogout: () => void;
-};
-
-export type HeaderContainerProps = {
-    role: UserRole;
-    userName: string;
-    cartItemCount?: number;
-    onLogout?: () => void;
 };

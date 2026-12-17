@@ -2,10 +2,11 @@ import { useState } from 'react';
 
 import type { MouseEvent } from 'react';
 
-import type { HeaderContainerProps, HeaderItem } from '@components';
-import { Header } from '@components';
-import { HEADER_TEXT } from '@components';
+import { Header, type HeaderItem } from '@components';
 import { ROUTES } from '@constants';
+
+import { HEADER_TEXT } from './Header.constants';
+import type { HeaderContainerProps } from './Header.types';
 
 export const HeaderContainer = ({
     role,

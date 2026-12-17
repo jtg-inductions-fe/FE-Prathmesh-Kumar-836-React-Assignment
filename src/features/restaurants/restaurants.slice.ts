@@ -1,5 +1,6 @@
-import { STORAGE_KEYS } from '@constants';
 import { createSlice } from '@reduxjs/toolkit';
+
+import { STORAGE_KEYS } from '@constants';
 import { isFiniteNumber, isRecord, loadFromStorage } from '@utils';
 
 import type {

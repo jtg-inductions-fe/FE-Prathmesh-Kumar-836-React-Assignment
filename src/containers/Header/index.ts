@@ -1,2 +1,2 @@
 export { HeaderContainer } from './Header.container';
-export type { HeaderContainerProps } from '@components';
+export type { HeaderContainerProps } from './Header.types';

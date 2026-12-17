@@ -1,6 +1,7 @@
-import { STORAGE_KEYS } from '@constants';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
+
+import { STORAGE_KEYS } from '@constants';
 import { isRecord, loadFromStorage, saveToStorage } from '@utils';
 
 import type { AuthSliceState, AuthUser } from './auth.types';
