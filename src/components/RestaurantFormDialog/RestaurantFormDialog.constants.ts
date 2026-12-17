@@ -1,0 +1,26 @@
+export const RESTAURANT_FORM_DEFAULTS = {
+    CREATE_TITLE: 'Add New Restaurant',
+    EDIT_TITLE: 'Edit Restaurant',
+    CREATE_SUBMIT_LABEL: 'Create Restaurant',
+    EDIT_SUBMIT_LABEL: 'Save Changes',
+    CANCEL_LABEL: 'Cancel',
+    FIELDS: {
+        NAME_LABEL: 'Restaurant Name',
+        NAME_PLACEHOLDER: 'e.g. Spice Garden',
+        CUISINES_LABEL: 'Cuisines (comma-separated)',
+        CUISINES_PLACEHOLDER: 'e.g. North Indian, Curry',
+        ADDRESS_LABEL: 'Address',
+        ADDRESS_PLACEHOLDER: 'e.g. 42 MG Road, Indiranagar',
+        DELIVERY_TIME_LABEL: 'Estimated Delivery Time',
+        DELIVERY_TIME_PLACEHOLDER: 'e.g. 25-30 min',
+        DIETARY_TYPE_LABEL: 'Dietary Type',
+        IMAGE_URL_LABEL: 'Cover Image URL',
+        IMAGE_URL_PLACEHOLDER: 'https://images.unsplash.com/...',
+        IS_OPEN_LABEL: 'Open Now (accepting orders)',
+    },
+    DIETARY_OPTIONS: [
+        { value: 'veg', label: 'Veg Only' },
+        { value: 'non-veg', label: 'Non-Veg Only' },
+        { value: 'both', label: 'Both (Veg & Non-Veg)' },
+    ] as const,
+} as const;
