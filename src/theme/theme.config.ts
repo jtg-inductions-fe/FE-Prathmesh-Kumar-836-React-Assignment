@@ -21,7 +21,7 @@ let theme = createTheme({
     spacing: (factor: number) =>
         theme.typography.pxToRem(factor * SCALING_FACTOR),
     typography: {
-        fontFamily: 'Inter',
+        fontFamily: 'Roboto Slab',
         ...typography.typographyUtil,
     },
 });

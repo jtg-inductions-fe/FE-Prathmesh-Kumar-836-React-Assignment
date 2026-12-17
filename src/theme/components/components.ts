@@ -1,7 +1,6 @@
 import type { Components, Theme } from '@mui/material/styles';
 
-import InterRegularTTF from '@assets/fonts/inter/inter-regular.ttf';
-import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
+import RobotoSlabVariableTTF from '@assets/fonts/roboto-slab/RobotoSlab-VariableFont_wght.ttf';
 import { LAYOUT } from '@constants';
 
 export const components: Components<Theme> = {
@@ -9,10 +8,10 @@ export const components: Components<Theme> = {
         styleOverrides: ({ palette }) => ({
             '@font-face': {
                 fontDisplay: 'swap',
-                fontFamily: 'Inter',
+                fontFamily: 'Roboto Slab',
                 fontStyle: 'normal',
-                fontWeight: '400 700',
-                src: `url(${InterRegularWOFF2}) format('woff2'), url(${InterRegularTTF}) format('truetype')`,
+                fontWeight: '100 900',
+                src: `url(${RobotoSlabVariableTTF}) format('truetype')`,
             },
             html: {
                 fontSize: '62.5%',

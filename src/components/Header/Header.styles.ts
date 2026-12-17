@@ -23,10 +23,10 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
 });
 
 export const StyledToolbar = styled(Toolbar, {
-    shouldForwardProp: (prop) => prop !== 'isAuthenticated',
-})<{ isAuthenticated: boolean }>(
-    ({ theme: { spacing, breakpoints, mixins }, isAuthenticated }) => ({
-        ...(isAuthenticated ? mixins.flexBetween() : mixins.flexCenter()),
+    shouldForwardProp: (prop) => prop !== 'isCentered',
+})<{ isCentered?: boolean }>(
+    ({ theme: { spacing, breakpoints, mixins }, isCentered }) => ({
+        ...(isCentered ? mixins.flexCenter() : mixins.flexBetween()),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
@@ -44,13 +44,10 @@ export const StyledToolbar = styled(Toolbar, {
 
 export const StyledToolbarGroup = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'hasStartPadding',
-})<{ hasStartPadding?: boolean }>(({ theme, hasStartPadding }) => {
-    const { breakpoints, spacing } = theme;
-    return {
-        display: 'flex',
+})<{ hasStartPadding?: boolean }>(
+    ({ theme: { spacing, breakpoints, mixins }, hasStartPadding }) => ({
+        ...mixins.flexCenter(),
         flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
         gap: spacing(2),
         ...(hasStartPadding && {
             paddingInlineStart: 0,
@@ -58,8 +55,8 @@ export const StyledToolbarGroup = styled(Stack, {
                 paddingInlineStart: spacing(2),
             },
         }),
-    };
-});
+    }),
+);
 
 export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
     const { breakpoints } = theme;
@@ -70,9 +67,9 @@ export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
     };
 });
 
-export const StyledBrandLink = styled(NavLink)(({ theme }) => {
-    const { palette, typography, breakpoints, spacing } = theme;
-    return {
+export const StyledBrandLink = styled(NavLink)(
+    ({ theme: { breakpoints, spacing, typography, palette, mixins } }) => ({
+        ...mixins.flexAlignCenter(),
         display: 'inline-flex',
         gap: spacing(2),
         textDecoration: 'none',
@@ -82,8 +79,8 @@ export const StyledBrandLink = styled(NavLink)(({ theme }) => {
         [breakpoints.up('sm')]: {
             fontSize: typography.pxToRem(20),
         },
-    };
-});
+    }),
+);
 
 export const StyledBrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(({
     theme,
