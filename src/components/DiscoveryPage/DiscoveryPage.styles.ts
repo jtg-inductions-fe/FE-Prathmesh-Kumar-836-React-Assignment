@@ -1,4 +1,9 @@
-import { Stack, TextField } from '@mui/material';
+import {
+    Stack,
+    TextField,
+    ToggleButton,
+    ToggleButtonGroup,
+} from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
@@ -14,6 +19,19 @@ export const StyledDiscoveryToolbar = styled(Stack)(
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
+            gap: spacing(4),
+        },
+    }),
+);
+
+export const StyledDiscoveryFilters = styled(Stack)(
+    ({ theme: { spacing, breakpoints } }) => ({
+        gap: spacing(3),
+        alignItems: 'center',
+        [breakpoints.up('md')]: {
+            flexDirection: 'row',
+            flex: 1,
+            gap: spacing(4),
         },
     }),
 );
@@ -27,6 +45,55 @@ export const StyledSearchField = styled(TextField)(
         '& .MuiOutlinedInput-root': {
             borderRadius: LAYOUT.borderRadius.md,
             backgroundColor: palette.background.paper,
+        },
+    }),
+);
+
+export const StyledDietaryToggleGroup = styled(ToggleButtonGroup)(
+    ({ theme: { palette, spacing } }) => ({
+        backgroundColor: palette.background.paper,
+        border: `1px solid ${palette.divider}`,
+        borderRadius: LAYOUT.borderRadius.pill,
+        padding: spacing(0.75),
+        gap: spacing(0.5),
+        flexShrink: 0,
+    }),
+);
+
+export const StyledDietaryToggleButton = styled(ToggleButton, {
+    shouldForwardProp: (prop) => prop !== 'filterTone',
+})<{ filterTone?: 'default' | 'veg' }>(
+    ({ theme: { palette, spacing, typography }, filterTone = 'default' }) => ({
+        border: 0,
+        borderRadius: LAYOUT.borderRadius.pill,
+        padding: spacing(1.25, 3.5),
+        fontSize: typography.pxToRem(13),
+        fontWeight: typography.fontWeightMedium,
+        lineHeight: 1.2,
+        textTransform: 'none',
+        color:
+            filterTone === 'veg' ? palette.success.dark : palette.text.primary,
+        '&:hover': {
+            backgroundColor: palette.background.default,
+        },
+        '&.Mui-selected': {
+            backgroundColor: palette.primary.main,
+            color: palette.primary.contrastText,
+            '&:hover': {
+                backgroundColor: palette.primary.dark,
+            },
+        },
+    }),
+);
+
+export const StyledToolbarAction = styled(Stack)(
+    ({ theme: { breakpoints } }) => ({
+        alignItems: 'stretch',
+        [breakpoints.up('sm')]: {
+            alignItems: 'center',
+        },
+        [breakpoints.up('md')]: {
+            flexShrink: 0,
         },
     }),
 );

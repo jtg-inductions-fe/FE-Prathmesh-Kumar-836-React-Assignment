@@ -1,6 +1,7 @@
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
 export type {
+    DietaryFilterOption,
     DiscoveryPageProps,
     DiscoveryRestaurantItem,
 } from './DiscoveryPage';
