@@ -13,6 +13,7 @@ import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
 import {
     AuthPageContainer,
+    DiscoveryPageContainer,
     MainLayoutContainer,
     ToastContainer,
 } from '@containers';
@@ -55,7 +56,32 @@ const router = createBrowserRouter([
         element: <RootLayout />,
         children: [
             {
-                element: <RouteGuard requireAuth={false} />,
+                path: ROUTES.AUTH,
+                element: <AuthPageContainer />,
+            },
+        ],
+    },
+    {
+        element: (
+            <RouteGuard>
+                <MainLayoutContainer />
+            </RouteGuard>
+        ),
+        children: [
+            {
+                path: ROUTES.RESTAURANTS,
+                element: <DiscoveryPageContainer />,
+            },
+            {
+                path: ROUTES.RESTAURANT_DETAILS(),
+                element: <RoutePlaceholder title="Restaurant Details & Menu" />,
+            },
+            {
+                path: ROUTES.ORDERS,
+                element: <RoutePlaceholder title="Orders Portal" />,
+            },
+            {
+                element: <RouteGuard allowedRoles={['customer']} />,
                 children: [
                     {
                         path: ROUTES.AUTH,
