@@ -21,3 +21,8 @@ export type {
     RestaurantCardProps,
 } from './RestaurantCard';
 export { RestaurantCard } from './RestaurantCard';
+export type {
+    RestaurantFormDialogProps,
+    RestaurantFormMode,
+} from './RestaurantFormDialog';
+export { RestaurantFormDialog } from './RestaurantFormDialog';
