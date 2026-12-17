@@ -6,6 +6,7 @@ import {
     CardContent,
     CardMedia,
     type CardMediaProps,
+    IconButton,
     Paper,
     Stack,
     SvgIcon,
@@ -17,6 +18,7 @@ import { alpha, styled } from '@mui/material/styles';
 import { COLORS, LAYOUT } from '@constants';
 
 export const StyledRestaurantCard = styled(Card)(({ theme: { palette } }) => ({
+    position: 'relative',
     height: '100%',
     transition:
         'transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease',
@@ -24,6 +26,32 @@ export const StyledRestaurantCard = styled(Card)(({ theme: { palette } }) => ({
         transform: 'translateY(-2px)',
         borderColor: palette.primary.light,
         boxShadow: `0 6px 18px ${alpha(palette.secondary.dark, 0.08)}`,
+    },
+}));
+
+export const StyledCardOverlayActions = styled(Stack)(
+    ({ theme: { spacing } }) => ({
+        position: 'absolute',
+        top: spacing(4),
+        right: spacing(4),
+        zIndex: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing(1),
+    }),
+);
+
+export const StyledCardOverlayButton = styled(IconButton, {
+    shouldForwardProp: (prop) => prop !== 'isDestructive',
+})<{ isDestructive?: boolean }>(({ theme: { palette }, isDestructive }) => ({
+    backgroundColor: alpha(palette.background.paper, 0.92),
+    color: isDestructive ? palette.error.main : palette.text.primary,
+    border: `1px solid ${palette.divider}`,
+    boxShadow: `0 2px 6px ${alpha(palette.secondary.dark, 0.12)}`,
+    '&:hover': {
+        backgroundColor: isDestructive
+            ? palette.error.light
+            : palette.background.paper,
     },
 }));
 
