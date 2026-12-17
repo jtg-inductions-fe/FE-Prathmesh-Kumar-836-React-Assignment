@@ -79,8 +79,9 @@ export const AuthFormPanel = styled('div')(({ theme }) => {
     };
 });
 
-export const StyledAuthFormTab = styled(Tab)(() => ({
+export const StyledAuthFormTab = styled(Tab)(({ theme: { typography } }) => ({
     borderRadius: LAYOUT.borderRadius.sm,
+    fontWeight: typography.fontWeightBold,
 }));
 
 export const AuthForm = styled('form')(({ theme }) => {

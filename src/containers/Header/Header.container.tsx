@@ -22,6 +22,7 @@ import {
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
 import { logout } from '@slices';
+import { getFirstWord } from '@utils';
 
 import { HEADER_TEXT } from './Header.constants';
 import {
@@ -53,11 +54,14 @@ export const HeaderContainer = () => {
         0,
     );
 
-    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [accountMenuAnchor, setAccountMenuAnchor] =
         useState<HTMLElement | null>(null);
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     const isOwner = role === 'owner';
+    const profileGreeting = HEADER_TEXT.PROFILE_GREETING(
+        getFirstWord(userName),
+    );
     const userInitial = userName.trim().charAt(0).toUpperCase() || 'U';
     const navItems: HeaderItem[] = [
         {
@@ -169,7 +173,9 @@ export const HeaderContainer = () => {
                                     open={Boolean(accountMenuAnchor)}
                                     onClose={handleCloseAccountMenu}
                                 >
-                                    <MenuItem disabled>{userName}</MenuItem>
+                                    <MenuItem disabled>
+                                        {profileGreeting}
+                                    </MenuItem>
                                     <Divider />
                                     <MenuItem onClick={handleLogout}>
                                         {HEADER_TEXT.LOGOUT}
