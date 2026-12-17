@@ -1,6 +1,6 @@
 import type { DailyStoreHours, Restaurant } from './restaurants.types';
 
-const DEFAULT_STORE_HOURS: DailyStoreHours[] = [
+export const DEFAULT_STORE_HOURS: DailyStoreHours[] = [
     { day: 'Monday', openTime: '10:00', closeTime: '23:00', isClosed: false },
     { day: 'Tuesday', openTime: '10:00', closeTime: '23:00', isClosed: false },
     {
