@@ -1,19 +1,19 @@
 import { Outlet } from 'react-router';
 
-import { Box, Container } from '@mui/material';
-
-import { LAYOUT } from '@constants';
+import { HeaderContainer } from '@containers';
 import { logout } from '@features';
 import { useAppDispatch, useAppSelector } from '@store';
 
-import { HeaderContainer } from '../Header';
+import { StyledMainContent, StyledMainLayoutRoot } from './MainLayout.styles';
 
 /**
  * Authenticated main layout rendering the shared Header and responsive main content container.
  */
 export const MainLayoutContainer = () => {
     const dispatch = useAppDispatch();
-    const { currentUser } = useAppSelector((state) => state.auth);
+    const { isAuthenticated, currentUser } = useAppSelector(
+        (state) => state.auth,
+    );
     const cartItems = useAppSelector((state) => state.cart.items);
 
     const role = currentUser?.role ?? 'customer';
@@ -28,30 +28,17 @@ export const MainLayoutContainer = () => {
     };
 
     return (
-        <Box
-            sx={{
-                minHeight: '100vh',
-                display: 'flex',
-                flexDirection: 'column',
-            }}
-        >
+        <StyledMainLayoutRoot>
             <HeaderContainer
+                isAuthenticated={isAuthenticated}
                 role={role}
                 userName={userName}
                 cartItemCount={cartItemCount}
                 onLogout={handleLogout}
             />
-            <Container
-                component="main"
-                maxWidth={false}
-                sx={{
-                    maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
-                    py: { xs: 4, sm: 5, md: 6 },
-                    px: { xs: 4, sm: 6, md: 8 },
-                }}
-            >
+            <StyledMainContent component="main" maxWidth={false}>
                 <Outlet />
-            </Container>
-        </Box>
+            </StyledMainContent>
+        </StyledMainLayoutRoot>
     );
 };

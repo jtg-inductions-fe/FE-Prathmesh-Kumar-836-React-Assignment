@@ -21,7 +21,7 @@ const typographyUtil: TypographyUtils = {
  * @returns TypographyOptions for ZestPlate.
  */
 const typographyStyle = (theme: Theme): TypographyOptions => ({
-    fontFamily: `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`,
+    fontFamily: `'Roboto Slab', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, serif`,
     htmlFontSize: HTML_FONT_SIZE,
 
     fontWeightLight: 400,
@@ -34,8 +34,8 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
         fontWeight: 700,
         lineHeight: typographyUtil.pxToRem(32),
         [theme.breakpoints.up('md')]: {
-            fontSize: typographyUtil.pxToRem(28),
-            lineHeight: typographyUtil.pxToRem(36),
+            fontSize: typographyUtil.pxToRem(64),
+            lineHeight: typographyUtil.pxToRem(64),
         },
     },
     h2: {

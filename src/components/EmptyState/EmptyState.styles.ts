@@ -3,7 +3,8 @@ import { styled } from '@mui/material/styles';
 
 export const StyledEmptyRoot = styled(Paper)(
     ({ theme: { spacing, palette, mixins } }) => ({
-        ...mixins.flexBox({ flexDirection: 'column' }),
+        ...mixins.flexCenter(),
+        flexDirection: 'column',
         textAlign: 'center',
         gap: spacing(2),
         padding: spacing(8),
