@@ -107,6 +107,7 @@ export const RestaurantFormDialog = ({
                                             RESTAURANT_FORM_DEFAULTS.FIELDS
                                                 .DIETARY_TYPE_LABEL
                                         }
+                                        helperText={'\u00A0'}
                                     >
                                         {RESTAURANT_FORM_DEFAULTS.DIETARY_OPTIONS.map(
                                             (option) => (
