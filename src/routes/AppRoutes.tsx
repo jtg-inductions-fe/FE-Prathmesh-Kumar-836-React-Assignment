@@ -6,7 +6,7 @@ import { Card, CardContent, Typography } from '@mui/material';
 
 import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
-import { FeedbackSnackbarContainer, MainLayoutContainer } from '@containers';
+import { MainLayoutContainer, ToastContainer } from '@containers';
 import { useAppSelector } from '@store';
 
 import { RouteGuard } from './RouteGuard';
@@ -99,6 +99,6 @@ export const AppRoutes = () => (
         <Suspense fallback={<LoadingState isFullHeight />}>
             <RouterProvider router={router} />
         </Suspense>
-        <FeedbackSnackbarContainer />
+        <ToastContainer />
     </>
 );

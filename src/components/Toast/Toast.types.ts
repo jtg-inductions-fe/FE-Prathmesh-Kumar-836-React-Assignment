@@ -1,6 +1,6 @@
 import type { NotificationSeverity } from '@store';
 
-export type FeedbackSnackbarProps = {
+export type ToastProps = {
     notificationKey?: number | string;
     isOpen?: boolean;
     message?: string;

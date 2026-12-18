@@ -1,12 +1,12 @@
-import { FeedbackSnackbar } from '@components';
+import { Toast } from '@components';
 import { hideNotification, useAppDispatch, useAppSelector } from '@store';
 
-export const FeedbackSnackbarContainer = () => {
+export const ToastContainer = () => {
     const dispatch = useAppDispatch();
     const notification = useAppSelector((state) => state.ui.notification);
 
     return (
-        <FeedbackSnackbar
+        <Toast
             notificationKey={notification.id}
             isOpen={notification.isOpen}
             message={notification.message}

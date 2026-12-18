@@ -3,7 +3,7 @@ import { styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const StyledFeedbackAlert = styled(Alert)(() => ({
+export const StyledToastAlert = styled(Alert)(() => ({
     width: '100%',
     borderRadius: LAYOUT.borderRadius.md,
 }));

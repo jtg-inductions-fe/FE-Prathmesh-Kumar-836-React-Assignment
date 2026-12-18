@@ -1,4 +1,3 @@
-export { FeedbackSnackbarContainer } from './FeedbackSnackbar';
-export type { HeaderContainerProps } from './Header';
+export { ToastContainer } from './Toast';
 export { HeaderContainer } from './Header';
 export { MainLayoutContainer } from './MainLayout';

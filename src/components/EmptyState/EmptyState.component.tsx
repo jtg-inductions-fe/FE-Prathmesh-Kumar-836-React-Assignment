@@ -16,9 +16,11 @@ export const EmptyState = ({
     handleAction,
 }: EmptyStateProps) => (
     <StyledEmptyRoot elevation={0}>
-        <StyledEmptyIconWrapper>
-            {icon ?? <InboxOutlinedIcon fontSize="medium" />}
-        </StyledEmptyIconWrapper>
+        {icon && (
+            <StyledEmptyIconWrapper>
+                <InboxOutlinedIcon fontSize="medium" />
+            </StyledEmptyIconWrapper>
+        )}
         <Typography variant="h4" component="h2">
             {title}
         </Typography>

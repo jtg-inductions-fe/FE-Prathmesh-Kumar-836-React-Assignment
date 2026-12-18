@@ -1,27 +1,27 @@
 import { Snackbar } from '@mui/material';
 
-import { FEEDBACK_SNACKBAR_CONFIG } from './FeedbackSnackbar.constants';
-import { StyledFeedbackAlert } from './FeedbackSnackbar.styles';
-import type { FeedbackSnackbarProps } from './FeedbackSnackbar.types';
+import { TOAST_CONFIG } from './Toast.constants';
+import { StyledToastAlert } from './Toast.styles';
+import type { ToastProps } from './Toast.types';
 
 /**
  * Reusable toast notification.
  */
-export const FeedbackSnackbar = ({
+export const Toast = ({
     notificationKey,
     isOpen,
     message,
     severity = 'info',
     onClose,
-}: FeedbackSnackbarProps) => (
+}: ToastProps) => (
     <Snackbar
         key={notificationKey}
         open={isOpen}
-        autoHideDuration={FEEDBACK_SNACKBAR_CONFIG.AUTO_HIDE_DURATION_MS}
+        autoHideDuration={TOAST_CONFIG.AUTO_HIDE_DURATION_MS}
         onClose={onClose}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
     >
-        <StyledFeedbackAlert
+        <StyledToastAlert
             onClose={onClose}
             severity={severity}
             role={
@@ -32,6 +32,6 @@ export const FeedbackSnackbar = ({
             variant="filled"
         >
             {message}
-        </StyledFeedbackAlert>
+        </StyledToastAlert>
     </Snackbar>
 );
