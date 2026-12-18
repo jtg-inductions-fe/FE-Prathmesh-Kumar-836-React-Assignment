@@ -35,7 +35,16 @@ export type {
     MenuCategory,
     MenuItem,
     Restaurant,
+    RestaurantFormValues,
     RestaurantsSliceState,
+} from './restaurants';
+export {
+    addRestaurant,
+    DEFAULT_STORE_HOURS,
+    deleteRestaurant,
+    parseCuisinesInput,
+    restaurantFormSchema,
+    updateRestaurant,
 } from './restaurants';
 export type {
     NotificationSeverity,
