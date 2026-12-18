@@ -23,9 +23,11 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
 });
 
 export const StyledToolbar = styled(Toolbar)(({ theme }) => {
-    const { breakpoints, mixins, spacing } = theme;
+    const { breakpoints, spacing } = theme;
     return {
-        ...mixins.flexBox({ justifyContent: 'space-between' }),
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
@@ -44,9 +46,11 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => {
 export const StyledToolbarGroup = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'hasStartPadding',
 })<{ hasStartPadding?: boolean }>(({ theme, hasStartPadding }) => {
-    const { breakpoints, mixins, spacing } = theme;
+    const { breakpoints, spacing } = theme;
     return {
-        ...mixins.flexBox(),
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         gap: spacing(2),
         ...(hasStartPadding && {
             paddingInlineStart: 0,

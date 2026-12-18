@@ -2,9 +2,12 @@ import { Avatar, Paper } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 export const StyledEmptyRoot = styled(Paper)(({ theme }) => {
-    const { mixins, palette, spacing } = theme;
+    const { palette, spacing } = theme;
     return {
-        ...mixins.flexBox({ flexDirection: 'column' }),
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
         textAlign: 'center',
         gap: spacing(2),
         padding: spacing(8),
