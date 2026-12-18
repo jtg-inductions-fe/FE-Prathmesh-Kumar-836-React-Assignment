@@ -30,14 +30,18 @@ export const StyledRestaurantCard = styled(Card)(({ theme: { palette } }) => ({
 }));
 
 export const StyledCardOverlayActions = styled(Stack)(
-    ({ theme: { spacing } }) => ({
+    ({ theme: { spacing, breakpoints } }) => ({
         position: 'absolute',
-        top: spacing(4),
-        right: spacing(4),
+        top: spacing(3.5),
+        right: spacing(3.5),
         zIndex: 1,
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing(1),
+        [breakpoints.up('sm')]: {
+            top: spacing(4),
+            right: spacing(4),
+        },
     }),
 );
 
@@ -67,9 +71,12 @@ export const StyledCardActionArea = styled(CardActionArea)(
 ) => React.ReactElement;
 
 export const StyledCardMediaWrapper = styled(Stack)(
-    ({ theme: { spacing } }) => ({
+    ({ theme: { spacing, breakpoints } }) => ({
         position: 'relative',
-        padding: spacing(2.5, 2.5, 0),
+        padding: spacing(2, 2, 0),
+        [breakpoints.up('sm')]: {
+            padding: spacing(2.5, 2.5, 0),
+        },
     }),
 );
 
@@ -115,12 +122,18 @@ export const StyledRatingIcon = styled(StarRoundedIcon)(
 );
 
 export const StyledCardContent = styled(CardContent)(
-    ({ theme: { spacing, mixins } }) => ({
+    ({ theme: { spacing, mixins, breakpoints } }) => ({
         ...mixins.flexColumn(),
         gap: spacing(1),
-        padding: spacing(3.5, 3, 3),
+        padding: spacing(3, 2.5, 2.5),
         '&:last-child': {
-            paddingBottom: spacing(3),
+            paddingBottom: spacing(2.5),
+        },
+        [breakpoints.up('sm')]: {
+            padding: spacing(3.5, 3, 3),
+            '&:last-child': {
+                paddingBottom: spacing(3),
+            },
         },
     }),
 );
@@ -134,9 +147,13 @@ export const StyledTitleRow = styled(Stack)(
 );
 
 export const StyledRestaurantName = styled(Typography)<TypographyProps<'h2'>>(
-    ({ theme: { mixins, typography } }) => ({
+    ({ theme: { mixins, typography, breakpoints } }) => ({
         ...mixins.lineClamp(1),
         fontWeight: typography.fontWeightBold,
+        fontSize: typography.pxToRem(15),
+        [breakpoints.up('sm')]: {
+            fontSize: typography.pxToRem(16),
+        },
     }),
 );
 
