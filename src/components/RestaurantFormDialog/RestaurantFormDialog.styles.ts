@@ -7,14 +7,21 @@ import {
 import { styled } from '@mui/material/styles';
 
 export const StyledDialogTitle = styled(DialogTitle)(
-    ({ theme: { typography } }) => ({
+    ({ theme: { typography, spacing, breakpoints } }) => ({
         fontWeight: typography.fontWeightBold,
+        padding: spacing(2.5, 2.5, 1.5),
+        [breakpoints.up('sm')]: {
+            padding: spacing(3, 3, 1.5),
+        },
     }),
 );
 
 export const StyledDialogContent = styled(DialogContent)(
-    ({ theme: { spacing } }) => ({
-        paddingTop: spacing(2),
+    ({ theme: { spacing, breakpoints } }) => ({
+        padding: spacing(1.5, 2.5),
+        [breakpoints.up('sm')]: {
+            padding: spacing(2, 3),
+        },
     }),
 );
 
@@ -28,13 +35,25 @@ export const StyledFormRow = styled(Stack)(
         gap: spacing(1.5),
         [breakpoints.up('sm')]: {
             flexDirection: 'row',
+            alignItems: 'flex-start',
         },
     }),
 );
 
 export const StyledDialogActions = styled(DialogActions)(
-    ({ theme: { spacing } }) => ({
-        padding: spacing(2, 3, 3),
+    ({ theme: { spacing, breakpoints } }) => ({
+        flexDirection: 'column-reverse',
+        alignItems: 'stretch',
+        padding: spacing(1.5, 2.5, 2.5),
         gap: spacing(1.5),
+        '& > :not(style) ~ :not(style)': {
+            marginLeft: 0,
+        },
+        [breakpoints.up('sm')]: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+            padding: spacing(2, 3, 3),
+        },
     }),
 );

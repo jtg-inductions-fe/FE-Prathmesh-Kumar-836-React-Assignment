@@ -8,9 +8,14 @@ import { styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const StyledDiscoveryRoot = styled(Stack)(({ theme: { spacing } }) => ({
-    gap: spacing(5),
-}));
+export const StyledDiscoveryRoot = styled(Stack)(
+    ({ theme: { spacing, breakpoints } }) => ({
+        gap: spacing(4),
+        [breakpoints.up('md')]: {
+            gap: spacing(6),
+        },
+    }),
+);
 
 export const StyledDiscoveryToolbar = styled(Stack)(
     ({ theme: { spacing, breakpoints } }) => ({
@@ -27,7 +32,10 @@ export const StyledDiscoveryToolbar = styled(Stack)(
 export const StyledDiscoveryFilters = styled(Stack)(
     ({ theme: { spacing, breakpoints } }) => ({
         gap: spacing(3),
-        alignItems: 'center',
+        alignItems: 'stretch',
+        [breakpoints.up('sm')]: {
+            alignItems: 'center',
+        },
         [breakpoints.up('md')]: {
             flexDirection: 'row',
             flex: 1,
@@ -40,6 +48,7 @@ export const StyledSearchField = styled(TextField)(
     ({ theme: { palette, typography, breakpoints } }) => ({
         width: '100%',
         [breakpoints.up('md')]: {
+            flex: 1,
             maxWidth: typography.pxToRem(380),
         },
         '& .MuiOutlinedInput-root': {
@@ -50,23 +59,31 @@ export const StyledSearchField = styled(TextField)(
 );
 
 export const StyledDietaryToggleGroup = styled(ToggleButtonGroup)(
-    ({ theme: { palette, spacing } }) => ({
+    ({ theme: { palette, spacing, breakpoints } }) => ({
+        width: '100%',
         backgroundColor: palette.background.paper,
         border: `1px solid ${palette.divider}`,
         borderRadius: LAYOUT.borderRadius.pill,
         padding: spacing(0.75),
         gap: spacing(0.5),
         flexShrink: 0,
+        [breakpoints.up('sm')]: {
+            width: 'auto',
+        },
     }),
 );
 
 export const StyledDietaryToggleButton = styled(ToggleButton, {
     shouldForwardProp: (prop) => prop !== 'filterTone',
 })<{ filterTone?: 'default' | 'veg' }>(
-    ({ theme: { palette, spacing, typography }, filterTone = 'default' }) => ({
+    ({
+        theme: { palette, spacing, typography, breakpoints },
+        filterTone = 'default',
+    }) => ({
+        flex: 1,
         border: 0,
         borderRadius: LAYOUT.borderRadius.pill,
-        padding: spacing(1.25, 3.5),
+        padding: spacing(1.25, 2.5),
         fontSize: typography.pxToRem(13),
         fontWeight: typography.fontWeightMedium,
         lineHeight: 1.2,
@@ -82,6 +99,10 @@ export const StyledDietaryToggleButton = styled(ToggleButton, {
             '&:hover': {
                 backgroundColor: palette.primary.dark,
             },
+        },
+        [breakpoints.up('sm')]: {
+            flex: 'initial',
+            padding: spacing(1.25, 3.5),
         },
     }),
 );
