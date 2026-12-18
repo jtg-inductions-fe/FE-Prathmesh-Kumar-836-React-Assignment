@@ -13,14 +13,18 @@ import { styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const StyledAppBar = styled(AppBar)(({ theme: { palette } }) => ({
-    backgroundColor: palette.background.paper,
-    color: palette.text.primary,
-    borderBottom: `1px solid ${palette.divider}`,
-}));
+export const StyledAppBar = styled(AppBar)(({ theme }) => {
+    const { palette } = theme;
+    return {
+        backgroundColor: palette.background.paper,
+        color: palette.text.primary,
+        borderBottom: `1px solid ${palette.divider}`,
+    };
+});
 
-export const StyledToolbar = styled(Toolbar)(
-    ({ theme: { spacing, breakpoints, mixins } }) => ({
+export const StyledToolbar = styled(Toolbar)(({ theme }) => {
+    const { breakpoints, mixins, spacing } = theme;
+    return {
         ...mixins.flexBox({ justifyContent: 'space-between' }),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
@@ -34,13 +38,14 @@ export const StyledToolbar = styled(Toolbar)(
         [breakpoints.up('md')]: {
             paddingInline: spacing(6),
         },
-    }),
-);
+    };
+});
 
 export const StyledToolbarGroup = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'hasStartPadding',
-})<{ hasStartPadding?: boolean }>(
-    ({ theme: { spacing, breakpoints, mixins }, hasStartPadding }) => ({
+})<{ hasStartPadding?: boolean }>(({ theme, hasStartPadding }) => {
+    const { breakpoints, mixins, spacing } = theme;
+    return {
         ...mixins.flexBox(),
         gap: spacing(2),
         ...(hasStartPadding && {
@@ -49,19 +54,21 @@ export const StyledToolbarGroup = styled(Stack, {
                 paddingInlineStart: spacing(2),
             },
         }),
-    }),
-);
+    };
+});
 
-export const StyledMobileMenuButton = styled(IconButton)(
-    ({ theme: { breakpoints } }) => ({
+export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
+    const { breakpoints } = theme;
+    return {
         [breakpoints.up('sm')]: {
             display: 'none',
         },
-    }),
-);
+    };
+});
 
-export const StyledBrandLink = styled(NavLink)(
-    ({ theme: { spacing, typography, palette, breakpoints } }) => ({
+export const StyledBrandLink = styled(NavLink)(({ theme }) => {
+    const { palette, typography, breakpoints, spacing } = theme;
+    return {
         display: 'inline-flex',
         alignItems: 'center',
         gap: spacing(2),
@@ -72,20 +79,26 @@ export const StyledBrandLink = styled(NavLink)(
         [breakpoints.up('sm')]: {
             fontSize: typography.pxToRem(20),
         },
-    }),
-);
+    };
+});
 
-export const StyledBrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(
-    ({ theme: { palette, typography } }) => ({
+export const StyledBrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(({
+    theme,
+}) => {
+    const { palette, typography } = theme;
+    return {
         width: typography.pxToRem(30),
         height: typography.pxToRem(30),
         backgroundColor: palette.primary.main,
         color: palette.primary.contrastText,
-    }),
-);
+    };
+});
 
-export const StyledDesktopNav = styled(Stack)<StackProps<'nav'>>(
-    ({ theme: { breakpoints, spacing } }) => ({
+export const StyledDesktopNav = styled(Stack)<StackProps<'nav'>>(({
+    theme,
+}) => {
+    const { breakpoints, spacing } = theme;
+    return {
         display: 'none',
         flexDirection: 'row',
         alignItems: 'center',
@@ -93,11 +106,12 @@ export const StyledDesktopNav = styled(Stack)<StackProps<'nav'>>(
             display: 'flex',
             columnGap: spacing(6),
         },
-    }),
-);
+    };
+});
 
-export const StyledNavLink = styled(NavLink)(
-    ({ theme: { spacing, typography, palette } }) => ({
+export const StyledNavLink = styled(NavLink)(({ theme }) => {
+    const { spacing, typography, palette } = theme;
+    return {
         textDecoration: 'none',
         color: palette.text.secondary,
         fontWeight: typography.fontWeightMedium,
@@ -113,13 +127,14 @@ export const StyledNavLink = styled(NavLink)(
             textDecorationThickness: '2px',
             textUnderlineOffset: spacing(2),
         },
-    }),
-);
+    };
+});
 
-export const StyledDrawerContent = styled(Stack)(
-    ({ theme: { spacing, typography } }) => ({
+export const StyledDrawerContent = styled(Stack)(({ theme }) => {
+    const { spacing, typography } = theme;
+    return {
         width: typography.pxToRem(260),
         padding: spacing(4),
         gap: spacing(2),
-    }),
-);
+    };
+});

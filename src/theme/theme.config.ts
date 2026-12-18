@@ -11,16 +11,16 @@ import { breakpoints, mixins, palette, typography } from './foundations';
 Initialize the theme with base theme elements (excluding typography styles and spacing to ensure the theme has correct breakpoints and pxToRem function set.)
 */
 let theme = createTheme({
-    palette,
     breakpoints,
-    mixins,
     components,
+    mixins,
+    palette,
+    spacing: (factor: number) =>
+        theme.typography.pxToRem(factor * SCALING_FACTOR),
     typography: {
         fontFamily: 'Inter',
         ...typography.typographyUtil,
     },
-    spacing: (factor: number) =>
-        theme.typography.pxToRem(factor * SCALING_FACTOR),
 });
 
 /* Extend the base theme with additional configurations */
