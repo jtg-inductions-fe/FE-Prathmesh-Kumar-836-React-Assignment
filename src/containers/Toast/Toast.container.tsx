@@ -3,14 +3,16 @@ import { hideNotification, useAppDispatch, useAppSelector } from '@store';
 
 export const ToastContainer = () => {
     const dispatch = useAppDispatch();
-    const notification = useAppSelector((state) => state.ui.notification);
+    const { id, isOpen, message, severity } = useAppSelector(
+        (state) => state.ui.notification,
+    );
 
     return (
         <Toast
-            notificationKey={notification.id}
-            isOpen={notification.isOpen}
-            message={notification.message}
-            severity={notification.severity}
+            notificationKey={id}
+            isOpen={isOpen}
+            message={message}
+            severity={severity}
             onClose={() => dispatch(hideNotification())}
         />
     );

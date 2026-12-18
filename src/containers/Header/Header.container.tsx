@@ -15,16 +15,23 @@ import {
 
 import { Header, type HeaderItem } from '@components';
 import { ROUTES } from '@constants';
+import { logout } from '@features';
+import { useAppDispatch, useAppSelector } from '@store';
 
 import { HEADER_TEXT } from './Header.constants';
-import type { HeaderContainerProps } from './Header.types';
 
-export const HeaderContainer = ({
-    role,
-    userName,
-    cartItemCount = 0,
-    onLogout,
-}: HeaderContainerProps) => {
+export const HeaderContainer = () => {
+    const dispatch = useAppDispatch();
+    const { currentUser } = useAppSelector((state) => state.auth);
+    const { items: cartItems } = useAppSelector((state) => state.cart);
+
+    const role = currentUser?.role ?? 'customer';
+    const userName = currentUser?.name ?? '';
+    const cartItemCount = cartItems.reduce(
+        (sum, item) => sum + item.quantity,
+        0,
+    );
+
     const [accountMenuAnchor, setAccountMenuAnchor] =
         useState<HTMLElement | null>(null);
 
@@ -53,7 +60,7 @@ export const HeaderContainer = ({
 
     const handleLogout = () => {
         setAccountMenuAnchor(null);
-        onLogout?.();
+        dispatch(logout());
     };
 
     const actions = (
