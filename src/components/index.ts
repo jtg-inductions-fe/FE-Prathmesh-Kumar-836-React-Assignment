@@ -8,6 +8,10 @@ export type { FormTextFieldProps } from './FormTextField';
 export { FormTextField } from './FormTextField';
 export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';
+export type { MenuItemCardProps } from './MenuItemCard';
+export { MenuItemCard } from './MenuItemCard';
+export type { RestaurantBannerProps } from './RestaurantBanner';
+export { RestaurantBanner } from './RestaurantBanner';
 export type {
     RestaurantCardDietaryType,
     RestaurantCardProps,
