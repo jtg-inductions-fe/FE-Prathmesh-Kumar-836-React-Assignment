@@ -1,9 +1,9 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { STORAGE_KEYS } from '@constants';
+import { MOCK_RESTAURANTS } from '@mocks';
 import { isFiniteNumber, isRecord, loadFromStorage } from '@utils';
 
-import { DEFAULT_RESTAURANTS } from './restaurants.constants';
 import type {
     DailyStoreHours,
     DayOfWeek,
@@ -94,7 +94,7 @@ const isValidMenuItemList = (value: unknown): value is MenuItem[] =>
 const initialState: RestaurantsSliceState = {
     restaurants: loadFromStorage<Restaurant[]>(
         STORAGE_KEYS.RESTAURANTS,
-        DEFAULT_RESTAURANTS,
+        MOCK_RESTAURANTS,
         isValidRestaurantList,
     ),
     menuItems: loadFromStorage<MenuItem[]>(
