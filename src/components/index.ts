@@ -1,5 +1,7 @@
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
+export type { DietaryEmblemProps, DietaryEmblemType } from './DietaryEmblem';
+export { DietaryEmblem } from './DietaryEmblem';
 export type { EmptyStateProps } from './EmptyState';
 export { EmptyState } from './EmptyState';
 export type { FormTextFieldProps } from './FormTextField';
