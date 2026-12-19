@@ -18,7 +18,15 @@ export const StyledDiscoveryRoot = styled(Stack)(
 );
 
 export const StyledDiscoveryToolbar = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+    ({ theme: { palette, spacing, breakpoints, zIndex } }) => ({
+        position: 'sticky',
+        top: LAYOUT.HEADER_HEIGHT.DESKTOP,
+        zIndex: zIndex.appBar - 1,
+        backgroundColor: palette.background.default,
+        paddingBlock: spacing(3),
+        paddingInline: spacing(1),
+        marginBlock: spacing(-3, -2),
+        marginInline: spacing(-1),
         gap: spacing(3),
         [breakpoints.up('md')]: {
             flexDirection: 'row',
