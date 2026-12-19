@@ -54,6 +54,10 @@ const matchesDietaryFilter = (
         return true;
     }
 
+    if (filter === 'veg') {
+        return dietaryType === 'veg';
+    }
+
     return dietaryType === filter || dietaryType === 'both';
 };
 
