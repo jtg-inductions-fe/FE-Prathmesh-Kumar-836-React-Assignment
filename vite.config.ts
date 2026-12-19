@@ -1,13 +1,17 @@
-import type { UserConfig } from 'vite';
+import type { PluginOption, UserConfig } from 'vite';
 import { defineConfig, loadEnv } from 'vite';
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer';
 import tsconfigPaths from 'vite-tsconfig-paths';
-
 import react from '@vitejs/plugin-react';
+
+const commonPlugins: PluginOption[] = [
+    react(),
+    tsconfigPaths({ projects: ['./tsconfig.app.json'] }),
+];
 
 /* Common Config for both PROD and DEV mode */
 const commonConfig: UserConfig = {
-    plugins: [react(), tsconfigPaths()],
+    plugins: commonPlugins,
     /* Customizing build folder structure */
     build: {
         /* 
@@ -41,7 +45,7 @@ export default defineConfig(({ mode }): UserConfig => {
         return {
             ...commonConfig,
             plugins: [
-                commonConfig.plugins,
+                ...commonPlugins,
                 /* Image optimization for production build */
                 ViteImageOptimizer({
                     test: /\.(jpe?g|webp|png)$/i,
