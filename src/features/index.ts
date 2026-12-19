@@ -29,6 +29,15 @@ export type {
     MenuCategory,
     MenuItem,
     Restaurant,
+    RestaurantFormValues,
     RestaurantsSliceState,
 } from './restaurants';
-export { restaurantsReducer } from './restaurants';
+export {
+    addRestaurant,
+    DEFAULT_STORE_HOURS,
+    deleteRestaurant,
+    parseCuisinesInput,
+    restaurantFormSchema,
+    restaurantsReducer,
+    updateRestaurant,
+} from './restaurants';
