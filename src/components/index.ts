@@ -28,6 +28,11 @@ export type {
 } from './RestaurantCard';
 export { RestaurantCard } from './RestaurantCard';
 export type {
+    RestaurantDetailsMenuItem,
+    RestaurantDetailsPageProps,
+} from './RestaurantDetailsPage';
+export { RestaurantDetailsPage } from './RestaurantDetailsPage';
+export type {
     RestaurantFormDialogProps,
     RestaurantFormMode,
 } from './RestaurantFormDialog';
