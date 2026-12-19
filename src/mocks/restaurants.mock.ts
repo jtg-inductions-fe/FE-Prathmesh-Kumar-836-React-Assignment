@@ -251,7 +251,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         deliveryTimeLabel: '30-40 min',
         dietaryType: 'non-veg',
         imageUrl:
-            'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
         storeHours: DEFAULT_HOURS,
         createdAt: '2026-12-03T12:00:00Z',
@@ -311,7 +311,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         deliveryTimeLabel: '25-30 min',
         dietaryType: 'both',
         imageUrl:
-            'https://images.unsplash.com/photo-1621996346565-e3d5d6644462?auto=format&fit=crop&w=800&q=80',
+            'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
         storeHours: DEFAULT_HOURS,
         createdAt: '2026-12-04T11:00:00Z',
