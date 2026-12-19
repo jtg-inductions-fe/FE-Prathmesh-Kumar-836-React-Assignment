@@ -9,7 +9,6 @@ import {
     IconButton,
     Paper,
     Stack,
-    SvgIcon,
     Typography,
     type TypographyProps,
 } from '@mui/material';
@@ -168,20 +167,6 @@ export const StyledRestaurantName = styled(Typography)<TypographyProps<'h2'>>(
         },
     }),
 );
-
-export const StyledDietaryGroup = styled(Stack)(({ theme: { spacing } }) => ({
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing(1),
-    flexShrink: 0,
-}));
-
-export const StyledDietaryIcon = styled(SvgIcon, {
-    shouldForwardProp: (prop) => prop !== 'isVeg',
-})<{ isVeg: boolean }>(({ theme: { palette, typography }, isVeg }) => ({
-    fontSize: typography.pxToRem(16),
-    color: isVeg ? palette.success.main : palette.error.main,
-}));
 
 export const StyledCuisinesText = styled(Typography)(
     ({ theme: { mixins } }) => ({

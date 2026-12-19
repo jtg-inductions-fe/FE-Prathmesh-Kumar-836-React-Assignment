@@ -2,6 +2,8 @@ export type { AuthPageProps, AuthTab } from './AuthPage';
 export { AuthPage } from './AuthPage';
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
+export type { DietaryEmblemProps, DietaryEmblemType } from './DietaryEmblem';
+export { DietaryEmblem } from './DietaryEmblem';
 export type {
     DietaryFilterOption,
     DiscoveryPageProps,
@@ -16,6 +18,8 @@ export type { HeaderItem, HeaderProps } from './Header';
 export { Header } from './Header';
 export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';
+export type { RestaurantBannerProps } from './RestaurantBanner';
+export { RestaurantBanner } from './RestaurantBanner';
 export type {
     RestaurantCardDietaryType,
     RestaurantCardProps,
