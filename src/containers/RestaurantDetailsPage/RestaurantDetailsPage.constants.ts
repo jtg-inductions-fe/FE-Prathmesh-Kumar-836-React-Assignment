@@ -1,0 +1,40 @@
+import type { DayOfWeek, MenuCategory } from '@features';
+
+export const MENU_CATEGORIES: readonly MenuCategory[] = [
+    'Starters',
+    'Main Course',
+    'Beverages',
+    'Desserts',
+];
+
+export const PREFERRED_DEFAULT_CATEGORY: MenuCategory = 'Main Course';
+
+export const WEEKDAY_NAMES: readonly DayOfWeek[] = [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+];
+
+export const DETAILS_TEXT = {
+    HOURS_OPEN: (open: string, close: string) => `Open: ${open} - ${close}`,
+    HOURS_CLOSED_TODAY: 'Closed today',
+    RESTAURANT_CLOSED: 'Currently closed',
+    DEFAULT_OTHER_RESTAURANT: 'another restaurant',
+    CART_SWITCH_DIALOG: {
+        TITLE: 'Replace cart items?',
+        MESSAGE: (currentRestaurant: string, nextRestaurant: string) =>
+            `Your cart has items from ${currentRestaurant}. Clear your cart and start a new order from ${nextRestaurant}?`,
+        CONFIRM_LABEL: 'Start New Cart',
+        CANCEL_LABEL: 'Keep Existing',
+    },
+    NOTIFICATIONS: {
+        ADDED_TO_CART: (name: string) => `Added "${name}" to cart.`,
+        MAX_STOCK_REACHED: (name: string, stock: number) =>
+            `Only ${stock} unit${stock === 1 ? '' : 's'} of "${name}" available in stock.`,
+        OUT_OF_STOCK: (name: string) => `"${name}" is currently out of stock.`,
+    },
+} as const;

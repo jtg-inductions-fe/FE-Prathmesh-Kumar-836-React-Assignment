@@ -15,6 +15,7 @@ import {
     AuthPageContainer,
     DiscoveryPageContainer,
     MainLayoutContainer,
+    RestaurantDetailsPageContainer,
     ToastContainer,
 } from '@containers';
 import { useAppSelector } from '@hooks';
@@ -56,7 +57,32 @@ const router = createBrowserRouter([
         element: <RootLayout />,
         children: [
             {
-                element: <RouteGuard requireAuth={false} />,
+                path: ROUTES.AUTH,
+                element: <AuthPageContainer />,
+            },
+        ],
+    },
+    {
+        element: (
+            <RouteGuard>
+                <MainLayoutContainer />
+            </RouteGuard>
+        ),
+        children: [
+            {
+                path: ROUTES.RESTAURANTS,
+                element: <DiscoveryPageContainer />,
+            },
+            {
+                path: ROUTES.RESTAURANT_DETAILS(),
+                element: <RestaurantDetailsPageContainer />,
+            },
+            {
+                path: ROUTES.ORDERS,
+                element: <RoutePlaceholder title="Orders Portal" />,
+            },
+            {
+                element: <RouteGuard allowedRoles={['customer']} />,
                 children: [
                     {
                         path: ROUTES.AUTH,
