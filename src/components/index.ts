@@ -17,6 +17,11 @@ export type {
     RestaurantCardProps,
 } from './RestaurantCard';
 export { RestaurantCard } from './RestaurantCard';
+export type {
+    RestaurantDetailsMenuItem,
+    RestaurantDetailsPageProps,
+} from './RestaurantDetailsPage';
+export { RestaurantDetailsPage } from './RestaurantDetailsPage';
 export type { FilterOption, SearchFilterBarProps } from './SearchFilterBar';
 export { SearchFilterBar } from './SearchFilterBar';
 export type { StatusStateProps } from './StatusState';
