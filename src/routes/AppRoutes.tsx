@@ -1,6 +1,11 @@
 import { Suspense } from 'react';
 
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import {
+    createBrowserRouter,
+    Navigate,
+    Outlet,
+    RouterProvider,
+} from 'react-router';
 
 import { Card, CardContent, Typography } from '@mui/material';
 
@@ -32,73 +37,88 @@ const HomeRedirect = () => {
     );
 };
 
+const RootLayout = () => (
+    <>
+        <Suspense fallback={<LoadingState isFullHeight />}>
+            <Outlet />
+        </Suspense>
+        <ToastContainer />
+    </>
+);
+
 const router = createBrowserRouter([
     {
-        element: <RouteGuard requireAuth={false} />,
+        element: <RootLayout />,
         children: [
             {
-                path: ROUTES.AUTH,
-                element: <RoutePlaceholder title="Sign In / Sign Up" />,
-            },
-        ],
-    },
-    {
-        element: (
-            <RouteGuard>
-                <MainLayoutContainer />
-            </RouteGuard>
-        ),
-        children: [
-            {
-                path: ROUTES.RESTAURANTS,
-                element: <RoutePlaceholder title="Restaurant Discovery" />,
-            },
-            {
-                path: ROUTES.RESTAURANT_DETAILS(),
-                element: <RoutePlaceholder title="Restaurant Details & Menu" />,
-            },
-            {
-                path: ROUTES.ORDERS,
-                element: <RoutePlaceholder title="Orders Portal" />,
-            },
-            {
-                element: <RouteGuard allowedRoles={['customer']} />,
+                element: <RouteGuard requireAuth={false} />,
                 children: [
                     {
-                        path: ROUTES.CART,
-                        element: <RoutePlaceholder title="Cart & Checkout" />,
+                        path: ROUTES.AUTH,
+                        element: <RoutePlaceholder title="Sign In / Sign Up" />,
                     },
                 ],
             },
             {
-                element: <RouteGuard allowedRoles={['owner']} />,
+                element: (
+                    <RouteGuard>
+                        <MainLayoutContainer />
+                    </RouteGuard>
+                ),
                 children: [
                     {
-                        path: ROUTES.COUPONS,
-                        element: <RoutePlaceholder title="Manage Coupons" />,
+                        path: ROUTES.RESTAURANTS,
+                        element: (
+                            <RoutePlaceholder title="Restaurant Discovery" />
+                        ),
+                    },
+                    {
+                        path: ROUTES.RESTAURANT_DETAILS(),
+                        element: (
+                            <RoutePlaceholder title="Restaurant Details & Menu" />
+                        ),
+                    },
+                    {
+                        path: ROUTES.ORDERS,
+                        element: <RoutePlaceholder title="Orders Portal" />,
+                    },
+                    {
+                        element: <RouteGuard allowedRoles={['customer']} />,
+                        children: [
+                            {
+                                path: ROUTES.CART,
+                                element: (
+                                    <RoutePlaceholder title="Cart & Checkout" />
+                                ),
+                            },
+                        ],
+                    },
+                    {
+                        element: <RouteGuard allowedRoles={['owner']} />,
+                        children: [
+                            {
+                                path: ROUTES.COUPONS,
+                                element: (
+                                    <RoutePlaceholder title="Manage Coupons" />
+                                ),
+                            },
+                        ],
                     },
                 ],
             },
+            {
+                path: ROUTES.ROOT,
+                element: <HomeRedirect />,
+            },
+            {
+                path: '*',
+                element: <HomeRedirect />,
+            },
         ],
-    },
-    {
-        path: ROUTES.ROOT,
-        element: <HomeRedirect />,
-    },
-    {
-        path: '*',
-        element: <HomeRedirect />,
     },
 ]);
 
 /**
  * Top-level React Router v7 data-router configuration for ZestPlate.
  */
-export const AppRoutes = () => (
-    <>
-        <Suspense fallback={<LoadingState isFullHeight />}>
-            <RouterProvider router={router} />
-        </Suspense>
-        <ToastContainer />
-    </>
-);
+export const AppRoutes = () => <RouterProvider router={router} />;
