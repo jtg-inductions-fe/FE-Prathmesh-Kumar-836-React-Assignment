@@ -34,22 +34,23 @@ export const StyledDiscoveryFilters = styled(Stack)(
         gap: spacing(3),
         alignItems: 'stretch',
         [breakpoints.up('sm')]: {
+            flexDirection: 'row',
             alignItems: 'center',
+            flex: 1,
+            minWidth: 0,
         },
         [breakpoints.up('md')]: {
-            flexDirection: 'row',
-            flex: 1,
             gap: spacing(4),
         },
     }),
 );
 
 export const StyledSearchField = styled(TextField)(
-    ({ theme: { palette, typography, breakpoints } }) => ({
+    ({ theme: { palette, breakpoints } }) => ({
         width: '100%',
-        [breakpoints.up('md')]: {
+        [breakpoints.up('sm')]: {
             flex: 1,
-            maxWidth: typography.pxToRem(380),
+            minWidth: 0,
         },
         '& .MuiOutlinedInput-root': {
             borderRadius: LAYOUT.borderRadius.md,
