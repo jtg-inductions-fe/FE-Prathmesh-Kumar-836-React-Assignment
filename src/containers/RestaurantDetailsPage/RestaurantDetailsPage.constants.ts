@@ -24,6 +24,8 @@ export const DETAILS_TEXT = {
     HOURS_CLOSED_TODAY: 'Closed today',
     RESTAURANT_CLOSED: 'Currently closed',
     DEFAULT_OTHER_RESTAURANT: 'another restaurant',
+    ADD_MENU_ITEM_LABEL: 'Add Menu Item',
+    EDIT_ITEM_ARIA: (name: string) => `Edit ${name}`,
     CART_SWITCH_DIALOG: {
         TITLE: 'Replace cart items?',
         MESSAGE: (currentRestaurant: string, nextRestaurant: string) =>
@@ -36,5 +38,7 @@ export const DETAILS_TEXT = {
         MAX_STOCK_REACHED: (name: string, stock: number) =>
             `Only ${stock} unit${stock === 1 ? '' : 's'} of "${name}" available in stock.`,
         OUT_OF_STOCK: (name: string) => `"${name}" is currently out of stock.`,
+        MENU_ITEM_CREATED: (name: string) => `Added "${name}" to the menu.`,
+        MENU_ITEM_UPDATED: (name: string) => `Updated "${name}".`,
     },
 } as const;
