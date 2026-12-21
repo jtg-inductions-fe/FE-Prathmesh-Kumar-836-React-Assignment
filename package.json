@@ -6,13 +6,14 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
+        "mock:api": "json-server --port 8000 mock/db.json",
         "build": "tsc -b && vite build",
         "build:dev": "tsc -b && vite build --mode development",
         "lint": "eslint --fix .",
         "lint:fix": "eslint --fix .",
         "preview": "vite preview",
         "prettier": "npx prettier --write ./",
-        "postinstall": "husky install",
+        "postinstall": "husky",
         "pre-commit": "lint-staged"
     },
     "dependencies": {
@@ -42,6 +43,7 @@
         "eslint-plugin-simple-import-sort": "12.1.1",
         "globals": "15.14.0",
         "husky": "9.1.7",
+        "json-server": "^1.0.0-beta.15",
         "lint-staged": "15.4.1",
         "postcss": "^8.5.34",
         "prettier": "3.4.2",

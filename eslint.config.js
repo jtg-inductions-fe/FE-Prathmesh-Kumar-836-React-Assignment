@@ -60,11 +60,11 @@ export default tseslint.config(
                         ['^react$', '^react-dom'],
                         [
                             '^\\w',
-                            '^@(?!mui|assets|components|constants|containers|hooks|layout|mocks|routes|slices|store|theme|utils)\\w',
+                            '^@(?!mui|assets|components|constants|containers|hooks|layout|mocks|routes|services|slices|store|theme|utils)\\w',
                         ],
                         ['^@mui'],
                         [
-                            '^@(?:assets|components|constants|containers|hooks|layout|mocks|routes|slices|store|theme|utils)',
+                            '^@(?:assets|components|constants|containers|hooks|layout|mocks|routes|services|slices|store|theme|utils)',
                         ],
                         ['^\\./', '^\\.\\./'],
                     ],

@@ -9,6 +9,7 @@
             "@layout": ["./src/layout/index"],
             "@mocks": ["./src/mocks/index"],
             "@routes": ["./src/routes/index"],
+            "@services": ["./src/services/index"],
             "@slices": ["./src/slices/index"],
             "@store": ["./src/store/index"],
             "@theme": ["./src/theme/index"],

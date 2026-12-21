@@ -13,6 +13,7 @@ import storage from 'redux-persist/lib/storage';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
 import { STORAGE_KEYS } from '@constants';
+import { baseApi } from '@services';
 import {
     authReducer,
     cartReducer,
@@ -30,6 +31,7 @@ const rootReducer = combineReducers({
     orders: ordersReducer,
     coupons: couponsReducer,
     ui: uiReducer,
+    [baseApi.reducerPath]: baseApi.reducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;
@@ -37,7 +39,7 @@ export type RootState = ReturnType<typeof rootReducer>;
 const persistConfig: PersistConfig<RootState> = {
     key: STORAGE_KEYS.ROOT,
     storage,
-    blacklist: ['ui'],
+    whitelist: ['auth', 'cart'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
@@ -56,7 +58,7 @@ export const store = configureStore({
                     REGISTER,
                 ],
             },
-        }),
+        }).concat(baseApi.middleware),
 });
 
 export const persistor = persistStore(store);
