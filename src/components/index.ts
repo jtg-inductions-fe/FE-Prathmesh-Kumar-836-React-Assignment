@@ -20,6 +20,11 @@ export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';
 export type { MenuItemCardProps } from './MenuItemCard';
 export { MenuItemCard } from './MenuItemCard';
+export type {
+    MenuItemFormDialogProps,
+    MenuItemFormMode,
+} from './MenuItemFormDialog';
+export { MenuItemFormDialog } from './MenuItemFormDialog';
 export type { RestaurantBannerProps } from './RestaurantBanner';
 export { RestaurantBanner } from './RestaurantBanner';
 export type {
