@@ -4,6 +4,8 @@ import { createRequiredStringSchema } from '@utils';
 
 import {
     DIETARY_TYPES,
+    MENU_CATEGORIES,
+    MENU_ITEM_VALIDATION_MESSAGES,
     RESTAURANT,
     RESTAURANT_VALIDATION_MESSAGES,
 } from './restaurants.constants';
@@ -78,3 +80,61 @@ export const restaurantFormSchema = z.object({
 });
 
 export type RestaurantFormValues = z.infer<typeof restaurantFormSchema>;
+
+export const menuItemFormSchema = z.object({
+    name: createRequiredStringSchema(
+        MENU_ITEM_VALIDATION_MESSAGES.NAME.REQ,
+        {
+            value: RESTAURANT.NAME.MIN_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.NAME.MIN,
+        },
+        {
+            value: RESTAURANT.NAME.MAX_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.NAME.MAX,
+        },
+    ),
+    description: createRequiredStringSchema(
+        MENU_ITEM_VALIDATION_MESSAGES.DESC.REQ,
+        {
+            value: RESTAURANT.MENU.ITEM_DESC.MIN_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.DESC.MIN,
+        },
+        {
+            value: RESTAURANT.MENU.ITEM_DESC.MAX_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.DESC.MAX,
+        },
+    ),
+    category: z.enum(MENU_CATEGORIES),
+    price: z
+        .string()
+        .trim()
+        .min(1, MENU_ITEM_VALIDATION_MESSAGES.PRICE.REQ)
+        .refine((value) => {
+            const parsed = Number(value);
+            return (
+                Number.isFinite(parsed) &&
+                parsed > 0 &&
+                parsed <= RESTAURANT.MENU.ITEM_PRICE.MAX_LEN
+            );
+        }, MENU_ITEM_VALIDATION_MESSAGES.PRICE.INVALID),
+    stock: z
+        .string()
+        .trim()
+        .min(1, MENU_ITEM_VALIDATION_MESSAGES.STOCK.REQ)
+        .refine((value) => {
+            const parsed = Number(value);
+            return (
+                Number.isInteger(parsed) &&
+                parsed >= 0 &&
+                parsed <= RESTAURANT.MENU.ITEM_STOCK.MAX_LEN
+            );
+        }, MENU_ITEM_VALIDATION_MESSAGES.STOCK.INVALID),
+    isVeg: z.boolean(),
+    imageUrl: z
+        .string()
+        .trim()
+        .min(1, MENU_ITEM_VALIDATION_MESSAGES.IMG_URL.REQ)
+        .refine(isValidHttpUrl, MENU_ITEM_VALIDATION_MESSAGES.IMG_URL.INVALID),
+});
+
+export type MenuItemFormValues = z.infer<typeof menuItemFormSchema>;

@@ -2,7 +2,11 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { MOCK_MENU_ITEMS, MOCK_RESTAURANTS } from '@mocks';
 
-import type { Restaurant, RestaurantsSliceState } from './restaurants.types';
+import type {
+    MenuItem,
+    Restaurant,
+    RestaurantsSliceState,
+} from './restaurants.types';
 
 const initialState: RestaurantsSliceState = {
     restaurants: MOCK_RESTAURANTS,
@@ -33,9 +37,26 @@ const restaurantsSlice = createSlice({
                 (item) => item.restaurantId !== action.payload,
             );
         },
+        addMenuItem: (state, action: PayloadAction<MenuItem>) => {
+            state.menuItems.unshift(action.payload);
+        },
+        updateMenuItem: (state, action: PayloadAction<MenuItem>) => {
+            const index = state.menuItems.findIndex(
+                (item) => item.id === action.payload.id,
+            );
+
+            if (index !== -1) {
+                state.menuItems[index] = action.payload;
+            }
+        },
     },
 });
 
-export const { addRestaurant, updateRestaurant, deleteRestaurant } =
-    restaurantsSlice.actions;
+export const {
+    addMenuItem,
+    addRestaurant,
+    deleteRestaurant,
+    updateMenuItem,
+    updateRestaurant,
+} = restaurantsSlice.actions;
 export const restaurantsReducer = restaurantsSlice.reducer;

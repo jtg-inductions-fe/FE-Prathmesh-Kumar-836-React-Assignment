@@ -40,16 +40,21 @@ export type {
     DietaryType,
     MenuCategory,
     MenuItem,
+    MenuItemFormValues,
     Restaurant,
     RestaurantFormValues,
     RestaurantsSliceState,
 } from './restaurants';
 export {
+    addMenuItem,
     addRestaurant,
     DEFAULT_STORE_HOURS,
     deleteRestaurant,
+    MENU_CATEGORIES,
+    menuItemFormSchema,
     parseCuisinesInput,
     restaurantFormSchema,
+    updateMenuItem,
     updateRestaurant,
 } from './restaurants';
 export type {
