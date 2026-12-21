@@ -1,4 +1,4 @@
-import type { MenuItem } from '@features';
+import type { MenuItem } from '@slices';
 
 export const MOCK_MENU_ITEMS: MenuItem[] = [
     {

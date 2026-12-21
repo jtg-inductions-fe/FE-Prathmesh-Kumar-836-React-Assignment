@@ -25,7 +25,13 @@ export {
     toAuthUser,
     verifyUserPassword,
 } from './auth';
-export type { CartItem, CartState } from './cart';
+export type { AddToCartPayload, CartItem, CartState } from './cart';
+export {
+    addToCart,
+    clearCart,
+    decrementCartItem,
+    removeFromCart,
+} from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';
 export type { Order, OrderItem, OrdersSliceState, OrderStatus } from './orders';
 export type {

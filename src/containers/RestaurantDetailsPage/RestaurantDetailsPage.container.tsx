@@ -1,13 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 
 import { useNavigate, useParams } from 'react-router';
-import {
-    addToCart,
-    type DailyStoreHours,
-    decrementCartItem,
-    type MenuItem,
-    type Restaurant,
-} from '@features';
 
 import {
     ConfirmDialog,
@@ -16,7 +9,15 @@ import {
     RestaurantDetailsPage,
 } from '@components';
 import { ROUTES } from '@constants';
-import { showNotification, useAppDispatch, useAppSelector } from '@store';
+import { useAppDispatch, useAppSelector } from '@hooks';
+import {
+    addToCart,
+    type DailyStoreHours,
+    decrementCartItem,
+    type MenuItem,
+    type Restaurant,
+    showNotification,
+} from '@slices';
 
 import {
     DETAILS_TEXT,

@@ -1,12 +1,12 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import { MOCK_RESTAURANTS } from '@mocks';
+import { MOCK_MENU_ITEMS, MOCK_RESTAURANTS } from '@mocks';
 
 import type { Restaurant, RestaurantsSliceState } from './restaurants.types';
 
 const initialState: RestaurantsSliceState = {
     restaurants: MOCK_RESTAURANTS,
-    menuItems: [],
+    menuItems: MOCK_MENU_ITEMS,
 };
 
 const restaurantsSlice = createSlice({

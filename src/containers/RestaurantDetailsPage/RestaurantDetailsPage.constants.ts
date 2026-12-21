@@ -1,4 +1,4 @@
-import type { DayOfWeek, MenuCategory } from '@features';
+import type { DayOfWeek, MenuCategory } from '@slices';
 
 export const MENU_CATEGORIES: readonly MenuCategory[] = [
     'Starters',
