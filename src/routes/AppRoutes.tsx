@@ -57,32 +57,7 @@ const router = createBrowserRouter([
         element: <RootLayout />,
         children: [
             {
-                path: ROUTES.AUTH,
-                element: <AuthPageContainer />,
-            },
-        ],
-    },
-    {
-        element: (
-            <RouteGuard>
-                <MainLayoutContainer />
-            </RouteGuard>
-        ),
-        children: [
-            {
-                path: ROUTES.RESTAURANTS,
-                element: <DiscoveryPageContainer />,
-            },
-            {
-                path: ROUTES.RESTAURANT_DETAILS(),
-                element: <RestaurantDetailsPageContainer />,
-            },
-            {
-                path: ROUTES.ORDERS,
-                element: <RoutePlaceholder title="Orders Portal" />,
-            },
-            {
-                element: <RouteGuard allowedRoles={['customer']} />,
+                element: <RouteGuard requireAuth={false} />,
                 children: [
                     {
                         path: ROUTES.AUTH,
@@ -103,9 +78,7 @@ const router = createBrowserRouter([
                     },
                     {
                         path: ROUTES.RESTAURANT_DETAILS(),
-                        element: (
-                            <RoutePlaceholder title="Restaurant Details & Menu" />
-                        ),
+                        element: <RestaurantDetailsPageContainer />,
                     },
                     {
                         path: ROUTES.ORDERS,
