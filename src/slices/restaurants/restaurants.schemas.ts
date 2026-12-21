@@ -2,35 +2,13 @@ import { z } from 'zod';
 
 import { createRequiredStringSchema } from '@utils';
 
-import type { DietaryType } from './restaurants.types';
-
-const MIN_NAME_LENGTH = 2;
-const MAX_NAME_LENGTH = 80;
-const MIN_ADDRESS_LENGTH = 5;
-const MAX_ADDRESS_LENGTH = 160;
-const MAX_DELIVERY_TIME_LENGTH = 30;
-const MAX_CUISINE_LENGTH = 40;
-
-const DIETARY_TYPES = [
-    'veg',
-    'non-veg',
-    'both',
-] as const satisfies readonly DietaryType[];
-
-export const RESTAURANT_VALIDATION_MESSAGES = {
-    NAME_REQUIRED: 'Restaurant name is required',
-    NAME_MIN: `Restaurant name must be at least ${MIN_NAME_LENGTH} characters`,
-    NAME_MAX: `Restaurant name must be at most ${MAX_NAME_LENGTH} characters`,
-    CUISINES_REQUIRED: 'Enter at least one cuisine (comma-separated)',
-    CUISINE_MAX: `Each cuisine must be at most ${MAX_CUISINE_LENGTH} characters`,
-    ADDRESS_REQUIRED: 'Address is required',
-    ADDRESS_MIN: `Address must be at least ${MIN_ADDRESS_LENGTH} characters`,
-    ADDRESS_MAX: `Address must be at most ${MAX_ADDRESS_LENGTH} characters`,
-    DELIVERY_TIME_REQUIRED: 'Delivery time estimate is required',
-    DELIVERY_TIME_MAX: `Delivery time must be at most ${MAX_DELIVERY_TIME_LENGTH} characters`,
-    IMAGE_URL_REQUIRED: 'Image URL is required',
-    IMAGE_URL_INVALID: 'Enter a valid http or https image URL',
-} as const;
+import {
+    DIETARY_TYPES,
+    MENU_CATEGORIES,
+    MENU_ITEM_VALIDATION_MESSAGES,
+    RESTAURANT,
+    RESTAURANT_VALIDATION_MESSAGES,
+} from './restaurants.constants';
 
 export const parseCuisinesInput = (value: string): string[] =>
     value
@@ -49,14 +27,14 @@ const isValidHttpUrl = (value: string): boolean => {
 
 export const restaurantFormSchema = z.object({
     name: createRequiredStringSchema(
-        RESTAURANT_VALIDATION_MESSAGES.NAME_REQUIRED,
+        RESTAURANT_VALIDATION_MESSAGES.NAME.REQ,
         {
-            value: MIN_NAME_LENGTH,
-            message: RESTAURANT_VALIDATION_MESSAGES.NAME_MIN,
+            value: RESTAURANT.NAME.MIN_LEN,
+            message: RESTAURANT_VALIDATION_MESSAGES.NAME.MIN,
         },
         {
-            value: MAX_NAME_LENGTH,
-            message: RESTAURANT_VALIDATION_MESSAGES.NAME_MAX,
+            value: RESTAURANT.NAME.MAX_LEN,
+            message: RESTAURANT_VALIDATION_MESSAGES.NAME.MAX,
         },
     ),
     cuisines: z
@@ -64,44 +42,99 @@ export const restaurantFormSchema = z.object({
         .trim()
         .refine(
             (value) => parseCuisinesInput(value).length > 0,
-            RESTAURANT_VALIDATION_MESSAGES.CUISINES_REQUIRED,
+            RESTAURANT_VALIDATION_MESSAGES.CUISINE.REQ,
         )
         .refine(
             (value) =>
                 parseCuisinesInput(value).every(
-                    (cuisine) => cuisine.length <= MAX_CUISINE_LENGTH,
+                    (cuisine) => cuisine.length <= RESTAURANT.CUISINE.MAX_LEN,
                 ),
-            RESTAURANT_VALIDATION_MESSAGES.CUISINE_MAX,
+            RESTAURANT_VALIDATION_MESSAGES.CUISINE.MAX,
         ),
     address: createRequiredStringSchema(
-        RESTAURANT_VALIDATION_MESSAGES.ADDRESS_REQUIRED,
+        RESTAURANT_VALIDATION_MESSAGES.ADDRESS.REQ,
         {
-            value: MIN_ADDRESS_LENGTH,
-            message: RESTAURANT_VALIDATION_MESSAGES.ADDRESS_MIN,
+            value: RESTAURANT.ADDRESS.MIN_LEN,
+            message: RESTAURANT_VALIDATION_MESSAGES.ADDRESS.MIN,
         },
         {
-            value: MAX_ADDRESS_LENGTH,
-            message: RESTAURANT_VALIDATION_MESSAGES.ADDRESS_MAX,
+            value: RESTAURANT.ADDRESS.MAX_LEN,
+            message: RESTAURANT_VALIDATION_MESSAGES.ADDRESS.MAX,
         },
     ),
     deliveryTimeLabel: createRequiredStringSchema(
-        RESTAURANT_VALIDATION_MESSAGES.DELIVERY_TIME_REQUIRED,
+        RESTAURANT_VALIDATION_MESSAGES.DELIVERY_TIME.REQ,
         undefined,
         {
-            value: MAX_DELIVERY_TIME_LENGTH,
-            message: RESTAURANT_VALIDATION_MESSAGES.DELIVERY_TIME_MAX,
+            value: RESTAURANT.DELIVERY_TIME.MAX_LEN,
+            message: RESTAURANT_VALIDATION_MESSAGES.DELIVERY_TIME.MAX,
         },
     ),
     dietaryType: z.enum(DIETARY_TYPES),
     imageUrl: z
         .string()
         .trim()
-        .min(1, RESTAURANT_VALIDATION_MESSAGES.IMAGE_URL_REQUIRED)
-        .refine(
-            isValidHttpUrl,
-            RESTAURANT_VALIDATION_MESSAGES.IMAGE_URL_INVALID,
-        ),
+        .min(1, RESTAURANT_VALIDATION_MESSAGES.IMG_URL.REQ)
+        .refine(isValidHttpUrl, RESTAURANT_VALIDATION_MESSAGES.IMG_URL.INVALID),
     isOpen: z.boolean(),
 });
 
 export type RestaurantFormValues = z.infer<typeof restaurantFormSchema>;
+
+export const menuItemFormSchema = z.object({
+    name: createRequiredStringSchema(
+        MENU_ITEM_VALIDATION_MESSAGES.NAME.REQ,
+        {
+            value: RESTAURANT.NAME.MIN_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.NAME.MIN,
+        },
+        {
+            value: RESTAURANT.NAME.MAX_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.NAME.MAX,
+        },
+    ),
+    description: createRequiredStringSchema(
+        MENU_ITEM_VALIDATION_MESSAGES.DESC.REQ,
+        {
+            value: RESTAURANT.MENU.ITEM_DESC.MIN_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.DESC.MIN,
+        },
+        {
+            value: RESTAURANT.MENU.ITEM_DESC.MAX_LEN,
+            message: MENU_ITEM_VALIDATION_MESSAGES.DESC.MAX,
+        },
+    ),
+    category: z.enum(MENU_CATEGORIES),
+    price: z
+        .string()
+        .trim()
+        .min(1, MENU_ITEM_VALIDATION_MESSAGES.PRICE.REQ)
+        .refine((value) => {
+            const parsed = Number(value);
+            return (
+                Number.isFinite(parsed) &&
+                parsed > 0 &&
+                parsed <= RESTAURANT.MENU.ITEM_PRICE.MAX_LEN
+            );
+        }, MENU_ITEM_VALIDATION_MESSAGES.PRICE.INVALID),
+    stock: z
+        .string()
+        .trim()
+        .min(1, MENU_ITEM_VALIDATION_MESSAGES.STOCK.REQ)
+        .refine((value) => {
+            const parsed = Number(value);
+            return (
+                Number.isInteger(parsed) &&
+                parsed >= 0 &&
+                parsed <= RESTAURANT.MENU.ITEM_STOCK.MAX_LEN
+            );
+        }, MENU_ITEM_VALIDATION_MESSAGES.STOCK.INVALID),
+    isVeg: z.boolean(),
+    imageUrl: z
+        .string()
+        .trim()
+        .min(1, MENU_ITEM_VALIDATION_MESSAGES.IMG_URL.REQ)
+        .refine(isValidHttpUrl, MENU_ITEM_VALIDATION_MESSAGES.IMG_URL.INVALID),
+});
+
+export type MenuItemFormValues = z.infer<typeof menuItemFormSchema>;
