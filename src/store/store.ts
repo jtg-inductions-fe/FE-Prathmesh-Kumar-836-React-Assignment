@@ -1,13 +1,13 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-
-import { STORAGE_KEYS } from '@constants';
 import {
     authReducer,
     cartReducer,
     couponsReducer,
     ordersReducer,
     restaurantsReducer,
-} from '@features';
+} from '@slices';
+
+import { STORAGE_KEYS } from '@constants';
 import { saveToStorage } from '@utils';
 
 import { uiReducer } from './ui.slice';

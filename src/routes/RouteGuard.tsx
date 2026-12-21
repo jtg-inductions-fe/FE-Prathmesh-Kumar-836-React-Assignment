@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
+import type { UserRole } from '@slices';
 
 import { ROUTES } from '@constants';
-import type { UserRole } from '@features';
 import { useAppSelector } from '@store';
 
 export interface RouteGuardProps {

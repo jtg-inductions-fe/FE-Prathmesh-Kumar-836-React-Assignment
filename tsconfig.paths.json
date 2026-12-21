@@ -5,7 +5,7 @@
             "@components": ["./src/components/index"],
             "@constants": ["./src/constants/index"],
             "@containers": ["./src/containers/index"],
-            "@features": ["./src/features/index"],
+            "@slices": ["./src/slices/index"],
             "@layout": ["./src/layout/index"],
             "@mocks": ["./src/mocks/index"],
             "@routes": ["./src/routes/index"],
