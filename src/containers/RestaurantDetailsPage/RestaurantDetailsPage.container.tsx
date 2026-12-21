@@ -1,9 +1,17 @@
-import { useCallback, useMemo, useState } from 'react';
+import { type FormEvent, useCallback, useMemo, useState } from 'react';
 
+import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+import AddIcon from '@mui/icons-material/Add';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import { Button, IconButton } from '@mui/material';
 
 import {
     ConfirmDialog,
+    MenuItemFormDialog,
+    type MenuItemFormMode,
     type RestaurantBannerProps,
     type RestaurantDetailsMenuItem,
     RestaurantDetailsPage,
@@ -11,17 +19,22 @@ import {
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
 import {
+    addMenuItem,
     addToCart,
     type DailyStoreHours,
     decrementCartItem,
+    MENU_CATEGORIES,
+    type MenuCategory,
     type MenuItem,
+    menuItemFormSchema,
+    type MenuItemFormValues,
     type Restaurant,
     showNotification,
+    updateMenuItem,
 } from '@slices';
 
 import {
     DETAILS_TEXT,
-    MENU_CATEGORIES,
     PREFERRED_DEFAULT_CATEGORY,
     WEEKDAY_NAMES,
 } from './RestaurantDetailsPage.constants';
@@ -72,8 +85,34 @@ const getInitialCategory = (items: MenuItem[]): string => {
     return firstPopulated ?? MENU_CATEGORIES[0];
 };
 
+const resolveMenuCategory = (value: string): MenuCategory =>
+    MENU_CATEGORIES.find((category) => category === value) ??
+    PREFERRED_DEFAULT_CATEGORY;
+
+const getDefaultMenuItemValues = (
+    category: MenuCategory,
+): MenuItemFormValues => ({
+    name: '',
+    description: '',
+    category,
+    price: '',
+    stock: '',
+    isVeg: true,
+    imageUrl: '',
+});
+
+const toMenuItemFormValues = (item: MenuItem): MenuItemFormValues => ({
+    name: item.name,
+    description: item.description,
+    category: item.category,
+    price: String(item.price),
+    stock: String(item.stock),
+    isVeg: item.isVeg,
+    imageUrl: item.imageUrl,
+});
+
 /**
- * Smart container for the Restaurant Details & Menu page handling category tabs and customer cart actions.
+ * Smart container for the Restaurant Details & Menu page handling category tabs, customer cart actions, and owner menu management.
  */
 export const RestaurantDetailsPageContainer = () => {
     const { id } = useParams<{ id: string }>();
@@ -87,11 +126,16 @@ export const RestaurantDetailsPageContainer = () => {
     const menuItems = useAppSelector((state) => state.restaurants.menuItems);
     const cart = useAppSelector((state) => state.cart);
 
-    const isCustomer = currentUser?.role !== 'owner';
-
     const restaurant = useMemo(
         () => restaurants.find((entry) => entry.id === id) ?? null,
         [restaurants, id],
+    );
+
+    const isCustomer = currentUser?.role !== 'owner';
+    const isOwnRestaurant = Boolean(
+        restaurant &&
+            currentUser?.role === 'owner' &&
+            restaurant.ownerId === currentUser.id,
     );
 
     const restaurantMenuItems = useMemo(
@@ -114,14 +158,121 @@ export const RestaurantDetailsPageContainer = () => {
     const [pendingSwitchItem, setPendingSwitchItem] = useState<MenuItem | null>(
         null,
     );
+    const [isFormOpen, setIsFormOpen] = useState(false);
+    const [formMode, setFormMode] = useState<MenuItemFormMode>('create');
+    const [editingMenuItem, setEditingMenuItem] = useState<MenuItem | null>(
+        null,
+    );
 
     const activeCategory =
         categorySelection.restaurantId === id
             ? categorySelection.category
             : getInitialCategory(restaurantMenuItems);
 
+    const menuItemForm = useForm<MenuItemFormValues>({
+        resolver: zodResolver(menuItemFormSchema),
+        defaultValues: getDefaultMenuItemValues(
+            resolveMenuCategory(activeCategory),
+        ),
+        mode: 'onTouched',
+    });
+
     const handleCategoryChange = (nextCategory: string) => {
         setCategorySelection({ restaurantId: id, category: nextCategory });
+    };
+
+    const handleOpenCreateMenuItem = useCallback(() => {
+        setFormMode('create');
+        setEditingMenuItem(null);
+        menuItemForm.reset(
+            getDefaultMenuItemValues(resolveMenuCategory(activeCategory)),
+        );
+        setIsFormOpen(true);
+    }, [activeCategory, menuItemForm]);
+
+    const handleOpenEditMenuItem = useCallback(
+        (item: MenuItem) => {
+            setFormMode('edit');
+            setEditingMenuItem(item);
+            menuItemForm.reset(toMenuItemFormValues(item));
+            setIsFormOpen(true);
+        },
+        [menuItemForm],
+    );
+
+    const handleCloseFormDialog = () => {
+        setIsFormOpen(false);
+        setEditingMenuItem(null);
+    };
+
+    const handleFormValid = (values: MenuItemFormValues) => {
+        if (!restaurant || !isOwnRestaurant) {
+            return;
+        }
+
+        const price = Math.round(Number(values.price) * 100) / 100;
+        const stock = Number(values.stock);
+        const trimmedName = values.name.trim();
+        const trimmedDescription = values.description.trim();
+        const trimmedImageUrl = values.imageUrl.trim();
+
+        if (formMode === 'edit' && editingMenuItem) {
+            dispatch(
+                updateMenuItem({
+                    ...editingMenuItem,
+                    name: trimmedName,
+                    description: trimmedDescription,
+                    category: values.category,
+                    price,
+                    stock,
+                    isVeg: values.isVeg,
+                    imageUrl: trimmedImageUrl,
+                }),
+            );
+            dispatch(
+                showNotification({
+                    message:
+                        DETAILS_TEXT.NOTIFICATIONS.MENU_ITEM_UPDATED(
+                            trimmedName,
+                        ),
+                    severity: 'success',
+                }),
+            );
+        } else {
+            dispatch(
+                addMenuItem({
+                    id: crypto.randomUUID(),
+                    restaurantId: restaurant.id,
+                    name: trimmedName,
+                    description: trimmedDescription,
+                    category: values.category,
+                    price,
+                    stock,
+                    isVeg: values.isVeg,
+                    imageUrl: trimmedImageUrl,
+                    createdAt: new Date().toISOString(),
+                }),
+            );
+            dispatch(
+                showNotification({
+                    message:
+                        DETAILS_TEXT.NOTIFICATIONS.MENU_ITEM_CREATED(
+                            trimmedName,
+                        ),
+                    severity: 'success',
+                }),
+            );
+        }
+
+        setCategorySelection({
+            restaurantId: restaurant.id,
+            category: values.category,
+        });
+        handleCloseFormDialog();
+    };
+
+    const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+        void menuItemForm.handleSubmit(handleFormValid)(event);
     };
 
     const cartQuantityByItemId = useMemo(() => {
@@ -280,13 +431,24 @@ export const RestaurantDetailsPageContainer = () => {
                     onDecrementFromCart: isCustomer
                         ? () => dispatch(decrementCartItem(item.id))
                         : undefined,
+                    ownerActions: isOwnRestaurant ? (
+                        <IconButton
+                            size="small"
+                            aria-label={DETAILS_TEXT.EDIT_ITEM_ARIA(item.name)}
+                            onClick={() => handleOpenEditMenuItem(item)}
+                        >
+                            <EditOutlinedIcon fontSize="small" />
+                        </IconButton>
+                    ) : undefined,
                 })),
         [
             restaurantMenuItems,
             activeCategory,
             cartQuantityByItemId,
             isCustomer,
+            isOwnRestaurant,
             handleAddToCart,
+            handleOpenEditMenuItem,
             dispatch,
         ],
     );
@@ -295,6 +457,17 @@ export const RestaurantDetailsPageContainer = () => {
         <>
             <RestaurantDetailsPage
                 restaurant={bannerProps}
+                bannerActions={
+                    isOwnRestaurant ? (
+                        <Button
+                            variant="contained"
+                            startIcon={<AddIcon />}
+                            onClick={handleOpenCreateMenuItem}
+                        >
+                            {DETAILS_TEXT.ADD_MENU_ITEM_LABEL}
+                        </Button>
+                    ) : undefined
+                }
                 categories={MENU_CATEGORIES}
                 activeCategory={activeCategory}
                 onCategoryChange={handleCategoryChange}
@@ -303,6 +476,15 @@ export const RestaurantDetailsPageContainer = () => {
                 onBackClick={() => void navigate(ROUTES.RESTAURANTS)}
                 cartItemCount={isCustomer ? totalCartCount : 0}
                 cartPath={isCustomer ? ROUTES.CART : undefined}
+            />
+
+            <MenuItemFormDialog
+                isOpen={isFormOpen}
+                mode={formMode}
+                control={menuItemForm.control}
+                categories={MENU_CATEGORIES}
+                onClose={handleCloseFormDialog}
+                onSubmit={handleFormSubmit}
             />
 
             <ConfirmDialog
