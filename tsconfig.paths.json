@@ -5,13 +5,13 @@
             "@components": ["./src/components/index"],
             "@constants": ["./src/constants/index"],
             "@containers": ["./src/containers/index"],
-            "@slices": ["./src/slices/index"],
+            "@hooks": ["./src/hooks/index"],
             "@layout": ["./src/layout/index"],
             "@mocks": ["./src/mocks/index"],
             "@routes": ["./src/routes/index"],
+            "@slices": ["./src/slices/index"],
             "@store": ["./src/store/index"],
             "@theme": ["./src/theme/index"],
-            "@types": ["./src/types/index"],
             "@utils": ["./src/utils/index"]
         }
     }

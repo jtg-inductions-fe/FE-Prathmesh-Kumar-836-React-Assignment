@@ -15,8 +15,8 @@ import {
 
 import { Header, type HeaderItem } from '@components';
 import { ROUTES } from '@constants';
-import { logout } from '@features';
-import { useAppDispatch, useAppSelector } from '@store';
+import { useAppDispatch, useAppSelector } from '@hooks';
+import { logout } from '@slices';
 
 import { HEADER_TEXT } from './Header.constants';
 

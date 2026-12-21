@@ -1,40 +1,12 @@
 /**
- * Runtime type guard for plain object records.
+ * Safely reads and parses JSON from localStorage with fallback.
  */
-export const isRecord = (value: unknown): value is Record<string, unknown> =>
-    typeof value === 'object' && value !== null && !Array.isArray(value);
-
-/**
- * Runtime type guard for finite numbers.
- */
-export const isFiniteNumber = (value: unknown): value is number =>
-    typeof value === 'number' && Number.isFinite(value);
-
-/**
- * Safely reads, parses, and optionally validates JSON from localStorage with fallback.
- */
-export const loadFromStorage = <T>(
-    key: string,
-    fallback: T,
-    isValid?: (value: unknown) => value is T,
-): T => {
+export const loadFromStorage = <T>(key: string, fallback: T): T => {
     try {
         const raw = window.localStorage.getItem(key);
         if (!raw) return fallback;
-        const parsed: unknown = JSON.parse(raw);
 
-        if (isValid) {
-            return isValid(parsed) ? parsed : fallback;
-        }
-
-        if (Array.isArray(fallback) && !Array.isArray(parsed)) {
-            return fallback;
-        }
-        if (isRecord(fallback) && !isRecord(parsed)) {
-            return fallback;
-        }
-
-        return parsed as T;
+        return JSON.parse(raw) as T;
     } catch {
         return fallback;
     }

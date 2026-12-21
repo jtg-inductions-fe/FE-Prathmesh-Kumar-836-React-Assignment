@@ -1,4 +1,4 @@
-import type { UserRole } from '@features';
+import type { UserRole } from '@slices';
 
 export const HEADER_TEXT = {
     BRAND_NAME: 'ZestPlate',

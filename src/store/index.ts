@@ -1,6 +1,5 @@
-export { useAppDispatch, useAppSelector } from './hooks';
 export type { AppDispatch, RootState } from './store';
-export { store } from './store';
+export { persistor, store } from './store';
 export type {
     NotificationSeverity,
     ShowNotificationPayload,

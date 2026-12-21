@@ -12,7 +12,7 @@ import { Card, CardContent, Typography } from '@mui/material';
 import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
 import { MainLayoutContainer, ToastContainer } from '@containers';
-import { useAppSelector } from '@store';
+import { useAppSelector } from '@hooks';
 
 import { RouteGuard } from './RouteGuard';
 
