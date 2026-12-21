@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { AddToCartPayload, CartState } from './cart.types';
+import { logout } from '../auth';
 
 const initialState: CartState = {
     restaurantId: null,
@@ -79,6 +80,11 @@ const cartSlice = createSlice({
         clearCart: (state) => {
             resetCartState(state);
         },
+    },
+    extraReducers: (builder) => {
+        builder.addCase(logout, (state) => {
+            resetCartState(state);
+        });
     },
 });
 
