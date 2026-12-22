@@ -12,7 +12,8 @@ dist
 .yarn/*.gz
 
 # Editor directories and files
-!.vscode/extensions.json
+.vscode/
 .idea
 .DS_Store
 *.sw?
+mock/
