@@ -1,5 +1,6 @@
 import type {
     DailyStoreHours,
+    DayOfWeek,
     DietaryType,
     MenuCategory,
 } from './restaurants.types';
@@ -43,6 +44,16 @@ export const MENU_CATEGORIES = [
     'Beverages',
     'Desserts',
 ] as const satisfies readonly MenuCategory[];
+
+export const DAYS_OF_WEEK = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+] as const satisfies readonly DayOfWeek[];
 
 export const DEFAULT_STORE_HOURS: DailyStoreHours[] = [
     { day: 'Monday', openTime: '10:00', closeTime: '23:00', isClosed: false },
@@ -107,4 +118,9 @@ export const MENU_ITEM_VALIDATION_MESSAGES = {
         REQ: 'Image URL is required',
         INVALID: 'Enter a valid http or https image URL',
     },
+} as const;
+
+export const STORE_HOURS_VALIDATION_MESSAGES = {
+    TIME_FORMAT: 'Enter time in HH:MM format',
+    CLOSE_AFTER_OPEN: 'Closing time must be after opening time',
 } as const;

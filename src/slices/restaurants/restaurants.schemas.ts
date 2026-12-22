@@ -3,11 +3,13 @@ import { z } from 'zod';
 import { createRequiredStringSchema } from '@utils';
 
 import {
+    DAYS_OF_WEEK,
     DIETARY_TYPES,
     MENU_CATEGORIES,
     MENU_ITEM_VALIDATION_MESSAGES,
     RESTAURANT,
     RESTAURANT_VALIDATION_MESSAGES,
+    STORE_HOURS_VALIDATION_MESSAGES,
 } from './restaurants.constants';
 
 export const parseCuisinesInput = (value: string): string[] =>
@@ -138,3 +140,52 @@ export const menuItemFormSchema = z.object({
 });
 
 export type MenuItemFormValues = z.infer<typeof menuItemFormSchema>;
+
+const TIME_24H_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+const dailyStoreHoursSchema = z
+    .object({
+        day: z.enum(DAYS_OF_WEEK),
+        openTime: z.string(),
+        closeTime: z.string(),
+        isClosed: z.boolean(),
+    })
+    .superRefine((entry, ctx) => {
+        if (entry.isClosed) {
+            return;
+        }
+
+        const isOpenValid = TIME_24H_REGEX.test(entry.openTime);
+        const isCloseValid = TIME_24H_REGEX.test(entry.closeTime);
+
+        if (!isOpenValid) {
+            ctx.addIssue({
+                code: 'custom',
+                message: STORE_HOURS_VALIDATION_MESSAGES.TIME_FORMAT,
+                path: ['openTime'],
+            });
+        }
+
+        if (!isCloseValid) {
+            ctx.addIssue({
+                code: 'custom',
+                message: STORE_HOURS_VALIDATION_MESSAGES.TIME_FORMAT,
+                path: ['closeTime'],
+            });
+            return;
+        }
+
+        if (isOpenValid && entry.closeTime <= entry.openTime) {
+            ctx.addIssue({
+                code: 'custom',
+                message: STORE_HOURS_VALIDATION_MESSAGES.CLOSE_AFTER_OPEN,
+                path: ['closeTime'],
+            });
+        }
+    });
+
+export const storeHoursFormSchema = z.object({
+    storeHours: z.array(dailyStoreHoursSchema).length(DAYS_OF_WEEK.length),
+});
+
+export type StoreHoursFormValues = z.infer<typeof storeHoursFormSchema>;

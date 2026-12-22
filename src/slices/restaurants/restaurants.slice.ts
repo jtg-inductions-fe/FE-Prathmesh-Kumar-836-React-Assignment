@@ -4,6 +4,7 @@ import { MOCK_MENU_ITEMS, MOCK_RESTAURANTS } from '@mocks';
 
 import { RESTAURANT } from './restaurants.constants';
 import type {
+    DailyStoreHours,
     MenuItem,
     Restaurant,
     RestaurantsSliceState,
@@ -28,6 +29,21 @@ const restaurantsSlice = createSlice({
 
             if (index !== -1) {
                 state.restaurants[index] = action.payload;
+            }
+        },
+        updateRestaurantStoreHours: (
+            state,
+            action: PayloadAction<{
+                restaurantId: string;
+                storeHours: DailyStoreHours[];
+            }>,
+        ) => {
+            const target = state.restaurants.find(
+                (restaurant) => restaurant.id === action.payload.restaurantId,
+            );
+
+            if (target) {
+                target.storeHours = action.payload.storeHours;
             }
         },
         deleteRestaurant: (state, action: PayloadAction<string>) => {
@@ -87,5 +103,6 @@ export const {
     updateMenuItem,
     updateMenuItemStock,
     updateRestaurant,
+    updateRestaurantStoreHours,
 } = restaurantsSlice.actions;
 export const restaurantsReducer = restaurantsSlice.reducer;

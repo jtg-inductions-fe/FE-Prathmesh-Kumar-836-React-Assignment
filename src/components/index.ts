@@ -31,5 +31,7 @@ export type { FilterOption, SearchFilterBarProps } from './SearchFilterBar';
 export { SearchFilterBar } from './SearchFilterBar';
 export type { StatusStateProps } from './StatusState';
 export { StatusState } from './StatusState';
+export type { StoreHoursDialogProps } from './StoreHoursDialog';
+export { StoreHoursDialog } from './StoreHoursDialog';
 export type { ToastProps } from './Toast';
 export { Toast } from './Toast';
