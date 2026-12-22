@@ -19,7 +19,7 @@ export const StyledBannerCard = styled(Card)(() => ({
 export const StyledBannerMedia = styled(CardMedia)<CardMediaProps<'img'>>(
     ({ theme: { palette, typography, breakpoints } }) => ({
         width: '100%',
-        height: typography.pxToRem(140),
+        height: typography.pxToRem(136),
         objectFit: 'cover',
         backgroundColor: palette.background.default,
         [breakpoints.up('sm')]: {
@@ -33,9 +33,10 @@ export const StyledBannerMedia = styled(CardMedia)<CardMediaProps<'img'>>(
 
 export const StyledBannerBody = styled(Stack)(
     ({ theme: { spacing, breakpoints } }) => ({
-        gap: spacing(3),
-        padding: spacing(3.5),
+        gap: spacing(2.5),
+        padding: spacing(3),
         [breakpoints.up('sm')]: {
+            gap: spacing(3),
             padding: spacing(4),
         },
         [breakpoints.up('md')]: {
@@ -63,9 +64,12 @@ export const StyledBannerTitleRow = styled(Stack)(({ theme: { spacing } }) => ({
 export const StyledBannerTitle = styled(Typography)<TypographyProps<'h1'>>(
     ({ theme: { typography, breakpoints } }) => ({
         fontWeight: typography.fontWeightBold,
-        fontSize: typography.pxToRem(20),
+        fontSize: typography.pxToRem(18),
         lineHeight: 1.25,
         [breakpoints.up('sm')]: {
+            fontSize: typography.pxToRem(22),
+        },
+        [breakpoints.up('md')]: {
             fontSize: typography.pxToRem(24),
         },
     }),
@@ -113,9 +117,17 @@ export const StyledBannerActions = styled(Stack)(
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: spacing(2),
+        '& > *': {
+            flex: '1 1 0',
+            minWidth: spacing(32),
+        },
         [breakpoints.up('md')]: {
             flexShrink: 0,
             justifyContent: 'flex-end',
+            '& > *': {
+                flex: '0 0 auto',
+                minWidth: 'auto',
+            },
         },
     }),
 );
