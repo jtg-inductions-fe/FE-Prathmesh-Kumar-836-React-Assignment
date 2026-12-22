@@ -49,6 +49,7 @@ export const StyledToolbarGroup = styled(Stack, {
     const { breakpoints, spacing } = theme;
     return {
         display: 'flex',
+        flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
         gap: spacing(2),
