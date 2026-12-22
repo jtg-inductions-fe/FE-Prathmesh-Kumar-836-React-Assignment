@@ -1,7 +1,7 @@
 import type { FormEvent } from 'react';
 import type { Control } from 'react-hook-form';
 
-import type { RestaurantFormValues } from '@features';
+import type { RestaurantFormValues } from '@slices';
 
 export type RestaurantFormMode = 'create' | 'edit';
 

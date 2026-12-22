@@ -15,6 +15,7 @@ import {
     type RestaurantFormMode,
 } from '@components';
 import { ROUTES } from '@constants';
+import { useAppDispatch, useAppSelector } from '@hooks';
 import {
     addRestaurant,
     DEFAULT_STORE_HOURS,
@@ -24,9 +25,9 @@ import {
     type Restaurant,
     restaurantFormSchema,
     type RestaurantFormValues,
+    showNotification,
     updateRestaurant,
-} from '@features';
-import { showNotification, useAppDispatch, useAppSelector } from '@store';
+} from '@slices';
 import { useDebouncedValue } from '@utils';
 
 import {
