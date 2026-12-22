@@ -14,30 +14,52 @@ import { alpha, styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const StyledMenuItemCard = styled(Card)(({ theme: { spacing } }) => ({
-    height: '100%',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    padding: spacing(3),
-    gap: spacing(2.5),
-}));
+export const StyledMenuItemCard = styled(Card)(
+    ({ theme: { spacing, breakpoints } }) => ({
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: spacing(2.5),
+        gap: spacing(2),
+        [breakpoints.up('sm')]: {
+            padding: spacing(3),
+            gap: spacing(2.5),
+        },
+    }),
+);
 
-export const StyledMenuItemMain = styled(Stack)(({ theme: { spacing } }) => ({
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing(3),
-}));
+export const StyledMenuItemMain = styled(Stack)(
+    ({ theme: { spacing, breakpoints } }) => ({
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: spacing(2.5),
+        [breakpoints.up('sm')]: {
+            flexDirection: 'column',
+            alignItems: 'stretch',
+            gap: spacing(2.5),
+        },
+        [breakpoints.up('md')]: {
+            flexDirection: 'row',
+            alignItems: 'flex-start',
+            gap: spacing(3),
+        },
+    }),
+);
 
 export const StyledMenuItemMedia = styled(CardMedia)<CardMediaProps<'img'>>(
     ({ theme: { palette, typography, breakpoints } }) => ({
-        width: typography.pxToRem(92),
-        height: typography.pxToRem(92),
+        width: typography.pxToRem(88),
+        height: typography.pxToRem(88),
         borderRadius: LAYOUT.borderRadius.md,
         objectFit: 'cover',
         flexShrink: 0,
         backgroundColor: palette.background.default,
         [breakpoints.up('sm')]: {
+            width: '100%',
+            height: typography.pxToRem(132),
+        },
+        [breakpoints.up('md')]: {
             width: typography.pxToRem(108),
             height: typography.pxToRem(108),
         },
@@ -84,9 +106,12 @@ export const StyledMenuItemMeta = styled(Stack)(
 );
 
 export const StyledMenuItemPrice = styled(Typography)(
-    ({ theme: { typography } }) => ({
+    ({ theme: { typography, breakpoints } }) => ({
         fontWeight: typography.fontWeightBold,
-        fontSize: typography.pxToRem(16),
+        fontSize: typography.pxToRem(15),
+        [breakpoints.up('sm')]: {
+            fontSize: typography.pxToRem(16),
+        },
     }),
 );
 
@@ -106,6 +131,8 @@ export const StyledMenuItemFooter = styled(Stack)(
     ({ theme: { spacing, mixins } }) => ({
         ...mixins.flexBetween(),
         flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
         gap: spacing(2),
     }),
 );
@@ -173,21 +200,27 @@ export const StyledQuantityText = styled(Typography)(
 );
 
 export const StyledStockEditor = styled(Stack)(
-    ({ theme: { palette, spacing, mixins } }) => ({
-        ...mixins.flexCenter(),
+    ({ theme: { palette, spacing } }) => ({
+        display: 'flex',
         flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         flex: 1,
+        minWidth: 0,
         border: `1px solid ${palette.divider}`,
         borderRadius: LAYOUT.borderRadius.md,
-        paddingInline: spacing(1),
+        paddingInline: spacing(0.5),
         minHeight: spacing(9),
         backgroundColor: palette.background.paper,
     }),
 );
 
 export const StyledStockInput = styled(TextField)(
-    ({ theme: { spacing, typography } }) => ({
-        width: spacing(12),
+    ({ theme: { spacing, typography, breakpoints } }) => ({
+        width: spacing(10),
+        [breakpoints.up('md')]: {
+            width: spacing(12),
+        },
         '& input': {
             textAlign: 'center',
             fontWeight: typography.fontWeightBold,

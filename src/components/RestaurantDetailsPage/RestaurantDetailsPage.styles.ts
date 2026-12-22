@@ -13,9 +13,10 @@ export const StyledDetailsRoot = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'hasMobileCartBar',
 })<{ hasMobileCartBar?: boolean }>(
     ({ theme: { spacing, breakpoints }, hasMobileCartBar }) => ({
-        gap: spacing(4),
+        gap: spacing(3),
         paddingBottom: hasMobileCartBar ? spacing(16) : 0,
         [breakpoints.up('sm')]: {
+            gap: spacing(4),
             paddingBottom: 0,
         },
         [breakpoints.up('md')]: {
@@ -42,12 +43,19 @@ export const StyledCategoryTabs = styled(Tabs)(() => ({
     minHeight: 44,
 }));
 
-export const StyledCategoryTab = styled(Tab)(({ theme: { spacing } }) => ({
-    paddingInline: spacing(3),
-    '&.Mui-selected': {
-        fontWeight: 700,
-    },
-}));
+export const StyledCategoryTab = styled(Tab)(
+    ({ theme: { spacing, typography, breakpoints } }) => ({
+        paddingInline: spacing(2.5),
+        fontSize: typography.pxToRem(13),
+        [breakpoints.up('sm')]: {
+            paddingInline: spacing(3.5),
+            fontSize: typography.pxToRem(14),
+        },
+        '&.Mui-selected': {
+            fontWeight: typography.fontWeightBold,
+        },
+    }),
+);
 
 export const StyledMenuGrid = styled(Stack)(
     ({ theme: { spacing, breakpoints } }) => ({
@@ -56,10 +64,10 @@ export const StyledMenuGrid = styled(Stack)(
         gap: spacing(3),
         [breakpoints.up('sm')]: {
             gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-            gap: spacing(4),
+            gap: spacing(3.5),
         },
         [breakpoints.up('md')]: {
-            gap: spacing(5),
+            gap: spacing(4.5),
         },
     }),
 );
