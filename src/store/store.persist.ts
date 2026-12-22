@@ -28,7 +28,7 @@ export const PERSIST_IGNORED_ACTIONS = [
 const persistConfig: PersistConfig<RootState> = {
     key: STORAGE_KEYS.ROOT,
     storage,
-    whitelist: ['auth', 'cart'],
+    whitelist: ['auth', 'restaurants', 'cart', 'orders', 'coupons'],
 };
 
 /**

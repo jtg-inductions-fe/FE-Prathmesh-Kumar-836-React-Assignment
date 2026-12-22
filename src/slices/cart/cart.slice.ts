@@ -1,7 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { AddToCartPayload, CartState } from './cart.types';
-import { logout } from '../auth';
 import {
     deleteMenuItem,
     updateMenuItem,
@@ -109,9 +108,6 @@ const cartSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            .addCase(logout, (state) => {
-                resetCartState(state);
-            })
             .addCase(deleteMenuItem, (state, action) => {
                 removeItemById(state, action.payload);
             })
