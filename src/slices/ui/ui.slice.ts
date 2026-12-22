@@ -1,7 +1,7 @@
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
-import type { ShowNotificationPayload, UiSliceState } from './store.types';
+import type { ShowNotificationPayload, UiSliceState } from './ui.types';
 
 const initialState: UiSliceState = {
     notification: {

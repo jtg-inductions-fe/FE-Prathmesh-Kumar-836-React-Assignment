@@ -1,4 +1,4 @@
-import type { NotificationSeverity } from '@store';
+import type { NotificationSeverity } from '@slices';
 
 export type ToastProps = {
     notificationKey?: number | string;

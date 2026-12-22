@@ -1,6 +1,6 @@
 import { Toast } from '@components';
 import { useAppDispatch, useAppSelector } from '@hooks';
-import { hideNotification } from '@store';
+import { hideNotification } from '@slices';
 
 export const ToastContainer = () => {
     const dispatch = useAppDispatch();

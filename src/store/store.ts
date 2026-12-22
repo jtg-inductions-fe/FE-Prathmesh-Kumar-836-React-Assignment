@@ -14,23 +14,10 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
 import { STORAGE_KEYS } from '@constants';
 import { baseApi } from '@services';
-import {
-    authReducer,
-    cartReducer,
-    couponsReducer,
-    ordersReducer,
-    restaurantsReducer,
-} from '@slices';
-
-import { uiReducer } from './ui.slice';
+import { sliceReducers } from '@slices';
 
 const rootReducer = combineReducers({
-    auth: authReducer,
-    restaurants: restaurantsReducer,
-    cart: cartReducer,
-    orders: ordersReducer,
-    coupons: couponsReducer,
-    ui: uiReducer,
+    ...sliceReducers,
     [baseApi.reducerPath]: baseApi.reducer,
 });
 

@@ -1,11 +1,15 @@
+import { authReducer } from './auth';
+import { cartReducer } from './cart';
+import { couponsReducer } from './coupons';
+import { ordersReducer } from './orders';
+import { restaurantsReducer } from './restaurants';
+import { uiReducer } from './ui';
+
 export type { AuthSliceState, AuthUser, User, UserRole } from './auth';
-export { authReducer, loginSuccess, logout, signupSuccess } from './auth';
+export { loginSuccess, logout, signupSuccess } from './auth';
 export type { CartItem, CartState } from './cart';
-export { cartReducer } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';
-export { couponsReducer } from './coupons';
 export type { Order, OrderItem, OrdersSliceState, OrderStatus } from './orders';
-export { ordersReducer } from './orders';
 export type {
     DailyStoreHours,
     DayOfWeek,
@@ -15,4 +19,19 @@ export type {
     Restaurant,
     RestaurantsSliceState,
 } from './restaurants';
-export { restaurantsReducer } from './restaurants';
+export type {
+    NotificationSeverity,
+    ShowNotificationPayload,
+    UiNotificationState,
+    UiSliceState,
+} from './ui';
+export { hideNotification, showNotification } from './ui';
+
+export const sliceReducers = {
+    auth: authReducer,
+    restaurant: restaurantsReducer,
+    cart: cartReducer,
+    order: ordersReducer,
+    coupons: couponsReducer,
+    ui: uiReducer,
+};
