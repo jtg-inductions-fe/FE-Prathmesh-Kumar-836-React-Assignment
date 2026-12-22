@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 
-import { SCALING_FACTOR } from '@constants';
+import { LAYOUT, SCALING_FACTOR } from '@constants';
 
 /* Customized MUI components themes */
 import { components } from './components';
@@ -15,6 +15,9 @@ let theme = createTheme({
     components,
     mixins,
     palette,
+    shape: {
+        borderRadius: LAYOUT.borderRadius.lg,
+    },
     spacing: (factor: number) =>
         theme.typography.pxToRem(factor * SCALING_FACTOR),
     typography: {
