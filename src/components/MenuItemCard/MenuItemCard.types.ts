@@ -10,6 +10,8 @@ export type MenuItemCardProps = {
     cartQuantity?: number;
     onAddToCart?: () => void;
     onDecrementFromCart?: () => void;
+    onStockChange?: (nextStock: number) => void;
+    maxStock?: number;
     ownerActions?: ReactNode;
     addToCartLabel?: string;
     outOfStockLabel?: string;

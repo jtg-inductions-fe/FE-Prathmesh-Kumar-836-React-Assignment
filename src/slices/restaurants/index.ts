@@ -15,6 +15,7 @@ export {
     deleteRestaurant,
     restaurantsReducer,
     updateMenuItem,
+    updateMenuItemStock,
     updateRestaurant,
 } from './restaurants.slice';
 export type {

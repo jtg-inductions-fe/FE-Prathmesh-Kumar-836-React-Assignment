@@ -6,6 +6,7 @@ import {
     Chip,
     IconButton,
     Stack,
+    TextField,
     Typography,
     type TypographyProps,
 } from '@mui/material';
@@ -168,5 +169,37 @@ export const StyledQuantityText = styled(Typography)(
         fontWeight: typography.fontWeightBold,
         color: palette.primary.dark,
         paddingInline: spacing(2),
+    }),
+);
+
+export const StyledStockEditor = styled(Stack)(
+    ({ theme: { palette, spacing, mixins } }) => ({
+        ...mixins.flexCenter(),
+        flexDirection: 'row',
+        flex: 1,
+        border: `1px solid ${palette.divider}`,
+        borderRadius: LAYOUT.borderRadius.md,
+        paddingInline: spacing(1),
+        minHeight: spacing(9),
+        backgroundColor: palette.background.paper,
+    }),
+);
+
+export const StyledStockInput = styled(TextField)(
+    ({ theme: { spacing, typography } }) => ({
+        width: spacing(12),
+        '& input': {
+            textAlign: 'center',
+            fontWeight: typography.fontWeightBold,
+            fontSize: typography.body2.fontSize,
+            paddingBlock: spacing(1),
+            paddingInline: 0,
+            MozAppearance: 'textfield',
+        },
+        '& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button':
+            {
+                WebkitAppearance: 'none',
+                margin: 0,
+            },
     }),
 );

@@ -49,5 +49,9 @@ export const DETAILS_TEXT = {
         MENU_ITEM_CREATED: (name: string) => `Added "${name}" to the menu.`,
         MENU_ITEM_UPDATED: (name: string) => `Updated "${name}".`,
         MENU_ITEM_DELETED: (name: string) => `Removed "${name}" from the menu.`,
+        MENU_ITEM_MARKED_OUT_OF_STOCK: (name: string) =>
+            `"${name}" marked Out of Stock.`,
+        MENU_ITEM_RESTOCKED: (name: string, stock: number) =>
+            `Updated "${name}" stock to ${stock}.`,
     },
 } as const;

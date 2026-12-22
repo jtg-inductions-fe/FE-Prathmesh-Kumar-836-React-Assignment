@@ -56,6 +56,7 @@ export {
     parseCuisinesInput,
     restaurantFormSchema,
     updateMenuItem,
+    updateMenuItemStock,
     updateRestaurant,
 } from './restaurants';
 export type {

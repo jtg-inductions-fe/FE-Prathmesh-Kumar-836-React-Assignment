@@ -33,6 +33,7 @@ import {
     type Restaurant,
     showNotification,
     updateMenuItem,
+    updateMenuItemStock,
 } from '@slices';
 
 import {
@@ -279,6 +280,39 @@ export const RestaurantDetailsPageContainer = () => {
         void menuItemForm.handleSubmit(handleFormValid)(event);
     };
 
+    const handleOwnerStockChange = useCallback(
+        (item: MenuItem, nextStock: number) => {
+            if (!isOwnRestaurant) {
+                return;
+            }
+
+            dispatch(updateMenuItemStock({ id: item.id, stock: nextStock }));
+
+            if (nextStock === 0 && item.stock > 0) {
+                dispatch(
+                    showNotification({
+                        message:
+                            DETAILS_TEXT.NOTIFICATIONS.MENU_ITEM_MARKED_OUT_OF_STOCK(
+                                item.name,
+                            ),
+                        severity: 'warning',
+                    }),
+                );
+            } else if (item.stock === 0 && nextStock > 0) {
+                dispatch(
+                    showNotification({
+                        message: DETAILS_TEXT.NOTIFICATIONS.MENU_ITEM_RESTOCKED(
+                            item.name,
+                            nextStock,
+                        ),
+                        severity: 'success',
+                    }),
+                );
+            }
+        },
+        [dispatch, isOwnRestaurant],
+    );
+
     const handleConfirmDeleteMenuItem = () => {
         if (!menuItemPendingDelete || !isOwnRestaurant) {
             return;
@@ -452,6 +486,9 @@ export const RestaurantDetailsPageContainer = () => {
                     onDecrementFromCart: isCustomer
                         ? () => dispatch(decrementCartItem(item.id))
                         : undefined,
+                    onStockChange: isOwnRestaurant
+                        ? (nextStock) => handleOwnerStockChange(item, nextStock)
+                        : undefined,
                     ownerActions: isOwnRestaurant ? (
                         <>
                             <IconButton
@@ -484,6 +521,7 @@ export const RestaurantDetailsPageContainer = () => {
             isOwnRestaurant,
             handleAddToCart,
             handleOpenEditMenuItem,
+            handleOwnerStockChange,
             dispatch,
         ],
     );
