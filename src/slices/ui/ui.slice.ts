@@ -17,18 +17,16 @@ const uiSlice = createSlice({
     initialState,
     reducers: {
         showNotification: (
-            state,
-            action: PayloadAction<ShowNotificationPayload>,
+            { notification },
+            { payload }: PayloadAction<ShowNotificationPayload>,
         ) => {
-            state.notification = {
-                id: state.notification.id + 1,
-                isOpen: true,
-                message: action.payload.message,
-                severity: action.payload.severity ?? 'info',
-            };
+            notification.id += 1;
+            notification.isOpen = true;
+            notification.message = payload.message;
+            notification.severity = payload.severity ?? 'info';
         },
-        hideNotification: (state) => {
-            state.notification.isOpen = false;
+        hideNotification: ({ notification }) => {
+            notification.isOpen = false;
         },
     },
 });

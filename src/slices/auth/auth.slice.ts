@@ -13,13 +13,13 @@ const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
-        loginSuccess: (state, action: PayloadAction<AuthUser>) => {
-            state.currentUser = action.payload;
+        loginSuccess: (state, { payload }: PayloadAction<AuthUser>) => {
+            state.currentUser = payload;
             state.isAuthenticated = true;
         },
-        signupSuccess: (state, action: PayloadAction<AuthUser>) => {
-            state.users.push(action.payload);
-            state.currentUser = action.payload;
+        signupSuccess: (state, { payload }: PayloadAction<AuthUser>) => {
+            state.users.push(payload);
+            state.currentUser = payload;
             state.isAuthenticated = true;
         },
         logout: (state) => {
