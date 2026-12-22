@@ -44,10 +44,12 @@ export type {
     Restaurant,
     RestaurantFormValues,
     RestaurantsSliceState,
+    StoreHoursFormValues,
 } from './restaurants';
 export {
     addMenuItem,
     addRestaurant,
+    DAYS_OF_WEEK,
     DEFAULT_STORE_HOURS,
     deleteMenuItem,
     deleteRestaurant,
@@ -55,9 +57,11 @@ export {
     menuItemFormSchema,
     parseCuisinesInput,
     restaurantFormSchema,
+    storeHoursFormSchema,
     updateMenuItem,
     updateMenuItemStock,
     updateRestaurant,
+    updateRestaurantStoreHours,
 } from './restaurants';
 export type {
     NotificationSeverity,

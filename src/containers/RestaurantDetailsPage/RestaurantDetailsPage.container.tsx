@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 
+import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
@@ -16,6 +17,7 @@ import {
     type RestaurantBannerProps,
     type RestaurantDetailsMenuItem,
     RestaurantDetailsPage,
+    StoreHoursDialog,
 } from '@components';
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
@@ -24,6 +26,7 @@ import {
     addToCart,
     type DailyStoreHours,
     decrementCartItem,
+    DEFAULT_STORE_HOURS,
     deleteMenuItem,
     MENU_CATEGORIES,
     type MenuCategory,
@@ -32,8 +35,11 @@ import {
     type MenuItemFormValues,
     type Restaurant,
     showNotification,
+    storeHoursFormSchema,
+    type StoreHoursFormValues,
     updateMenuItem,
     updateMenuItemStock,
+    updateRestaurantStoreHours,
 } from '@slices';
 
 import {
@@ -114,6 +120,16 @@ const toMenuItemFormValues = (item: MenuItem): MenuItemFormValues => ({
     imageUrl: item.imageUrl,
 });
 
+const normalizeStoreHours = (
+    storeHours: DailyStoreHours[],
+): DailyStoreHours[] =>
+    DEFAULT_STORE_HOURS.map(
+        (fallback) =>
+            storeHours.find((entry) => entry.day === fallback.day) ?? {
+                ...fallback,
+            },
+    );
+
 /**
  * Smart container for the Restaurant Details & Menu page handling category tabs, customer cart actions, and owner menu management.
  */
@@ -168,6 +184,7 @@ export const RestaurantDetailsPageContainer = () => {
     const [editingMenuItem, setEditingMenuItem] = useState<MenuItem | null>(
         null,
     );
+    const [isStoreHoursOpen, setIsStoreHoursOpen] = useState(false);
 
     const activeCategory =
         categorySelection.restaurantId === id
@@ -179,6 +196,14 @@ export const RestaurantDetailsPageContainer = () => {
         defaultValues: getDefaultMenuItemValues(
             resolveMenuCategory(activeCategory),
         ),
+        mode: 'onTouched',
+    });
+
+    const storeHoursForm = useForm<StoreHoursFormValues>({
+        resolver: zodResolver(storeHoursFormSchema),
+        defaultValues: {
+            storeHours: DEFAULT_STORE_HOURS,
+        },
         mode: 'onTouched',
     });
 
@@ -278,6 +303,47 @@ export const RestaurantDetailsPageContainer = () => {
 
     const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
         void menuItemForm.handleSubmit(handleFormValid)(event);
+    };
+
+    const handleOpenStoreHours = () => {
+        if (!restaurant || !isOwnRestaurant) {
+            return;
+        }
+
+        storeHoursForm.reset({
+            storeHours: normalizeStoreHours(restaurant.storeHours),
+        });
+        setIsStoreHoursOpen(true);
+    };
+
+    const handleCloseStoreHours = () => {
+        setIsStoreHoursOpen(false);
+    };
+
+    const handleStoreHoursValid = (values: StoreHoursFormValues) => {
+        if (!restaurant || !isOwnRestaurant) {
+            return;
+        }
+
+        dispatch(
+            updateRestaurantStoreHours({
+                restaurantId: restaurant.id,
+                storeHours: values.storeHours,
+            }),
+        );
+        dispatch(
+            showNotification({
+                message: DETAILS_TEXT.NOTIFICATIONS.STORE_HOURS_UPDATED(
+                    restaurant.name,
+                ),
+                severity: 'success',
+            }),
+        );
+        handleCloseStoreHours();
+    };
+
+    const handleStoreHoursSubmit = (event: FormEvent<HTMLFormElement>) => {
+        void storeHoursForm.handleSubmit(handleStoreHoursValid)(event);
     };
 
     const handleOwnerStockChange = useCallback(
@@ -532,13 +598,22 @@ export const RestaurantDetailsPageContainer = () => {
                 restaurant={bannerProps}
                 bannerActions={
                     isOwnRestaurant ? (
-                        <Button
-                            variant="contained"
-                            startIcon={<AddIcon />}
-                            onClick={handleOpenCreateMenuItem}
-                        >
-                            {DETAILS_TEXT.ADD_MENU_ITEM_LABEL}
-                        </Button>
+                        <>
+                            <Button
+                                variant="outlined"
+                                startIcon={<AccessTimeOutlinedIcon />}
+                                onClick={handleOpenStoreHours}
+                            >
+                                {DETAILS_TEXT.EDIT_STORE_HOURS_LABEL}
+                            </Button>
+                            <Button
+                                variant="contained"
+                                startIcon={<AddIcon />}
+                                onClick={handleOpenCreateMenuItem}
+                            >
+                                {DETAILS_TEXT.ADD_MENU_ITEM_LABEL}
+                            </Button>
+                        </>
                     ) : undefined
                 }
                 categories={MENU_CATEGORIES}
@@ -558,6 +633,14 @@ export const RestaurantDetailsPageContainer = () => {
                 categories={MENU_CATEGORIES}
                 onClose={handleCloseFormDialog}
                 onSubmit={handleFormSubmit}
+            />
+
+            <StoreHoursDialog
+                isOpen={isStoreHoursOpen}
+                restaurantName={restaurant?.name ?? ''}
+                control={storeHoursForm.control}
+                onClose={handleCloseStoreHours}
+                onSubmit={handleStoreHoursSubmit}
             />
 
             <ConfirmDialog

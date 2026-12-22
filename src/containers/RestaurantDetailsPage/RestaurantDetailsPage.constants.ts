@@ -24,6 +24,7 @@ export const DETAILS_TEXT = {
     HOURS_CLOSED_TODAY: 'Closed today',
     RESTAURANT_CLOSED: 'Currently closed',
     DEFAULT_OTHER_RESTAURANT: 'another restaurant',
+    EDIT_STORE_HOURS_LABEL: 'Edit Store Hours',
     ADD_MENU_ITEM_LABEL: 'Add Menu Item',
     EDIT_ITEM_ARIA: (name: string) => `Edit ${name}`,
     DELETE_ITEM_ARIA: (name: string) => `Delete ${name}`,
@@ -53,5 +54,7 @@ export const DETAILS_TEXT = {
             `"${name}" marked Out of Stock.`,
         MENU_ITEM_RESTOCKED: (name: string, stock: number) =>
             `Updated "${name}" stock to ${stock}.`,
+        STORE_HOURS_UPDATED: (name: string) =>
+            `Updated store hours for ${name}.`,
     },
 } as const;

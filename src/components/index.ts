@@ -44,3 +44,5 @@ export type {
 export { RestaurantFormDialog } from './RestaurantFormDialog';
 export type { RoleSelectorProps } from './RoleSelector';
 export { RoleSelector } from './RoleSelector';
+export type { StoreHoursDialogProps } from './StoreHoursDialog';
+export { StoreHoursDialog } from './StoreHoursDialog';
