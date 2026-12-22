@@ -9,14 +9,14 @@ export type DayOfWeek =
     | 'Saturday'
     | 'Sunday';
 
-export interface DailyStoreHours {
+export type DailyStoreHours = {
     day: DayOfWeek;
     openTime: string;
     closeTime: string;
     isClosed: boolean;
-}
+};
 
-export interface Restaurant {
+export type Restaurant = {
     id: string;
     ownerId: string;
     name: string;
@@ -29,7 +29,7 @@ export interface Restaurant {
     isOpen: boolean;
     storeHours: DailyStoreHours[];
     createdAt: string;
-}
+};
 
 export type MenuCategory =
     | 'Starters'
@@ -37,7 +37,7 @@ export type MenuCategory =
     | 'Beverages'
     | 'Desserts';
 
-export interface MenuItem {
+export type MenuItem = {
     id: string;
     restaurantId: string;
     name: string;
@@ -48,9 +48,9 @@ export interface MenuItem {
     isVeg: boolean;
     imageUrl: string;
     createdAt: string;
-}
+};
 
-export interface RestaurantsSliceState {
+export type RestaurantsSliceState = {
     restaurants: Restaurant[];
     menuItems: MenuItem[];
-}
+};

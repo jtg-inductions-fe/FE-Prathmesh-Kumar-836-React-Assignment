@@ -1,22 +1,9 @@
-import type { ReactNode } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router';
 
 import { ROUTES } from '@constants';
 import { useAppSelector } from '@hooks';
-import type { UserRole } from '@slices';
 
-export interface RouteGuardProps {
-    requireAuth?: boolean;
-    allowedRoles?: UserRole[];
-    children?: ReactNode;
-}
-
-interface RedirectState {
-    from?: {
-        pathname?: string;
-        search?: string;
-    };
-}
+import type { RedirectState, RouteGuardProps } from './routes.types';
 
 /**
  * Unified route guard for guest-only, authenticated, and role-restricted routes.

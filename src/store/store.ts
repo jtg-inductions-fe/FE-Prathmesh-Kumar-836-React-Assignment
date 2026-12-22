@@ -16,12 +16,12 @@ import { STORAGE_KEYS } from '@constants';
 import { baseApi } from '@services';
 import { sliceReducers } from '@slices';
 
-const rootReducer = combineReducers({
+import type { RootState } from './store.types';
+
+export const rootReducer = combineReducers({
     ...sliceReducers,
     [baseApi.reducerPath]: baseApi.reducer,
 });
-
-export type RootState = ReturnType<typeof rootReducer>;
 
 const persistConfig: PersistConfig<RootState> = {
     key: STORAGE_KEYS.ROOT,
@@ -49,5 +49,3 @@ export const store = configureStore({
 });
 
 export const persistor = persistStore(store);
-
-export type AppDispatch = typeof store.dispatch;

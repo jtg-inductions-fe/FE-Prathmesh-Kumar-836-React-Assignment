@@ -26,7 +26,7 @@ export const ConfirmDialog = ({
     <Dialog open={isOpen} onClose={handleCancel} maxWidth="xs" fullWidth>
         <DialogTitle
             sx={{
-                fontWeight: (theme) => theme.typography.fontWeightMedium,
+                fontWeight: ({ typography }) => typography.fontWeightMedium,
             }}
         >
             {title}

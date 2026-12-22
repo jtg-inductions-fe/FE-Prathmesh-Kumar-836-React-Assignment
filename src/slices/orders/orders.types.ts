@@ -6,15 +6,15 @@ export type OrderStatus =
     | 'Delivered'
     | 'Rejected';
 
-export interface OrderItem {
+export type OrderItem = {
     menuItemId: string;
     name: string;
     price: number;
     quantity: number;
     isVeg: boolean;
-}
+};
 
-export interface Order {
+export type Order = {
     id: string;
     customerId: string;
     customerName: string;
@@ -30,8 +30,8 @@ export interface Order {
     paymentMethod: string;
     createdAt: string;
     updatedAt: string;
-}
+};
 
-export interface OrdersSliceState {
+export type OrdersSliceState = {
     orders: Order[];
-}
+};

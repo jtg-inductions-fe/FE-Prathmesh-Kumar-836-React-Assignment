@@ -1,10 +1,10 @@
-export interface CartItem {
+export type CartItem = {
     menuItemId: string;
     quantity: number;
-}
+};
 
-export interface CartState {
+export type CartState = {
     restaurantId: string | null;
     items: CartItem[];
     appliedCouponCode: string | null;
-}
+};
