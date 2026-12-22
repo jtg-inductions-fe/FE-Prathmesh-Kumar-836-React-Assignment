@@ -2,7 +2,11 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { AddToCartPayload, CartState } from './cart.types';
 import { logout } from '../auth';
-import { deleteMenuItem } from '../restaurants';
+import {
+    deleteMenuItem,
+    updateMenuItem,
+    updateMenuItemStock,
+} from '../restaurants';
 
 const initialState: CartState = {
     restaurantId: null,
@@ -21,6 +25,25 @@ const removeItemById = (state: CartState, menuItemId: string) => {
 
     if (state.items.length === 0) {
         resetCartState(state);
+    }
+};
+
+const syncCartItemWithStock = (
+    state: CartState,
+    menuItemId: string,
+    stock: number,
+) => {
+    if (stock <= 0) {
+        removeItemById(state, menuItemId);
+        return;
+    }
+
+    const existingItem = state.items.find(
+        (item) => item.menuItemId === menuItemId,
+    );
+
+    if (existingItem && existingItem.quantity > stock) {
+        existingItem.quantity = stock;
     }
 };
 
@@ -91,6 +114,20 @@ const cartSlice = createSlice({
             })
             .addCase(deleteMenuItem, (state, action) => {
                 removeItemById(state, action.payload);
+            })
+            .addCase(updateMenuItem, (state, action) => {
+                syncCartItemWithStock(
+                    state,
+                    action.payload.id,
+                    action.payload.stock,
+                );
+            })
+            .addCase(updateMenuItemStock, (state, action) => {
+                syncCartItemWithStock(
+                    state,
+                    action.payload.id,
+                    action.payload.stock,
+                );
             });
     },
 });

@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { MOCK_MENU_ITEMS, MOCK_RESTAURANTS } from '@mocks';
 
+import { RESTAURANT } from './restaurants.constants';
 import type {
     MenuItem,
     Restaurant,
@@ -54,6 +55,27 @@ const restaurantsSlice = createSlice({
                 (item) => item.id !== action.payload,
             );
         },
+        updateMenuItemStock: (
+            state,
+            action: PayloadAction<{ id: string; stock: number }>,
+        ) => {
+            const target = state.menuItems.find(
+                (item) => item.id === action.payload.id,
+            );
+
+            if (!target) {
+                return;
+            }
+
+            const normalizedStock = Number.isFinite(action.payload.stock)
+                ? Math.trunc(action.payload.stock)
+                : 0;
+
+            target.stock = Math.max(
+                0,
+                Math.min(RESTAURANT.MENU.ITEM_STOCK.MAX_LEN, normalizedStock),
+            );
+        },
     },
 });
 
@@ -63,6 +85,7 @@ export const {
     deleteMenuItem,
     deleteRestaurant,
     updateMenuItem,
+    updateMenuItemStock,
     updateRestaurant,
 } = restaurantsSlice.actions;
 export const restaurantsReducer = restaurantsSlice.reducer;
