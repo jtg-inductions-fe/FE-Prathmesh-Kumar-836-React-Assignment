@@ -1,18 +1,14 @@
-import { STORAGE_KEYS } from '@constants';
-import { loadFromStorage, saveToStorage } from '@utils';
-
-type CredentialDigestMap = Record<string, string>;
-
-const sessionFallbackCredentials = new Map<string, string>();
-
 const normalizeEmail = (email: string): string => email.trim().toLowerCase();
 
-const hashPassword = async (
+/**
+ * Produces a SHA-256 credential digest scoped to the normalized email.
+ */
+export const hashUserPassword = async (
     email: string,
     password: string,
-): Promise<string | null> => {
+): Promise<string> => {
     if (typeof globalThis.crypto?.subtle === 'undefined') {
-        return null;
+        return password;
     }
 
     const encoded = new TextEncoder().encode(
@@ -26,52 +22,13 @@ const hashPassword = async (
 };
 
 /**
- * Stores a SHA-256 credential digest outside AuthSliceState so login can verify passwords without persisting plaintext.
+ * Verifies a login password against the stored credential digest for the email.
  */
-export const saveUserCredential = async (
+export const verifyUserPassword = async (
     email: string,
     password: string,
-): Promise<void> => {
-    const normalizedEmail = normalizeEmail(email);
-    const digest = await hashPassword(normalizedEmail, password);
-
-    if (!digest) {
-        sessionFallbackCredentials.set(normalizedEmail, password);
-        return;
-    }
-
-    const existing = loadFromStorage<CredentialDigestMap>(
-        STORAGE_KEYS.AUTH_CREDENTIALS,
-        {},
-    );
-
-    saveToStorage(STORAGE_KEYS.AUTH_CREDENTIALS, {
-        ...existing,
-        [normalizedEmail]: digest,
-    });
-};
-
-/**
- * Verifies login password against the stored SHA-256 credential digest for the email.
- */
-export const verifyUserCredential = async (
-    email: string,
-    password: string,
+    storedPassword: string,
 ): Promise<boolean> => {
-    const normalizedEmail = normalizeEmail(email);
-    const digest = await hashPassword(normalizedEmail, password);
-
-    if (!digest) {
-        return sessionFallbackCredentials.get(normalizedEmail) === password;
-    }
-
-    const existing = loadFromStorage<CredentialDigestMap>(
-        STORAGE_KEYS.AUTH_CREDENTIALS,
-        {},
-    );
-
-    return (
-        Object.prototype.hasOwnProperty.call(existing, normalizedEmail) &&
-        existing[normalizedEmail] === digest
-    );
+    const digest = await hashUserPassword(email, password);
+    return digest === storedPassword;
 };

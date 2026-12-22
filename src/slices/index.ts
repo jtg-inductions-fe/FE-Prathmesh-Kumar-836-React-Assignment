@@ -14,13 +14,13 @@ export type {
     UserRole,
 } from './auth';
 export {
+    hashUserPassword,
     loginSchema,
     loginSuccess,
     logout,
-    saveUserCredential,
     signupSchema,
     signupSuccess,
-    verifyUserCredential,
+    verifyUserPassword,
 } from './auth';
 export type { CartItem, CartState } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';

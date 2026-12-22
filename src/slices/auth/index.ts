@@ -1,4 +1,4 @@
-export { saveUserCredential, verifyUserCredential } from './auth.credentials';
+export { hashUserPassword, verifyUserPassword } from './auth.credentials';
 export {
     type LoginFormValues,
     loginSchema,
