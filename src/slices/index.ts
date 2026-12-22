@@ -49,6 +49,7 @@ export {
     addMenuItem,
     addRestaurant,
     DEFAULT_STORE_HOURS,
+    deleteMenuItem,
     deleteRestaurant,
     MENU_CATEGORIES,
     menuItemFormSchema,

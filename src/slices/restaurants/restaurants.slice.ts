@@ -49,12 +49,18 @@ const restaurantsSlice = createSlice({
                 state.menuItems[index] = action.payload;
             }
         },
+        deleteMenuItem: (state, action: PayloadAction<string>) => {
+            state.menuItems = state.menuItems.filter(
+                (item) => item.id !== action.payload,
+            );
+        },
     },
 });
 
 export const {
     addMenuItem,
     addRestaurant,
+    deleteMenuItem,
     deleteRestaurant,
     updateMenuItem,
     updateRestaurant,

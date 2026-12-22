@@ -5,6 +5,7 @@ import { useNavigate, useParams } from 'react-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import AddIcon from '@mui/icons-material/Add';
+import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { Button, IconButton } from '@mui/material';
 
@@ -23,6 +24,7 @@ import {
     addToCart,
     type DailyStoreHours,
     decrementCartItem,
+    deleteMenuItem,
     MENU_CATEGORIES,
     type MenuCategory,
     type MenuItem,
@@ -158,6 +160,8 @@ export const RestaurantDetailsPageContainer = () => {
     const [pendingSwitchItem, setPendingSwitchItem] = useState<MenuItem | null>(
         null,
     );
+    const [menuItemPendingDelete, setMenuItemPendingDelete] =
+        useState<MenuItem | null>(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [formMode, setFormMode] = useState<MenuItemFormMode>('create');
     const [editingMenuItem, setEditingMenuItem] = useState<MenuItem | null>(
@@ -273,6 +277,23 @@ export const RestaurantDetailsPageContainer = () => {
 
     const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
         void menuItemForm.handleSubmit(handleFormValid)(event);
+    };
+
+    const handleConfirmDeleteMenuItem = () => {
+        if (!menuItemPendingDelete || !isOwnRestaurant) {
+            return;
+        }
+
+        dispatch(deleteMenuItem(menuItemPendingDelete.id));
+        dispatch(
+            showNotification({
+                message: DETAILS_TEXT.NOTIFICATIONS.MENU_ITEM_DELETED(
+                    menuItemPendingDelete.name,
+                ),
+                severity: 'success',
+            }),
+        );
+        setMenuItemPendingDelete(null);
     };
 
     const cartQuantityByItemId = useMemo(() => {
@@ -432,13 +453,27 @@ export const RestaurantDetailsPageContainer = () => {
                         ? () => dispatch(decrementCartItem(item.id))
                         : undefined,
                     ownerActions: isOwnRestaurant ? (
-                        <IconButton
-                            size="small"
-                            aria-label={DETAILS_TEXT.EDIT_ITEM_ARIA(item.name)}
-                            onClick={() => handleOpenEditMenuItem(item)}
-                        >
-                            <EditOutlinedIcon fontSize="small" />
-                        </IconButton>
+                        <>
+                            <IconButton
+                                size="small"
+                                aria-label={DETAILS_TEXT.EDIT_ITEM_ARIA(
+                                    item.name,
+                                )}
+                                onClick={() => handleOpenEditMenuItem(item)}
+                            >
+                                <EditOutlinedIcon fontSize="small" />
+                            </IconButton>
+                            <IconButton
+                                size="small"
+                                color="error"
+                                aria-label={DETAILS_TEXT.DELETE_ITEM_ARIA(
+                                    item.name,
+                                )}
+                                onClick={() => setMenuItemPendingDelete(item)}
+                            >
+                                <DeleteOutlineOutlinedIcon fontSize="small" />
+                            </IconButton>
+                        </>
                     ) : undefined,
                 })),
         [
@@ -485,6 +520,23 @@ export const RestaurantDetailsPageContainer = () => {
                 categories={MENU_CATEGORIES}
                 onClose={handleCloseFormDialog}
                 onSubmit={handleFormSubmit}
+            />
+
+            <ConfirmDialog
+                isOpen={Boolean(menuItemPendingDelete)}
+                isDestructive
+                title={DETAILS_TEXT.DELETE_DIALOG.TITLE}
+                message={
+                    menuItemPendingDelete
+                        ? DETAILS_TEXT.DELETE_DIALOG.MESSAGE(
+                              menuItemPendingDelete.name,
+                          )
+                        : ''
+                }
+                confirmLabel={DETAILS_TEXT.DELETE_DIALOG.CONFIRM_LABEL}
+                cancelLabel={DETAILS_TEXT.DELETE_DIALOG.CANCEL_LABEL}
+                handleConfirm={handleConfirmDeleteMenuItem}
+                handleCancel={() => setMenuItemPendingDelete(null)}
             />
 
             <ConfirmDialog

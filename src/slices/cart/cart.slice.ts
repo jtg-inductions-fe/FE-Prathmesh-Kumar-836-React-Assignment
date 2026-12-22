@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { AddToCartPayload, CartState } from './cart.types';
 import { logout } from '../auth';
+import { deleteMenuItem } from '../restaurants';
 
 const initialState: CartState = {
     restaurantId: null,
@@ -13,6 +14,14 @@ const resetCartState = (state: CartState) => {
     state.restaurantId = null;
     state.items = [];
     state.appliedCouponCode = null;
+};
+
+const removeItemById = (state: CartState, menuItemId: string) => {
+    state.items = state.items.filter((item) => item.menuItemId !== menuItemId);
+
+    if (state.items.length === 0) {
+        resetCartState(state);
+    }
 };
 
 const cartSlice = createSlice({
@@ -69,22 +78,20 @@ const cartSlice = createSlice({
             }
         },
         removeFromCart: (state, action: PayloadAction<string>) => {
-            state.items = state.items.filter(
-                (item) => item.menuItemId !== action.payload,
-            );
-
-            if (state.items.length === 0) {
-                resetCartState(state);
-            }
+            removeItemById(state, action.payload);
         },
         clearCart: (state) => {
             resetCartState(state);
         },
     },
     extraReducers: (builder) => {
-        builder.addCase(logout, (state) => {
-            resetCartState(state);
-        });
+        builder
+            .addCase(logout, (state) => {
+                resetCartState(state);
+            })
+            .addCase(deleteMenuItem, (state, action) => {
+                removeItemById(state, action.payload);
+            });
     },
 });
 
