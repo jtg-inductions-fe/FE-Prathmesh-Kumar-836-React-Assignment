@@ -26,7 +26,7 @@ export const rootReducer = combineReducers({
 const persistConfig: PersistConfig<RootState> = {
     key: STORAGE_KEYS.ROOT,
     storage,
-    whitelist: ['auth', 'cart'],
+    whitelist: ['auth', 'restaurants', 'cart', 'orders', 'coupons'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
