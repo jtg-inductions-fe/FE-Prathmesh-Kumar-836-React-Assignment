@@ -9,6 +9,7 @@ const initialState: UiSliceState = {
         isOpen: false,
         message: '',
         severity: 'info',
+        groupKey: null,
     },
 };
 
@@ -20,13 +21,24 @@ const uiSlice = createSlice({
             { notification },
             { payload }: PayloadAction<ShowNotificationPayload>,
         ) => {
-            notification.id += 1;
+            const nextGroupKey = payload.groupKey ?? null;
+            const shouldReuseToast =
+                notification.isOpen &&
+                Boolean(nextGroupKey) &&
+                notification.groupKey === nextGroupKey;
+
+            if (!shouldReuseToast) {
+                notification.id += 1;
+            }
+
             notification.isOpen = true;
             notification.message = payload.message;
             notification.severity = payload.severity ?? 'info';
+            notification.groupKey = nextGroupKey;
         },
         hideNotification: ({ notification }) => {
             notification.isOpen = false;
+            notification.groupKey = null;
         },
     },
 });

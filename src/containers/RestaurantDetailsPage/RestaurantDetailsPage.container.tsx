@@ -1,4 +1,11 @@
-import { type FormEvent, useCallback, useMemo, useState } from 'react';
+import {
+    type FormEvent,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router';
@@ -43,6 +50,8 @@ import {
 } from '@slices';
 
 import {
+    CART_ADD_NOTIFICATION_GROUP_PREFIX,
+    CART_TOAST_DEBOUNCE_MS,
     DETAILS_TEXT,
     PREFERRED_DEFAULT_CATEGORY,
     WEEKDAY_NAMES,
@@ -144,6 +153,105 @@ export const RestaurantDetailsPageContainer = () => {
     );
     const menuItems = useAppSelector((state) => state.restaurants.menuItems);
     const cart = useAppSelector((state) => state.cart);
+    const notification = useAppSelector((state) => state.ui.notification);
+
+    const pendingAddToastRef = useRef<{
+        itemId: string;
+        itemName: string;
+        count: number;
+        timerId: ReturnType<typeof setTimeout> | null;
+    } | null>(null);
+    const activeAddToastRef = useRef<{
+        groupKey: string;
+        count: number;
+    } | null>(null);
+    const notificationStateRef = useRef({
+        isOpen: notification.isOpen,
+        groupKey: notification.groupKey,
+    });
+
+    useEffect(() => {
+        notificationStateRef.current = {
+            isOpen: notification.isOpen,
+            groupKey: notification.groupKey,
+        };
+
+        if (!notification.isOpen) {
+            activeAddToastRef.current = null;
+        }
+    }, [notification.groupKey, notification.isOpen]);
+
+    const clearPendingAddToast = useCallback(() => {
+        if (pendingAddToastRef.current?.timerId) {
+            clearTimeout(pendingAddToastRef.current.timerId);
+        }
+        pendingAddToastRef.current = null;
+    }, []);
+
+    useEffect(() => clearPendingAddToast, [clearPendingAddToast]);
+
+    const flushPendingAddToast = useCallback(() => {
+        const pending = pendingAddToastRef.current;
+        if (!pending) {
+            return;
+        }
+
+        if (pending.timerId) {
+            clearTimeout(pending.timerId);
+        }
+        pendingAddToastRef.current = null;
+
+        const groupKey = `${CART_ADD_NOTIFICATION_GROUP_PREFIX}${pending.itemId}`;
+        const { isOpen, groupKey: openGroupKey } = notificationStateRef.current;
+        const previousCount =
+            isOpen &&
+            openGroupKey === groupKey &&
+            activeAddToastRef.current?.groupKey === groupKey
+                ? activeAddToastRef.current.count
+                : 0;
+        const nextCount = previousCount + pending.count;
+
+        activeAddToastRef.current = { groupKey, count: nextCount };
+
+        dispatch(
+            showNotification({
+                message: DETAILS_TEXT.NOTIFICATIONS.ADDED_TO_CART(
+                    pending.itemName,
+                    nextCount,
+                ),
+                severity: 'success',
+                groupKey,
+            }),
+        );
+    }, [dispatch]);
+
+    const scheduleCartAddNotification = useCallback(
+        (item: MenuItem) => {
+            const existing = pendingAddToastRef.current;
+            if (existing && existing.itemId !== item.id) {
+                flushPendingAddToast();
+            } else if (existing?.timerId) {
+                clearTimeout(existing.timerId);
+            }
+
+            const nextPendingCount =
+                pendingAddToastRef.current?.itemId === item.id
+                    ? pendingAddToastRef.current.count + 1
+                    : 1;
+
+            const timerId = setTimeout(() => {
+                flushPendingAddToast();
+            }, CART_TOAST_DEBOUNCE_MS);
+
+            pendingAddToastRef.current = {
+                itemId: item.id,
+                itemName: item.name,
+                count: nextPendingCount,
+                timerId,
+            };
+        },
+        [flushPendingAddToast],
+    );
 
     const restaurant = useMemo(
         () => restaurants.find((entry) => entry.id === id) ?? null,
@@ -473,6 +581,7 @@ export const RestaurantDetailsPageContainer = () => {
             const currentQuantity = cartQuantityByItemId.get(item.id) ?? 0;
 
             if (currentQuantity >= item.stock) {
+                clearPendingAddToast();
                 dispatch(
                     showNotification({
                         message: DETAILS_TEXT.NOTIFICATIONS.MAX_STOCK_REACHED(
@@ -492,21 +601,16 @@ export const RestaurantDetailsPageContainer = () => {
                     maxStock: item.stock,
                 }),
             );
-            dispatch(
-                showNotification({
-                    message: DETAILS_TEXT.NOTIFICATIONS.ADDED_TO_CART(
-                        item.name,
-                    ),
-                    severity: 'success',
-                }),
-            );
+            scheduleCartAddNotification(item);
         },
         [
             cart.items.length,
             cart.restaurantId,
             cartQuantityByItemId,
+            clearPendingAddToast,
             dispatch,
             restaurant,
+            scheduleCartAddNotification,
         ],
     );
 
@@ -522,14 +626,7 @@ export const RestaurantDetailsPageContainer = () => {
                 maxStock: pendingSwitchItem.stock,
             }),
         );
-        dispatch(
-            showNotification({
-                message: DETAILS_TEXT.NOTIFICATIONS.ADDED_TO_CART(
-                    pendingSwitchItem.name,
-                ),
-                severity: 'success',
-            }),
-        );
+        scheduleCartAddNotification(pendingSwitchItem);
         setPendingSwitchItem(null);
     };
 

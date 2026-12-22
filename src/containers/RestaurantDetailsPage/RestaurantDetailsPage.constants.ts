@@ -9,6 +9,10 @@ export const MENU_CATEGORIES: readonly MenuCategory[] = [
 
 export const PREFERRED_DEFAULT_CATEGORY: MenuCategory = 'Main Course';
 
+export const CART_TOAST_DEBOUNCE_MS = 400;
+
+export const CART_ADD_NOTIFICATION_GROUP_PREFIX = 'cart-add:';
+
 export const WEEKDAY_NAMES: readonly DayOfWeek[] = [
     'Sunday',
     'Monday',
@@ -43,7 +47,10 @@ export const DETAILS_TEXT = {
         CANCEL_LABEL: 'Keep Existing',
     },
     NOTIFICATIONS: {
-        ADDED_TO_CART: (name: string) => `Added "${name}" to cart.`,
+        ADDED_TO_CART: (name: string, quantity = 1) =>
+            quantity > 1
+                ? `Added "${name}" x${quantity} to cart.`
+                : `Added "${name}" to cart.`,
         MAX_STOCK_REACHED: (name: string, stock: number) =>
             `Only ${stock} unit${stock === 1 ? '' : 's'} of "${name}" available in stock.`,
         OUT_OF_STOCK: (name: string) => `"${name}" is currently out of stock.`,
