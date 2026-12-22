@@ -56,9 +56,9 @@ export { hideNotification, showNotification } from './ui';
 
 export const sliceReducers = {
     auth: authReducer,
-    restaurant: restaurantsReducer,
+    restaurants: restaurantsReducer,
     cart: cartReducer,
-    order: ordersReducer,
+    orders: ordersReducer,
     coupons: couponsReducer,
     ui: uiReducer,
 };

@@ -1,4 +1,4 @@
-import type { DailyStoreHours, Restaurant } from '@features';
+import type { DailyStoreHours, Restaurant } from '@slices';
 
 const DEFAULT_HOURS: DailyStoreHours[] = [
     { day: 'Monday', openTime: '10:00', closeTime: '23:00', isClosed: false },
