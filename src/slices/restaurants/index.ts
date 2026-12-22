@@ -11,6 +11,7 @@ export {
 export {
     addMenuItem,
     addRestaurant,
+    deleteMenuItem,
     deleteRestaurant,
     restaurantsReducer,
     updateMenuItem,

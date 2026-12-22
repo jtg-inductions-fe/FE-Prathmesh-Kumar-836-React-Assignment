@@ -26,6 +26,14 @@ export const DETAILS_TEXT = {
     DEFAULT_OTHER_RESTAURANT: 'another restaurant',
     ADD_MENU_ITEM_LABEL: 'Add Menu Item',
     EDIT_ITEM_ARIA: (name: string) => `Edit ${name}`,
+    DELETE_ITEM_ARIA: (name: string) => `Delete ${name}`,
+    DELETE_DIALOG: {
+        TITLE: 'Delete menu item?',
+        MESSAGE: (name: string) =>
+            `Are you sure you want to remove "${name}" from the menu? This action cannot be undone.`,
+        CONFIRM_LABEL: 'Delete',
+        CANCEL_LABEL: 'Cancel',
+    },
     CART_SWITCH_DIALOG: {
         TITLE: 'Replace cart items?',
         MESSAGE: (currentRestaurant: string, nextRestaurant: string) =>
@@ -40,5 +48,6 @@ export const DETAILS_TEXT = {
         OUT_OF_STOCK: (name: string) => `"${name}" is currently out of stock.`,
         MENU_ITEM_CREATED: (name: string) => `Added "${name}" to the menu.`,
         MENU_ITEM_UPDATED: (name: string) => `Updated "${name}".`,
+        MENU_ITEM_DELETED: (name: string) => `Removed "${name}" from the menu.`,
     },
 } as const;
