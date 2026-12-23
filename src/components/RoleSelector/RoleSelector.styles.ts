@@ -1,13 +1,14 @@
 import { Typography } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-export const StyledRoleSelectorRoot = styled('div')(
-    ({ theme: { spacing, typography, mixins } }) => ({
+export const StyledRoleSelectorRoot = styled('div')(({ theme }) => {
+    const { spacing, mixins } = theme;
+    return {
         ...mixins.flexColumn(),
         gap: spacing(2),
-        marginBottom: typography.pxToRem(21),
-    }),
-);
+        marginBottom: spacing(5),
+    };
+});
 
 export const StyledRoleGrid = styled('div')(
     ({ theme: { spacing, breakpoints } }) => ({
@@ -23,8 +24,9 @@ export const StyledRoleGrid = styled('div')(
 
 export const StyledRoleCardButton = styled('button', {
     shouldForwardProp: (prop) => prop !== 'selected',
-})<{ selected: boolean }>(
-    ({ theme: { palette, spacing, breakpoints, mixins }, selected }) => ({
+})<{ selected: boolean }>(({ theme, selected }) => {
+    const { palette, spacing, breakpoints, mixins, transitions } = theme;
+    return {
         ...mixins.flexBetween(),
         ...mixins.formControl(),
         position: 'relative',
@@ -39,7 +41,9 @@ export const StyledRoleCardButton = styled('button', {
         cursor: 'pointer',
         fontFamily: 'inherit',
         textAlign: 'left',
-        transition: 'border-color 150ms ease, background-color 150ms ease',
+        transition: transitions.create(['border-color', 'background-color'], {
+            duration: transitions.duration.shortest,
+        }),
         '&:hover': {
             borderColor: selected
                 ? palette.primary.main
@@ -56,8 +60,8 @@ export const StyledRoleCardButton = styled('button', {
             textAlign: 'center',
             paddingBlock: spacing(4),
         },
-    }),
-);
+    };
+});
 
 export const StyledRoleLabel = styled(Typography)(
     ({ theme: { typography } }) => ({

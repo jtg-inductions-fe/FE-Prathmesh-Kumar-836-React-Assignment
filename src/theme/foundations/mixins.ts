@@ -1,9 +1,10 @@
+import type { Theme } from '@mui/material/styles';
 import type {
     CSSProperties,
     MixinsOptions,
 } from '@mui/material/styles/createMixins';
 
-import { HTML_FONT_SIZE, LAYOUT } from '@constants';
+import { LAYOUT } from '@constants';
 
 /**
  * Creates a CSS block for clamping text to a specified number of lines
@@ -52,20 +53,26 @@ const flexBetween = (): CSSProperties => ({
     justifyContent: 'space-between',
 });
 
-/**
- * Applies uniform width, minimum height, and border radius for form controls.
- */
-const formControl = (): CSSProperties => ({
-    width: '100%',
-    minHeight: `${LAYOUT.FORM_CONTROL.HEIGHT / HTML_FONT_SIZE}rem`,
-    borderRadius: LAYOUT.borderRadius.md,
-});
-
-export const mixins: MixinsOptions = {
+const mixinsUtil: MixinsOptions = {
     lineClamp,
     flexCenter,
     flexColumn,
     flexAlignCenter,
     flexBetween,
-    formControl,
 };
+
+const mixinsStyle = (theme: Theme): MixinsOptions => {
+    const { typography, shape } = theme;
+    return {
+        /**
+         * Applies uniform width, minimum height, and border radius for form controls.
+         */
+        formControl: (): CSSProperties => ({
+            width: '100%',
+            minHeight: typography.pxToRem(LAYOUT.FORM_CONTROL.HEIGHT),
+            borderRadius: shape.borderRadius,
+        }),
+    };
+};
+
+export const mixins = { mixinsUtil, mixinsStyle };

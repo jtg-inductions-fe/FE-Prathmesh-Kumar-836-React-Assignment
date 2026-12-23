@@ -1,35 +1,32 @@
-import { Paper, Tab, Typography } from '@mui/material';
+import { Box, Paper, Stack, Tab, Typography } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-import { LAYOUT } from '@constants';
-
-export const AuthPageRoot = styled('div')(({ theme }) => {
-    const { palette, mixins } = theme;
+export const StyledAuthPageRoot = styled(Stack)(({ theme }) => {
+    const { palette } = theme;
     return {
-        ...mixins.flexColumn(),
-        minHeight: '100vh',
+        minHeight: '100dvh',
         backgroundColor: palette.background.default,
     };
 });
 
-export const AuthMain = styled('main')(({ theme }) => {
+export const StyledAuthMain = styled(Box)(({ theme }) => {
     const { spacing, mixins } = theme;
     return {
         ...mixins.flexCenter(),
         flex: 1,
         padding: spacing(4),
     };
-});
+}) as typeof Box;
 
-export const AuthSplitCard = styled(Paper)(({ theme }) => {
-    const { palette, typography, breakpoints } = theme;
+export const StyledAuthSplitCard = styled(Paper)(({ theme }) => {
+    const { palette, typography, breakpoints, shape, shadows } = theme;
     return {
         width: '100%',
         maxWidth: typography.pxToRem(460),
         overflow: 'hidden',
-        borderRadius: LAYOUT.borderRadius.lg,
+        borderRadius: shape.borderRadius,
         border: `1px solid ${palette.divider}`,
-        boxShadow: `0 8px 24px ${alpha(palette.secondary.dark, 0.08)}, 0 2px 6px ${alpha(palette.secondary.dark, 0.04)}`,
+        boxShadow: shadows[3],
         display: 'grid',
         gridTemplateColumns: '1fr',
         [breakpoints.up('md')]: {
@@ -40,7 +37,7 @@ export const AuthSplitCard = styled(Paper)(({ theme }) => {
     };
 });
 
-export const StyledAuthHeroPanel = styled('div', {
+export const StyledAuthHeroPanel = styled(Box, {
     shouldForwardProp: (prop) => prop !== 'imageUrl',
 })<{ imageUrl: string }>(({ theme, imageUrl }) => {
     const { palette, spacing, breakpoints, mixins } = theme;
@@ -59,7 +56,7 @@ export const StyledAuthHeroPanel = styled('div', {
     };
 });
 
-export const AuthHeroTitle = styled(Typography)(({ theme }) => {
+export const StyledAuthHeroTitle = styled(Typography)(({ theme }) => {
     const { typography } = theme;
     return {
         fontWeight: typography.fontWeightBold,
@@ -67,10 +64,9 @@ export const AuthHeroTitle = styled(Typography)(({ theme }) => {
     };
 });
 
-export const AuthFormPanel = styled('div')(({ theme }) => {
-    const { spacing, breakpoints, mixins } = theme;
+export const StyledAuthFormPanel = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
     return {
-        ...mixins.flexColumn(),
         padding: spacing(5),
         gap: spacing(4),
         [breakpoints.up('sm')]: {
@@ -79,12 +75,15 @@ export const AuthFormPanel = styled('div')(({ theme }) => {
     };
 });
 
-export const StyledAuthFormTab = styled(Tab)(({ theme: { typography } }) => ({
-    borderRadius: LAYOUT.borderRadius.sm,
-    fontWeight: typography.fontWeightBold,
-}));
+export const StyledAuthFormTab = styled(Tab)(({ theme }) => {
+    const { typography, shape } = theme;
+    return {
+        borderRadius: Number(shape.borderRadius) / 2,
+        fontWeight: typography.fontWeightBold,
+    };
+});
 
-export const AuthForm = styled('form')(({ theme }) => {
+export const StyledAuthForm = styled(Box)(({ theme }) => {
     const { spacing, mixins } = theme;
     return {
         ...mixins.flexColumn(),
@@ -92,4 +91,4 @@ export const AuthForm = styled('form')(({ theme }) => {
         justifyContent: 'flex-start',
         gap: spacing(2.5),
     };
-});
+}) as typeof Box;

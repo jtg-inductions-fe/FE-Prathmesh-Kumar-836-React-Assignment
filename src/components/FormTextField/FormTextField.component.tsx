@@ -17,6 +17,7 @@ export const FormTextField = <TFieldValues extends FieldValues>({
         name={name}
         control={control}
         render={({ field, fieldState }) => {
+            const { ref, ...fieldProps } = field;
             const resolvedHelperText = fieldState.error?.message ?? helperText;
             const customFormHelperText =
                 typeof slotProps?.formHelperText === 'function'
@@ -26,8 +27,9 @@ export const FormTextField = <TFieldValues extends FieldValues>({
             return (
                 <StyledFormTextField
                     {...textFieldProps}
-                    {...field}
-                    value={field.value ?? ''}
+                    {...fieldProps}
+                    inputRef={ref}
+                    value={fieldProps.value ?? ''}
                     error={Boolean(fieldState.error)}
                     helperText={resolvedHelperText ?? '\u00A0'}
                     slotProps={{
