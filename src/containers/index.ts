@@ -1,3 +1,4 @@
+export { CartPageContainer } from './CartPage';
 export { HeaderContainer } from './Header';
 export { LoginFormContainer } from './LoginForm';
 export {

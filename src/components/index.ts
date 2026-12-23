@@ -1,3 +1,5 @@
+export type { CartPageItem, CartPageProps } from './CartPage';
+export { CartPage } from './CartPage';
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
 export type { DietaryEmblemProps, DietaryEmblemType } from './DietaryEmblem';
