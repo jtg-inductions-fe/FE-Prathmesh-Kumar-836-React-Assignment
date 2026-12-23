@@ -10,14 +10,15 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { LAYOUT } from '@constants';
-
 export const StyledBannerCard = styled(Card)(() => ({
     overflow: 'hidden',
 }));
 
-export const StyledBannerMedia = styled(CardMedia)<CardMediaProps<'img'>>(
-    ({ theme: { palette, typography, breakpoints } }) => ({
+export const StyledBannerMedia = styled(CardMedia)<CardMediaProps<'img'>>(({
+    theme,
+}) => {
+    const { palette, typography, breakpoints } = theme;
+    return {
         width: '100%',
         height: typography.pxToRem(136),
         objectFit: 'cover',
@@ -28,11 +29,12 @@ export const StyledBannerMedia = styled(CardMedia)<CardMediaProps<'img'>>(
         [breakpoints.up('md')]: {
             height: typography.pxToRem(210),
         },
-    }),
-);
+    };
+});
 
-export const StyledBannerBody = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledBannerBody = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         gap: spacing(2.5),
         padding: spacing(3),
         [breakpoints.up('sm')]: {
@@ -46,23 +48,32 @@ export const StyledBannerBody = styled(Stack)(
             gap: spacing(5),
             padding: spacing(4.5, 5),
         },
-    }),
-);
+    };
+});
 
-export const StyledBannerInfo = styled(Stack)(({ theme: { spacing } }) => ({
-    gap: spacing(1.25),
-    minWidth: 0,
-}));
+export const StyledBannerInfo = styled(Stack)(({ theme }) => {
+    const { spacing } = theme;
+    return {
+        gap: spacing(1.25),
+        minWidth: 0,
+    };
+});
 
-export const StyledBannerTitleRow = styled(Stack)(({ theme: { spacing } }) => ({
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: spacing(2),
-}));
+export const StyledBannerTitleRow = styled(Stack)(({ theme }) => {
+    const { spacing } = theme;
+    return {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: spacing(2),
+    };
+});
 
-export const StyledBannerTitle = styled(Typography)<TypographyProps<'h1'>>(
-    ({ theme: { typography, breakpoints } }) => ({
+export const StyledBannerTitle = styled(Typography)<TypographyProps<'h1'>>(({
+    theme,
+}) => {
+    const { typography, breakpoints } = theme;
+    return {
         fontWeight: typography.fontWeightBold,
         fontSize: typography.pxToRem(18),
         lineHeight: 1.25,
@@ -72,48 +83,53 @@ export const StyledBannerTitle = styled(Typography)<TypographyProps<'h1'>>(
         [breakpoints.up('md')]: {
             fontSize: typography.pxToRem(24),
         },
-    }),
-);
+    };
+});
 
-export const StyledBannerRatingBadge = styled(Paper)(
-    ({ theme: { palette, spacing } }) => ({
+export const StyledBannerRatingBadge = styled(Paper)(({ theme }) => {
+    const { palette, spacing, shape } = theme;
+    return {
         display: 'inline-flex',
         alignItems: 'center',
         gap: spacing(0.75),
         padding: spacing(0.5, 1.75),
-        borderRadius: LAYOUT.borderRadius.pill,
+        borderRadius: shape.pill,
         backgroundColor: palette.success.main,
         color: palette.success.contrastText,
-    }),
-);
+    };
+});
 
-export const StyledBannerRatingText = styled(Typography)(
-    ({ theme: { typography } }) => ({
+export const StyledBannerRatingText = styled(Typography)(({ theme }) => {
+    const { typography } = theme;
+    return {
         fontWeight: typography.fontWeightBold,
         fontSize: typography.pxToRem(12),
         lineHeight: 1,
         color: 'inherit',
-    }),
-);
+    };
+});
 
-export const StyledBannerRatingIcon = styled(StarRoundedIcon)(
-    ({ theme: { typography } }) => ({
+export const StyledBannerRatingIcon = styled(StarRoundedIcon)(({ theme }) => {
+    const { typography } = theme;
+    return {
         fontSize: typography.pxToRem(14),
         color: 'inherit',
-    }),
-);
+    };
+});
 
-export const StyledBannerMetaRow = styled(Stack)(
-    ({ theme: { spacing, palette } }) => ({
+export const StyledBannerMetaRow = styled(Stack)(({ theme }) => {
+    const { spacing, palette } = theme;
+    return {
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing(1.5),
         color: palette.text.secondary,
-    }),
-);
+    };
+});
 
-export const StyledBannerActions = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledBannerActions = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: spacing(2),
@@ -129,5 +145,5 @@ export const StyledBannerActions = styled(Stack)(
                 minWidth: 'auto',
             },
         },
-    }),
-);
+    };
+});

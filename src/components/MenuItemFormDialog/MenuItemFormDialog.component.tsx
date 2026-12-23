@@ -54,6 +54,7 @@ export const MenuItemFormDialog = ({
                             placeholder={
                                 MENU_ITEM_FORM_DEFAULTS.FIELDS.NAME_PLACEHOLDER
                             }
+                            required
                             fullWidth
                         />
 
@@ -69,6 +70,7 @@ export const MenuItemFormDialog = ({
                             }
                             multiline
                             minRows={2}
+                            required
                             fullWidth
                         />
 
@@ -79,6 +81,7 @@ export const MenuItemFormDialog = ({
                                 <TextField
                                     {...field}
                                     select
+                                    required
                                     fullWidth
                                     label={
                                         MENU_ITEM_FORM_DEFAULTS.FIELDS
@@ -113,6 +116,7 @@ export const MenuItemFormDialog = ({
                                 slotProps={{
                                     htmlInput: { min: 1, step: 'any' },
                                 }}
+                                required
                                 fullWidth
                             />
 
@@ -130,6 +134,7 @@ export const MenuItemFormDialog = ({
                                 slotProps={{
                                     htmlInput: { min: 0, step: 1 },
                                 }}
+                                required
                                 fullWidth
                             />
                         </StyledFormRow>
@@ -144,6 +149,7 @@ export const MenuItemFormDialog = ({
                                 MENU_ITEM_FORM_DEFAULTS.FIELDS
                                     .IMAGE_URL_PLACEHOLDER
                             }
+                            required
                             fullWidth
                         />
 
