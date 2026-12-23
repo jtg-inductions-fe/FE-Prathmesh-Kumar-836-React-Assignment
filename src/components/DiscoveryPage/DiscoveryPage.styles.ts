@@ -1,24 +1,28 @@
 import {
+    outlinedInputClasses,
     Stack,
     TextField,
     ToggleButton,
+    toggleButtonClasses,
     ToggleButtonGroup,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const StyledDiscoveryRoot = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledDiscoveryRoot = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         gap: spacing(4),
         [breakpoints.up('md')]: {
             gap: spacing(6),
         },
-    }),
-);
+    };
+});
 
-export const StyledDiscoveryToolbar = styled(Stack)(
-    ({ theme: { palette, spacing, breakpoints, zIndex } }) => ({
+export const StyledDiscoveryToolbar = styled(Stack)(({ theme }) => {
+    const { palette, spacing, breakpoints, zIndex } = theme;
+    return {
         position: 'sticky',
         top: LAYOUT.HEADER_HEIGHT.DESKTOP,
         zIndex: zIndex.appBar - 1,
@@ -34,11 +38,12 @@ export const StyledDiscoveryToolbar = styled(Stack)(
             justifyContent: 'space-between',
             gap: spacing(4),
         },
-    }),
-);
+    };
+});
 
-export const StyledDiscoveryFilters = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledDiscoveryFilters = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         gap: spacing(3),
         alignItems: 'stretch',
         [breakpoints.up('sm')]: {
@@ -50,25 +55,29 @@ export const StyledDiscoveryFilters = styled(Stack)(
         [breakpoints.up('md')]: {
             gap: spacing(4),
         },
-    }),
-);
+    };
+});
 
-export const StyledSearchField = styled(TextField)(
-    ({ theme: { palette, breakpoints } }) => ({
+export const StyledSearchField = styled(TextField)(({ theme }) => {
+    const { palette, breakpoints } = theme;
+    return {
         width: '100%',
         [breakpoints.up('sm')]: {
             flex: 1,
             minWidth: 0,
         },
-        '& .MuiOutlinedInput-root': {
+        [`& .${outlinedInputClasses.root}`]: {
             borderRadius: LAYOUT.borderRadius.md,
             backgroundColor: palette.background.paper,
         },
-    }),
-);
+    };
+});
 
-export const StyledDietaryToggleGroup = styled(ToggleButtonGroup)(
-    ({ theme: { palette, spacing, breakpoints } }) => ({
+export const StyledDietaryToggleGroup = styled(ToggleButtonGroup)(({
+    theme,
+}) => {
+    const { palette, spacing, breakpoints } = theme;
+    return {
         width: '100%',
         backgroundColor: palette.background.paper,
         border: `1px solid ${palette.divider}`,
@@ -79,16 +88,14 @@ export const StyledDietaryToggleGroup = styled(ToggleButtonGroup)(
         [breakpoints.up('sm')]: {
             width: 'auto',
         },
-    }),
-);
+    };
+});
 
 export const StyledDietaryToggleButton = styled(ToggleButton, {
     shouldForwardProp: (prop) => prop !== 'filterTone',
-})<{ filterTone?: 'default' | 'veg' }>(
-    ({
-        theme: { palette, spacing, typography, breakpoints },
-        filterTone = 'default',
-    }) => ({
+})<{ filterTone?: 'default' | 'veg' }>(({ theme, filterTone = 'default' }) => {
+    const { palette, spacing, typography, breakpoints } = theme;
+    return {
         flex: 1,
         border: 0,
         borderRadius: LAYOUT.borderRadius.pill,
@@ -102,7 +109,7 @@ export const StyledDietaryToggleButton = styled(ToggleButton, {
         '&:hover': {
             backgroundColor: palette.background.default,
         },
-        '&.Mui-selected': {
+        [`&.${toggleButtonClasses.selected}`]: {
             backgroundColor: palette.primary.main,
             color: palette.primary.contrastText,
             '&:hover': {
@@ -113,11 +120,12 @@ export const StyledDietaryToggleButton = styled(ToggleButton, {
             flex: 'initial',
             padding: spacing(1.25, 3.5),
         },
-    }),
-);
+    };
+});
 
-export const StyledToolbarAction = styled(Stack)(
-    ({ theme: { breakpoints } }) => ({
+export const StyledToolbarAction = styled(Stack)(({ theme }) => {
+    const { breakpoints } = theme;
+    return {
         alignItems: 'stretch',
         [breakpoints.up('sm')]: {
             alignItems: 'center',
@@ -125,11 +133,12 @@ export const StyledToolbarAction = styled(Stack)(
         [breakpoints.up('md')]: {
             flexShrink: 0,
         },
-    }),
-);
+    };
+});
 
-export const StyledRestaurantGrid = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledRestaurantGrid = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         display: 'grid',
         gridTemplateColumns: '1fr',
         gap: spacing(4),
@@ -140,5 +149,5 @@ export const StyledRestaurantGrid = styled(Stack)(
             gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
             gap: spacing(6),
         },
-    }),
-);
+    };
+});

@@ -17,20 +17,24 @@ import { alpha, styled } from '@mui/material/styles';
 
 import { COLORS, LAYOUT } from '@constants';
 
-export const StyledRestaurantCard = styled(Card)(({ theme: { palette } }) => ({
-    position: 'relative',
-    height: '100%',
-    transition:
-        'transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease',
-    '&:hover': {
-        transform: 'translateY(-2px)',
-        borderColor: palette.primary.light,
-        boxShadow: `0 6px 18px ${alpha(palette.secondary.dark, 0.08)}`,
-    },
-}));
+export const StyledRestaurantCard = styled(Card)(({ theme }) => {
+    const { palette } = theme;
+    return {
+        position: 'relative',
+        height: '100%',
+        transition:
+            'transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease',
+        '&:hover': {
+            transform: 'translateY(-2px)',
+            borderColor: palette.primary.light,
+            boxShadow: `0 6px 18px ${alpha(palette.secondary.dark, 0.08)}`,
+        },
+    };
+});
 
-export const StyledCardOverlayActions = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledCardOverlayActions = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         position: 'absolute',
         top: spacing(3.5),
         right: spacing(3.5),
@@ -42,53 +46,61 @@ export const StyledCardOverlayActions = styled(Stack)(
             top: spacing(4),
             right: spacing(4),
         },
-    }),
-);
+    };
+});
 
 export const StyledCardOverlayButton = styled(IconButton, {
     shouldForwardProp: (prop) => prop !== 'isDestructive',
-})<{ isDestructive?: boolean }>(({ theme: { palette }, isDestructive }) => ({
-    backgroundColor: alpha(palette.background.paper, 0.92),
-    color: isDestructive ? palette.error.main : palette.text.primary,
-    border: `1px solid ${palette.divider}`,
-    boxShadow: `0 2px 6px ${alpha(palette.secondary.dark, 0.12)}`,
-    '&:hover': {
-        backgroundColor: isDestructive
-            ? palette.error.light
-            : palette.background.paper,
-    },
-}));
+})<{ isDestructive?: boolean }>(({ theme, isDestructive }) => {
+    const { palette } = theme;
+    return {
+        backgroundColor: alpha(palette.background.paper, 0.92),
+        color: isDestructive ? palette.error.main : palette.text.primary,
+        border: `1px solid ${palette.divider}`,
+        boxShadow: `0 2px 6px ${alpha(palette.secondary.dark, 0.12)}`,
+        '&:hover': {
+            backgroundColor: isDestructive
+                ? palette.error.light
+                : palette.background.paper,
+        },
+    };
+});
 
-export const StyledCardActionArea = styled(CardActionArea)(
-    ({ theme: { mixins } }) => ({
+export const StyledCardActionArea = styled(CardActionArea)(({ theme }) => {
+    const { mixins } = theme;
+    return {
         ...mixins.flexColumn(),
         alignItems: 'stretch',
         justifyContent: 'flex-start',
         height: '100%',
-    }),
-) as <C extends React.ElementType>(
+    };
+}) as <C extends React.ElementType>(
     props: CardActionAreaProps<C, { component?: C }>,
 ) => React.ReactElement;
 
-export const StyledCardMediaWrapper = styled(Stack)(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledCardMediaWrapper = styled(Stack)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         position: 'relative',
         padding: spacing(2, 2, 0),
         [breakpoints.up('sm')]: {
             padding: spacing(2.5, 2.5, 0),
         },
-    }),
-);
+    };
+});
 
-export const StyledCardMedia = styled(CardMedia)<CardMediaProps<'img'>>(
-    ({ theme: { palette } }) => ({
+export const StyledCardMedia = styled(CardMedia)<CardMediaProps<'img'>>(({
+    theme,
+}) => {
+    const { palette } = theme;
+    return {
         width: '100%',
         aspectRatio: '16 / 10',
         objectFit: 'cover',
         borderRadius: LAYOUT.borderRadius.md,
         backgroundColor: palette.background.default,
-    }),
-);
+    };
+});
 
 export const StyledRatingBadge = styled(Paper)(
     ({ theme: { palette, spacing } }) => ({
