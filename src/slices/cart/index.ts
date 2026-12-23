@@ -1,3 +1,4 @@
+export { getCartItemCount } from './cart.helpers';
 export {
     addToCart,
     cartReducer,

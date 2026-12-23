@@ -15,7 +15,10 @@ export const HEADER_TEXT = {
     ARIA: {
         PRIMARY_NAVIGATION: 'Primary navigation',
         OPEN_MENU: 'Open navigation menu',
-        CART: 'View cart',
+        CART: (count: number) =>
+            count > 0
+                ? `View cart (${count} ${count === 1 ? 'item' : 'items'})`
+                : 'View cart',
         ACCOUNT_MENU: 'Account options',
     },
     PROFILE_GREETING: (firstName: string) =>

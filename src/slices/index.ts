@@ -30,6 +30,7 @@ export {
     addToCart,
     clearCart,
     decrementCartItem,
+    getCartItemCount,
     removeFromCart,
 } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';

@@ -21,7 +21,7 @@ import {
 
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
-import { logout } from '@slices';
+import { getCartItemCount, logout } from '@slices';
 import { getFirstWord } from '@utils';
 
 import { HEADER_TEXT } from './Header.constants';
@@ -56,11 +56,9 @@ export const HeaderContainer = () => {
     // Local variables
     const role = currentUser?.role ?? 'customer';
     const userName = currentUser?.name ?? '';
-    const cartItemCount = cartItems.reduce(
-        (sum, item) => sum + item.quantity,
-        0,
-    );
+    const cartItemCount = getCartItemCount(cartItems);
     const isOwner = role === 'owner';
+    const isCustomer = isAuthenticated && role === 'customer';
     const profileGreeting = HEADER_TEXT.PROFILE_GREETING(
         getFirstWord(userName),
     );
@@ -112,13 +110,15 @@ export const HeaderContainer = () => {
             <StyledAppBar position="sticky" elevation={0}>
                 <StyledToolbar>
                     <StyledHeaderBrandGroup>
-                        <StyledMobileMenuButton
-                            size="small"
-                            aria-label={HEADER_TEXT.ARIA.OPEN_MENU}
-                            onClick={handleDrawerOpen}
-                        >
-                            <MenuIcon />
-                        </StyledMobileMenuButton>
+                        {isAuthenticated && (
+                            <StyledMobileMenuButton
+                                size="small"
+                                aria-label={HEADER_TEXT.ARIA.OPEN_MENU}
+                                onClick={handleDrawerOpen}
+                            >
+                                <MenuIcon />
+                            </StyledMobileMenuButton>
+                        )}
 
                         {renderBrand()}
                     </StyledHeaderBrandGroup>
@@ -144,11 +144,13 @@ export const HeaderContainer = () => {
                                 alignItems="center"
                                 spacing={2}
                             >
-                                {!isOwner && (
+                                {isCustomer && (
                                     <IconButton
                                         component={NavLink}
                                         to={ROUTES.CART}
-                                        aria-label={HEADER_TEXT.ARIA.CART}
+                                        aria-label={HEADER_TEXT.ARIA.CART(
+                                            cartItemCount,
+                                        )}
                                     >
                                         <Badge
                                             badgeContent={cartItemCount}
