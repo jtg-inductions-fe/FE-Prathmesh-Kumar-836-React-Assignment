@@ -9,14 +9,21 @@ export const StyledAuthPageRoot = styled(Stack)(({ theme }) => {
     };
 });
 
-export const StyledAuthMain = styled(Box)(({ theme }) => {
-    const { spacing, mixins } = theme;
+export const StyledAuthMain = styled(Box, {
+    shouldForwardProp: (prop) => prop !== 'imageUrl',
+})<{ imageUrl: string }>(({ theme, imageUrl }) => {
+    const { palette, spacing, breakpoints, mixins } = theme;
     return {
         ...mixins.flexCenter(),
         flex: 1,
         padding: spacing(4),
+        [breakpoints.down('md')]: {
+            backgroundImage: `linear-gradient(180deg, ${alpha(palette.secondary.dark, 0.72)} 0%, ${alpha(palette.secondary.dark, 0.35)} 55%, ${alpha(palette.secondary.dark, 0.55)} 100%), url(${imageUrl})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+        },
     };
-}) as typeof Box;
+});
 
 export const StyledAuthSplitCard = styled(Paper)(({ theme }) => {
     const { palette, typography, breakpoints, shape, shadows } = theme;
