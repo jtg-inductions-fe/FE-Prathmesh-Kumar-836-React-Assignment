@@ -1,17 +1,17 @@
-import { Typography } from '@mui/material';
+import { Box, ButtonBase, Stack, Typography } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-export const StyledRoleSelectorRoot = styled('div')(({ theme }) => {
-    const { spacing, mixins } = theme;
+export const StyledRoleSelectorRoot = styled(Stack)(({ theme }) => {
+    const { spacing } = theme;
     return {
-        ...mixins.flexColumn(),
         gap: spacing(2),
         marginBottom: spacing(5),
     };
 });
 
-export const StyledRoleGrid = styled('div')(
-    ({ theme: { spacing, breakpoints } }) => ({
+export const StyledRoleGrid = styled(Box)(({ theme }) => {
+    const { spacing, breakpoints } = theme;
+    return {
         display: 'grid',
         gridTemplateColumns: '1fr',
         gap: spacing(2),
@@ -19,10 +19,10 @@ export const StyledRoleGrid = styled('div')(
             gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
             gap: spacing(3),
         },
-    }),
-);
+    };
+});
 
-export const StyledRoleCardButton = styled('button', {
+export const StyledRoleCardButton = styled(ButtonBase, {
     shouldForwardProp: (prop) => prop !== 'selected',
 })<{ selected: boolean }>(({ theme, selected }) => {
     const { palette, spacing, breakpoints, mixins, transitions } = theme;
@@ -38,7 +38,6 @@ export const StyledRoleCardButton = styled('button', {
             ? alpha(palette.primary.main, 0.08)
             : palette.background.paper,
         color: palette.text.primary,
-        cursor: 'pointer',
         fontFamily: 'inherit',
         textAlign: 'left',
         transition: transitions.create(['border-color', 'background-color'], {
@@ -63,14 +62,16 @@ export const StyledRoleCardButton = styled('button', {
     };
 });
 
-export const StyledRoleLabel = styled(Typography)(
-    ({ theme: { typography } }) => ({
+export const StyledRoleLabel = styled(Typography)(({ theme }) => {
+    const { typography } = theme;
+    return {
         fontWeight: typography.fontWeightMedium,
-    }),
-);
+    };
+});
 
-export const StyledSelectedBadge = styled('span')(
-    ({ theme: { palette, spacing, breakpoints, mixins } }) => ({
+export const StyledSelectedBadge = styled(Box)(({ theme }) => {
+    const { palette, spacing, breakpoints, mixins } = theme;
+    return {
         ...mixins.flexAlignCenter(),
         display: 'inline-flex',
         position: 'absolute',
@@ -80,5 +81,5 @@ export const StyledSelectedBadge = styled('span')(
         [breakpoints.down('sm')]: {
             display: 'none',
         },
-    }),
-);
+    };
+}) as typeof Box;

@@ -1,7 +1,7 @@
-import { API_ENDPOINTS } from '@constants';
+import { API_ENDPOINTS, API_TAGS } from '@constants';
 import type { User } from '@slices';
 
-import { API_TAGS, baseApi } from './baseApi';
+import { baseApi } from './baseApi';
 
 export const authApi = baseApi.injectEndpoints({
     endpoints: (builder) => ({
