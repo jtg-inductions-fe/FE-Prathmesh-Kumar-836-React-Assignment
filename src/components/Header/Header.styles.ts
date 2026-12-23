@@ -24,8 +24,9 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
 
 export const StyledToolbar = styled(Toolbar, {
     shouldForwardProp: (prop) => prop !== 'isCentered',
-})<{ isCentered?: boolean }>(
-    ({ theme: { spacing, breakpoints, mixins }, isCentered }) => ({
+})<{ isCentered?: boolean }>(({ theme, isCentered }) => {
+    const { spacing, breakpoints, mixins } = theme;
+    return {
         ...(isCentered ? mixins.flexCenter() : mixins.flexBetween()),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
@@ -39,13 +40,14 @@ export const StyledToolbar = styled(Toolbar, {
         [breakpoints.up('md')]: {
             paddingInline: spacing(6),
         },
-    }),
-);
+    };
+});
 
 export const StyledToolbarGroup = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'hasStartPadding',
-})<{ hasStartPadding?: boolean }>(
-    ({ theme: { spacing, breakpoints, mixins }, hasStartPadding }) => ({
+})<{ hasStartPadding?: boolean }>(({ theme, hasStartPadding }) => {
+    const { spacing, breakpoints, mixins } = theme;
+    return {
         ...mixins.flexCenter(),
         flexDirection: 'row',
         gap: spacing(2),
@@ -55,8 +57,8 @@ export const StyledToolbarGroup = styled(Stack, {
                 paddingInlineStart: spacing(2),
             },
         }),
-    }),
-);
+    };
+});
 
 export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
     const { breakpoints } = theme;
@@ -67,8 +69,9 @@ export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
     };
 });
 
-export const StyledBrandLink = styled(NavLink)(
-    ({ theme: { breakpoints, spacing, typography, palette, mixins } }) => ({
+export const StyledBrandLink = styled(NavLink)(({ theme }) => {
+    const { breakpoints, spacing, typography, palette, mixins } = theme;
+    return {
         ...mixins.flexAlignCenter(),
         display: 'inline-flex',
         gap: spacing(2),
@@ -79,8 +82,8 @@ export const StyledBrandLink = styled(NavLink)(
         [breakpoints.up('sm')]: {
             fontSize: typography.pxToRem(20),
         },
-    }),
-);
+    };
+});
 
 export const StyledBrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(({
     theme,

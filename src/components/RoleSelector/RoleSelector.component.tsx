@@ -89,7 +89,10 @@ export const RoleSelector = ({
                                 {option.label}
                             </StyledRoleLabel>
                             {isSelected && (
-                                <StyledSelectedBadge aria-hidden="true">
+                                <StyledSelectedBadge
+                                    component="span"
+                                    aria-hidden="true"
+                                >
                                     <CheckCircleIcon fontSize="small" />
                                 </StyledSelectedBadge>
                             )}
