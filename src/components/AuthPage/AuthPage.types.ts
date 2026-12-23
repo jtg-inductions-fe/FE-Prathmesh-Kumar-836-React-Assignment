@@ -9,6 +9,7 @@ export type AuthPageProps = {
     header: ReactNode;
     activeTab: AuthTab;
     showPassword: boolean;
+    isSubmitting?: boolean;
     loginControl: Control<LoginFormValues>;
     signupControl: Control<SignupFormValues>;
     onTabChange: (tab: AuthTab) => void;

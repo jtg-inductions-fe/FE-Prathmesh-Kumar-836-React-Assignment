@@ -1,0 +1,118 @@
+import { type FormEvent, useRef } from 'react';
+
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
+import { useAppDispatch } from '@hooks';
+import { useCreateUserMutation, useLazyGetUsersByEmailQuery } from '@services';
+import {
+    type AuthUser,
+    hashUserPassword,
+    showNotification,
+    type SignupFormValues,
+    signupSchema,
+    signupSuccess,
+} from '@slices';
+import { getFirstWord } from '@utils';
+
+import { findUserByEmail, normalizeEmail } from './authForm.hooks';
+import { AUTH_MESSAGES } from '../containers/AuthPage/AuthPage.constants';
+
+/**
+ * Encapsulates sign-up form state, account creation, and duplicate-submit protection.
+ */
+export const useSignupForm = () => {
+    const dispatch = useAppDispatch();
+    const [triggerGetUsersByEmail] = useLazyGetUsersByEmailQuery();
+    const [createUser] = useCreateUserMutation();
+    const isSubmittingRef = useRef(false);
+
+    const signupForm = useForm<SignupFormValues>({
+        resolver: zodResolver(signupSchema),
+        defaultValues: {
+            role: 'customer',
+            firstName: '',
+            lastName: '',
+            email: '',
+            password: '',
+        },
+        mode: 'onTouched',
+    });
+
+    const handleSignupValid = async (values: SignupFormValues) => {
+        if (isSubmittingRef.current) {
+            return;
+        }
+
+        isSubmittingRef.current = true;
+        const normalizedEmail = normalizeEmail(values.email);
+
+        try {
+            const existingUser = await findUserByEmail(
+                triggerGetUsersByEmail,
+                normalizedEmail,
+            );
+
+            if (existingUser) {
+                signupForm.setError('email', {
+                    type: 'manual',
+                    message: AUTH_MESSAGES.SIGNUP.EMAIL_EXISTS_FIELD,
+                });
+                dispatch(
+                    showNotification({
+                        message: AUTH_MESSAGES.SIGNUP.EMAIL_EXISTS_TOAST,
+                        severity: 'error',
+                    }),
+                );
+                return;
+            }
+
+            const newAuthUser: AuthUser = {
+                id: crypto.randomUUID(),
+                name: `${values.firstName.trim()} ${values.lastName.trim()}`,
+                email: normalizedEmail,
+                role: values.role,
+                createdAt: new Date().toISOString(),
+            };
+            const passwordDigest = await hashUserPassword(
+                normalizedEmail,
+                values.password,
+            );
+
+            await createUser({
+                ...newAuthUser,
+                password: passwordDigest,
+            }).unwrap();
+
+            dispatch(signupSuccess(newAuthUser));
+            dispatch(
+                showNotification({
+                    message: AUTH_MESSAGES.SIGNUP.SUCCESS(
+                        getFirstWord(newAuthUser.name),
+                    ),
+                    severity: 'success',
+                }),
+            );
+        } catch {
+            dispatch(
+                showNotification({
+                    message: AUTH_MESSAGES.REQUEST_ERROR,
+                    severity: 'error',
+                }),
+            );
+        } finally {
+            isSubmittingRef.current = false;
+        }
+    };
+
+    const handleSignupSubmit = (event: FormEvent<HTMLFormElement>) => {
+        void signupForm.handleSubmit(handleSignupValid)(event);
+    };
+
+    return {
+        control: signupForm.control,
+        isSubmitting: signupForm.formState.isSubmitting,
+        reset: signupForm.reset,
+        handleSubmit: handleSignupSubmit,
+    };
+};

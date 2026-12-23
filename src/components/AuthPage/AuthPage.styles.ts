@@ -82,13 +82,3 @@ export const StyledAuthFormTab = styled(Tab)(({ theme }) => {
         fontWeight: typography.fontWeightBold,
     };
 });
-
-export const StyledAuthForm = styled(Box)(({ theme }) => {
-    const { spacing, mixins } = theme;
-    return {
-        ...mixins.flexColumn(),
-        flex: 1,
-        justifyContent: 'flex-start',
-        gap: spacing(2.5),
-    };
-}) as typeof Box;

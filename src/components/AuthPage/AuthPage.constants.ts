@@ -6,18 +6,7 @@ export const AUTH_PAGE = {
         LOGIN: 'Login',
         SIGNUP: 'Sign Up',
     },
-    FIELDS: {
-        FIRST_NAME: 'First Name',
-        LAST_NAME: 'Last Name',
-        EMAIL: 'Email Address',
-        PASSWORD: 'Password',
-    },
-    SUBMIT: {
-        LOGIN: 'Login',
-        SIGNUP: 'Create Account',
-    },
     ARIA: {
         AUTH_TABS: 'Authentication mode',
-        TOGGLE_PASSWORD: 'Toggle password visibility',
     },
 } as const;
