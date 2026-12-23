@@ -32,7 +32,7 @@ export const AuthPage = ({
     <StyledAuthPageRoot>
         {header}
 
-        <StyledAuthMain>
+        <StyledAuthMain imageUrl={AUTH_PAGE.HERO_IMAGE_URL}>
             <StyledAuthSplitCard elevation={0}>
                 <StyledAuthHeroPanel imageUrl={AUTH_PAGE.HERO_IMAGE_URL}>
                     <StyledAuthHeroTitle variant="h1">
