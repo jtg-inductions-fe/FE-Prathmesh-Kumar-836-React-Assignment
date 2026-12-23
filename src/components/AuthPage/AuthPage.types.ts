@@ -5,7 +5,7 @@ import type { LoginFormValues, SignupFormValues } from '@slices';
 
 export type AuthTab = 'signup' | 'login';
 
-export interface AuthPageProps {
+export type AuthPageProps = {
     header: ReactNode;
     activeTab: AuthTab;
     showPassword: boolean;
@@ -15,4 +15,4 @@ export interface AuthPageProps {
     onTogglePassword: () => void;
     onLoginSubmit: (event: FormEvent<HTMLFormElement>) => void;
     onSignupSubmit: (event: FormEvent<HTMLFormElement>) => void;
-}
+};

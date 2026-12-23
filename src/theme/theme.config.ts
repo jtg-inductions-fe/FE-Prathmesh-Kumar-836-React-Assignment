@@ -13,7 +13,7 @@ Initialize the theme with base theme elements (excluding typography styles and s
 let theme = createTheme({
     breakpoints,
     components,
-    mixins,
+    mixins: mixins.mixinsUtil,
     palette,
     shape: {
         borderRadius: LAYOUT.borderRadius.lg,
@@ -28,6 +28,7 @@ let theme = createTheme({
 
 /* Extend the base theme with additional configurations */
 theme = createTheme(theme, {
+    mixins: mixins.mixinsStyle(theme),
     typography: {
         ...typography.typographyStyle(theme),
     },

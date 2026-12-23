@@ -81,6 +81,7 @@ export const AuthPage = ({
 
                         {isSignup ? (
                             <StyledAuthForm
+                                component="form"
                                 noValidate
                                 onSubmit={onSignupSubmit}
                             >
@@ -100,6 +101,7 @@ export const AuthPage = ({
                                     control={signupControl}
                                     label={AUTH_PAGE.FIELDS.FIRST_NAME}
                                     autoComplete="given-name"
+                                    required
                                     fullWidth
                                 />
 
@@ -108,6 +110,7 @@ export const AuthPage = ({
                                     control={signupControl}
                                     label={AUTH_PAGE.FIELDS.LAST_NAME}
                                     autoComplete="family-name"
+                                    required
                                     fullWidth
                                 />
 
@@ -117,6 +120,7 @@ export const AuthPage = ({
                                     label={AUTH_PAGE.FIELDS.EMAIL}
                                     type="email"
                                     autoComplete="email"
+                                    required
                                     fullWidth
                                 />
 
@@ -126,6 +130,7 @@ export const AuthPage = ({
                                     label={AUTH_PAGE.FIELDS.PASSWORD}
                                     type={passwordType}
                                     autoComplete="new-password"
+                                    required
                                     fullWidth
                                     slotProps={{
                                         input: {
@@ -144,13 +149,18 @@ export const AuthPage = ({
                                 </Button>
                             </StyledAuthForm>
                         ) : (
-                            <StyledAuthForm noValidate onSubmit={onLoginSubmit}>
+                            <StyledAuthForm
+                                component="form"
+                                noValidate
+                                onSubmit={onLoginSubmit}
+                            >
                                 <FormTextField
                                     name="email"
                                     control={loginControl}
                                     label={AUTH_PAGE.FIELDS.EMAIL}
                                     type="email"
                                     autoComplete="email"
+                                    required
                                     fullWidth
                                 />
 
@@ -160,6 +170,7 @@ export const AuthPage = ({
                                     label={AUTH_PAGE.FIELDS.PASSWORD}
                                     type={passwordType}
                                     autoComplete="current-password"
+                                    required
                                     fullWidth
                                     slotProps={{
                                         input: {
