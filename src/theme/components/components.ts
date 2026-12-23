@@ -1,7 +1,6 @@
 import type { Components, Theme } from '@mui/material/styles';
 
 import RobotoSlabVariableTTF from '@assets/fonts/roboto-slab/RobotoSlab-VariableFont_wght.ttf';
-import { LAYOUT } from '@constants';
 
 export const components: Components<Theme> = {
     MuiCssBaseline: {
@@ -27,8 +26,8 @@ export const components: Components<Theme> = {
             disableElevation: true,
         },
         styleOverrides: {
-            root: ({ theme: { typography } }) => ({
-                borderRadius: LAYOUT.borderRadius.md,
+            root: ({ theme: { typography, shape } }) => ({
+                borderRadius: shape.md,
                 fontWeight: typography.fontWeightMedium,
                 textTransform: 'none',
             }),
@@ -51,8 +50,8 @@ export const components: Components<Theme> = {
     },
     MuiOutlinedInput: {
         styleOverrides: {
-            root: ({ theme: { palette } }) => ({
-                borderRadius: LAYOUT.borderRadius.md,
+            root: ({ theme: { palette, shape } }) => ({
+                borderRadius: shape.md,
                 backgroundColor: palette.background.paper,
                 '& .MuiOutlinedInput-notchedOutline': {
                     borderColor: palette.divider,
@@ -62,9 +61,9 @@ export const components: Components<Theme> = {
     },
     MuiChip: {
         styleOverrides: {
-            root: ({ theme: { typography } }) => ({
+            root: ({ theme: { typography, shape } }) => ({
                 fontWeight: typography.fontWeightMedium,
-                borderRadius: LAYOUT.borderRadius.pill,
+                borderRadius: shape.pill,
             }),
         },
     },

@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-import { COLORS, LAYOUT } from '@constants';
+import { COLORS } from '@constants';
 
 export const StyledRestaurantCard = styled(Card)(({ theme }) => {
     const { palette } = theme;
@@ -91,18 +91,18 @@ export const StyledCardMediaWrapper = styled(Stack)(({ theme }) => {
 export const StyledCardMedia = styled(CardMedia)<CardMediaProps<'img'>>(({
     theme,
 }) => {
-    const { palette } = theme;
+    const { palette, shape } = theme;
     return {
         width: '100%',
         aspectRatio: '16 / 10',
         objectFit: 'cover',
-        borderRadius: LAYOUT.borderRadius.md,
+        borderRadius: shape.md,
         backgroundColor: palette.background.default,
     };
 });
 
 export const StyledRatingBadge = styled(Paper)(
-    ({ theme: { palette, spacing } }) => ({
+    ({ theme: { palette, spacing, shape } }) => ({
         position: 'absolute',
         bottom: spacing(-2),
         right: spacing(4),
@@ -110,7 +110,7 @@ export const StyledRatingBadge = styled(Paper)(
         alignItems: 'center',
         gap: spacing(0.75),
         padding: spacing(0.75, 2),
-        borderRadius: LAYOUT.borderRadius.pill,
+        borderRadius: shape.pill,
         border: `1px solid ${palette.divider}`,
         backgroundColor: palette.background.paper,
         boxShadow: `0 2px 6px ${alpha(palette.secondary.dark, 0.1)}`,
