@@ -4,6 +4,7 @@ import {
     CardMedia,
     type CardMediaProps,
     IconButton,
+    Paper,
     Stack,
     Typography,
     type TypographyProps,
@@ -12,12 +13,19 @@ import { alpha, styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
-export const StyledCartRoot = styled(Stack)(({ theme }) => {
+export const StyledCartRoot = styled(Stack, {
+    shouldForwardProp: (prop) => prop !== 'hasMobileCheckoutBar',
+})<{ hasMobileCheckoutBar?: boolean }>(({ theme, hasMobileCheckoutBar }) => {
     const { spacing, breakpoints } = theme;
     return {
         gap: spacing(3),
+        paddingBottom: hasMobileCheckoutBar ? spacing(16) : 0,
         [breakpoints.up('sm')]: {
             gap: spacing(4),
+            paddingBottom: 0,
+        },
+        [breakpoints.up('md')]: {
+            gap: spacing(5),
         },
     };
 });
@@ -36,6 +44,7 @@ export const StyledBackButton = styled(Button)(({ theme }) => {
 export const StyledCartHeader = styled(Stack)(({ theme }) => {
     const { spacing, breakpoints, mixins } = theme;
     return {
+        alignItems: 'flex-start',
         gap: spacing(2),
         [breakpoints.up('sm')]: {
             ...mixins.flexBetween(),
@@ -59,8 +68,11 @@ export const StyledCartContentGrid = styled(Stack)(({ theme }) => {
         gridTemplateColumns: '1fr',
         gap: spacing(3),
         alignItems: 'start',
+        [breakpoints.up('sm')]: {
+            gap: spacing(3.5),
+        },
         [breakpoints.up('md')]: {
-            gridTemplateColumns: 'minmax(0, 1.6fr) minmax(300px, 1fr)',
+            gridTemplateColumns: 'minmax(0, 1.6fr) minmax(320px, 1fr)',
             gap: spacing(4),
         },
     };
@@ -102,6 +114,10 @@ export const StyledCartItemMedia = styled(CardMedia)<CardMediaProps<'img'>>(({
         [breakpoints.up('sm')]: {
             width: typography.pxToRem(88),
             height: typography.pxToRem(88),
+        },
+        [breakpoints.up('md')]: {
+            width: typography.pxToRem(96),
+            height: typography.pxToRem(96),
         },
     };
 });
@@ -217,13 +233,51 @@ export const StyledSummaryLabelGroup = styled(Stack)(({ theme }) => {
 });
 
 export const StyledSummaryActions = styled(Stack)(({ theme }) => {
-    const { spacing } = theme;
+    const { spacing, breakpoints } = theme;
     return {
         gap: spacing(1.5),
         marginTop: spacing(0.5),
+        [breakpoints.up('sm')]: {
+            flexDirection: 'row-reverse',
+        },
+        [breakpoints.up('md')]: {
+            flexDirection: 'column',
+        },
     };
 });
 
 export const StyledActionLinkButton = styled(Button)(
     () => ({}),
 ) as typeof Button;
+
+export const StyledMobileCheckoutBar = styled(Paper)(({ theme }) => {
+    const { palette, breakpoints, shadows, zIndex } = theme;
+    return {
+        position: 'fixed',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: zIndex.appBar,
+        borderRadius: 0,
+        borderTop: `1px solid ${palette.divider}`,
+        backgroundColor: palette.background.paper,
+        boxShadow: shadows[6],
+        [breakpoints.up('sm')]: {
+            display: 'none',
+        },
+    };
+});
+
+export const StyledMobileCheckoutContent = styled(Stack)(({ theme }) => {
+    const { spacing, mixins } = theme;
+    return {
+        ...mixins.flexBetween(),
+        flexDirection: 'row',
+        gap: spacing(2),
+        padding: spacing(2, 3),
+    };
+});
+
+export const StyledMobileTotalGroup = styled(Stack)(() => ({
+    minWidth: 0,
+}));
