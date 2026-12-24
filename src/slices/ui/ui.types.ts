@@ -5,6 +5,7 @@ export type UiNotificationState = {
     isOpen: boolean;
     message: string;
     severity: NotificationSeverity;
+    groupKey: string | null;
 };
 
 export type UiSliceState = {
@@ -14,4 +15,5 @@ export type UiSliceState = {
 export type ShowNotificationPayload = {
     message: string;
     severity?: NotificationSeverity;
+    groupKey?: string;
 };

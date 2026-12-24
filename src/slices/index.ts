@@ -25,7 +25,13 @@ export {
     toAuthUser,
     verifyUserPassword,
 } from './auth';
-export type { CartItem, CartState } from './cart';
+export type { AddToCartPayload, CartItem, CartState } from './cart';
+export {
+    addToCart,
+    clearCart,
+    decrementCartItem,
+    removeFromCart,
+} from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';
 export type { Order, OrderItem, OrdersSliceState, OrderStatus } from './orders';
 export type {
@@ -34,17 +40,28 @@ export type {
     DietaryType,
     MenuCategory,
     MenuItem,
+    MenuItemFormValues,
     Restaurant,
     RestaurantFormValues,
     RestaurantsSliceState,
+    StoreHoursFormValues,
 } from './restaurants';
 export {
+    addMenuItem,
     addRestaurant,
+    DAYS_OF_WEEK,
     DEFAULT_STORE_HOURS,
+    deleteMenuItem,
     deleteRestaurant,
+    MENU_CATEGORIES,
+    menuItemFormSchema,
     parseCuisinesInput,
     restaurantFormSchema,
+    storeHoursFormSchema,
+    updateMenuItem,
+    updateMenuItemStock,
     updateRestaurant,
+    updateRestaurantStoreHours,
 } from './restaurants';
 export type {
     NotificationSeverity,

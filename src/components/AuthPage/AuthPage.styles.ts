@@ -89,7 +89,7 @@ export const StyledAuthFormPanel = styled(Stack)(({ theme }) => {
 export const StyledAuthFormTab = styled(Tab)(({ theme }) => {
     const { typography, shape } = theme;
     return {
-        borderRadius: Number(shape.borderRadius) / 2,
+        borderRadius: shape.sm,
         fontWeight: typography.fontWeightBold,
     };
 });

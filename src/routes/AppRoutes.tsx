@@ -15,6 +15,7 @@ import {
     AuthPageContainer,
     DiscoveryPageContainer,
     MainLayoutContainer,
+    RestaurantDetailsPageContainer,
     ToastContainer,
 } from '@containers';
 import { useAppSelector } from '@hooks';
@@ -77,9 +78,7 @@ const router = createBrowserRouter([
                     },
                     {
                         path: ROUTES.RESTAURANT_DETAILS(),
-                        element: (
-                            <RoutePlaceholder title="Restaurant Details & Menu" />
-                        ),
+                        element: <RestaurantDetailsPageContainer />,
                     },
                     {
                         path: ROUTES.ORDERS,

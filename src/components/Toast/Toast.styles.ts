@@ -1,9 +1,10 @@
 import { Alert } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { LAYOUT } from '@constants';
-
-export const StyledToastAlert = styled(Alert)(() => ({
-    width: '100%',
-    borderRadius: LAYOUT.borderRadius.md,
-}));
+export const StyledToastAlert = styled(Alert)(({ theme }) => {
+    const { shape } = theme;
+    return {
+        width: '100%',
+        borderRadius: shape.md,
+    };
+});
