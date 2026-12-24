@@ -204,7 +204,15 @@ export const StyledSummaryRow = styled(Stack)(({ theme }) => {
     return {
         ...mixins.flexBetween(),
         flexDirection: 'row',
+        alignItems: 'flex-start',
         gap: spacing(2),
+    };
+});
+
+export const StyledSummaryLabelGroup = styled(Stack)(({ theme }) => {
+    const { spacing } = theme;
+    return {
+        gap: spacing(0.25),
     };
 });
 

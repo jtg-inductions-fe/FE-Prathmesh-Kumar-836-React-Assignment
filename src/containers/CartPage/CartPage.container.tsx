@@ -7,6 +7,7 @@ import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
 import {
     addToCart,
+    calculateBookingFee,
     calculateCartSubtotal,
     clearCart,
     createOrder,
@@ -88,7 +89,9 @@ export const CartPageContainer = () => {
         [cartPageItems],
     );
 
-    const totalAmount = subtotal;
+    const bookingFee = useMemo(() => calculateBookingFee(subtotal), [subtotal]);
+
+    const totalAmount = Number((subtotal + bookingFee).toFixed(2));
 
     const handleIncrementItem = (menuItemId: string) => {
         if (!cart.restaurantId) {
@@ -184,7 +187,7 @@ export const CartPageContainer = () => {
                 couponCode: cart.appliedCouponCode,
                 discountAmount: 0,
                 subtotal,
-                bookingFee: 0,
+                bookingFee,
                 totalAmount,
                 status: 'Pending',
                 paymentMethod: CART_CONTAINER_MESSAGES.PAYMENT_METHOD,
@@ -211,6 +214,7 @@ export const CartPageContainer = () => {
             items={cartPageItems}
             totalItemsCount={totalItemsCount}
             subtotal={subtotal}
+            bookingFee={bookingFee}
             totalAmount={totalAmount}
             paymentMethodLabel={CART_CONTAINER_MESSAGES.PAYMENT_METHOD}
             backPath={ROUTES.RESTAURANTS}

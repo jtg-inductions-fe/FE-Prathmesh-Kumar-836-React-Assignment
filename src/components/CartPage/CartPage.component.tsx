@@ -28,6 +28,7 @@ import {
     StyledStepperButton,
     StyledSummaryActions,
     StyledSummaryCard,
+    StyledSummaryLabelGroup,
     StyledSummaryRow,
 } from './CartPage.styles';
 import type { CartPageProps } from './CartPage.types';
@@ -43,6 +44,7 @@ export const CartPage = ({
     items,
     totalItemsCount,
     subtotal,
+    bookingFee,
     totalAmount,
     paymentMethodLabel,
     backPath,
@@ -233,6 +235,23 @@ export const CartPage = ({
                         </Typography>
                         <Typography variant="body2" fontWeight={600}>
                             {`${CART_PAGE_TEXT.CURRENCY_SYMBOL}${subtotal}`}
+                        </Typography>
+                    </StyledSummaryRow>
+
+                    <StyledSummaryRow>
+                        <StyledSummaryLabelGroup>
+                            <Typography variant="body2" color="text.secondary">
+                                {CART_PAGE_TEXT.BOOKING_FEE_LABEL}
+                            </Typography>
+                            <Typography
+                                variant="caption"
+                                color="text.secondary"
+                            >
+                                {CART_PAGE_TEXT.BOOKING_FEE_HINT}
+                            </Typography>
+                        </StyledSummaryLabelGroup>
+                        <Typography variant="body2" fontWeight={600}>
+                            {`${CART_PAGE_TEXT.CURRENCY_SYMBOL}${bookingFee}`}
                         </Typography>
                     </StyledSummaryRow>
 

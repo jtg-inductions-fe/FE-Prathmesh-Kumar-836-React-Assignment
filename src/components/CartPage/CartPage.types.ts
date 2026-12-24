@@ -15,6 +15,7 @@ export type CartPageProps = {
     items: CartPageItem[];
     totalItemsCount: number;
     subtotal: number;
+    bookingFee: number;
     totalAmount: number;
     paymentMethodLabel: string;
     backPath: string;

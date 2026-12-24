@@ -15,6 +15,8 @@ export const CART_PAGE_TEXT = {
     SUMMARY_TITLE: 'Checkout Summary',
     ITEMS_IN_CART_LABEL: 'Items in cart',
     SUBTOTAL_LABEL: 'Subtotal',
+    BOOKING_FEE_LABEL: 'Booking Fee',
+    BOOKING_FEE_HINT: 'Higher of ₹20 or 1% of subtotal',
     PAYMENT_METHOD_LABEL: 'Payment',
     TOTAL_LABEL: 'Total',
     PLACE_ORDER_LABEL: 'Place Order',
