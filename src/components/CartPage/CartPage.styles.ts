@@ -3,12 +3,12 @@ import {
     Card,
     CardMedia,
     type CardMediaProps,
-    Chip,
+    IconButton,
     Stack,
     Typography,
     type TypographyProps,
 } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 
 import { LAYOUT } from '@constants';
 
@@ -156,10 +156,31 @@ export const StyledCartItemFooter = styled(Stack)(({ theme }) => {
     };
 });
 
-export const StyledQuantityChip = styled(Chip)(({ theme }) => {
-    const { typography } = theme;
+export const StyledQuantityStepper = styled(Stack)(({ theme }) => {
+    const { palette, spacing, shape } = theme;
     return {
-        fontWeight: typography.fontWeightMedium,
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderRadius: shape.sm,
+        border: `1px solid ${palette.primary.main}`,
+        backgroundColor: alpha(palette.primary.main, 0.08),
+        paddingInline: spacing(0.5),
+    };
+});
+
+export const StyledStepperButton = styled(IconButton)(({ theme }) => {
+    const { palette } = theme;
+    return {
+        color: palette.primary.main,
+    };
+});
+
+export const StyledQuantityText = styled(Typography)(({ theme }) => {
+    const { palette, spacing, typography } = theme;
+    return {
+        fontWeight: typography.fontWeightBold,
+        color: palette.primary.dark,
+        paddingInline: spacing(1.5),
     };
 });
 

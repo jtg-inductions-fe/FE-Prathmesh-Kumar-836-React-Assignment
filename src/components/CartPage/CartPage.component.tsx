@@ -1,7 +1,9 @@
 import { NavLink } from 'react-router';
 
+import AddIcon from '@mui/icons-material/Add';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+import RemoveIcon from '@mui/icons-material/Remove';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { Button, Divider, Typography } from '@mui/material';
 
@@ -21,7 +23,9 @@ import {
     StyledCartItemTop,
     StyledCartList,
     StyledCartRoot,
-    StyledQuantityChip,
+    StyledQuantityStepper,
+    StyledQuantityText,
+    StyledStepperButton,
     StyledSummaryActions,
     StyledSummaryCard,
     StyledSummaryRow,
@@ -31,14 +35,17 @@ import { DietaryEmblem } from '../DietaryEmblem';
 import { EmptyState } from '../EmptyState';
 
 /**
- * Customer cart page presenting active cart items, remove controls, summary, and empty-cart state.
+ * Customer cart page presenting active cart items, quantity updates, subtotal calculation, and empty-cart state.
  */
 export const CartPage = ({
     restaurantName,
     restaurantPath,
     items,
     totalItemsCount,
+    subtotal,
     backPath,
+    onIncrementItem,
+    onDecrementItem,
     onRemoveItem,
     onClearCart,
     onBrowseRestaurants,
@@ -133,18 +140,52 @@ export const CartPage = ({
                                         variant="subtitle2"
                                         fontWeight={700}
                                     >
-                                        {`${CART_PAGE_TEXT.CURRENCY_SYMBOL}${item.price}`}
+                                        {`${CART_PAGE_TEXT.CURRENCY_SYMBOL}${item.lineTotal}`}
                                     </Typography>
                                 </StyledCartItemTop>
 
+                                <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                >
+                                    {CART_PAGE_TEXT.UNIT_PRICE_LABEL(
+                                        item.price,
+                                    )}
+                                </Typography>
+
                                 <StyledCartItemFooter>
-                                    <StyledQuantityChip
-                                        label={CART_PAGE_TEXT.QUANTITY_LABEL(
-                                            item.quantity,
-                                        )}
-                                        size="small"
-                                        variant="outlined"
-                                    />
+                                    <StyledQuantityStepper>
+                                        <StyledStepperButton
+                                            size="small"
+                                            aria-label={CART_PAGE_TEXT.DECREASE_QUANTITY_ARIA(
+                                                item.name,
+                                            )}
+                                            onClick={() =>
+                                                onDecrementItem(item.menuItemId)
+                                            }
+                                        >
+                                            <RemoveIcon fontSize="small" />
+                                        </StyledStepperButton>
+
+                                        <StyledQuantityText variant="body2">
+                                            {item.quantity}
+                                        </StyledQuantityText>
+
+                                        <StyledStepperButton
+                                            size="small"
+                                            disabled={
+                                                item.quantity >= item.stock
+                                            }
+                                            aria-label={CART_PAGE_TEXT.INCREASE_QUANTITY_ARIA(
+                                                item.name,
+                                            )}
+                                            onClick={() =>
+                                                onIncrementItem(item.menuItemId)
+                                            }
+                                        >
+                                            <AddIcon fontSize="small" />
+                                        </StyledStepperButton>
+                                    </StyledQuantityStepper>
 
                                     <Button
                                         size="small"
@@ -180,6 +221,17 @@ export const CartPage = ({
                         </Typography>
                         <Typography variant="body2" fontWeight={600}>
                             {CART_PAGE_TEXT.ITEM_COUNT_LABEL(totalItemsCount)}
+                        </Typography>
+                    </StyledSummaryRow>
+
+                    <Divider />
+
+                    <StyledSummaryRow>
+                        <Typography variant="subtitle1" fontWeight={700}>
+                            {CART_PAGE_TEXT.SUBTOTAL_LABEL}
+                        </Typography>
+                        <Typography variant="subtitle1" fontWeight={700}>
+                            {`${CART_PAGE_TEXT.CURRENCY_SYMBOL}${subtotal}`}
                         </Typography>
                     </StyledSummaryRow>
 

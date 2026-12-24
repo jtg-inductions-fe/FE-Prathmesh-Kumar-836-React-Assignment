@@ -4,7 +4,9 @@ export type CartPageItem = {
     imageUrl: string;
     isVeg: boolean;
     price: number;
+    stock: number;
     quantity: number;
+    lineTotal: number;
 };
 
 export type CartPageProps = {
@@ -12,7 +14,10 @@ export type CartPageProps = {
     restaurantPath: string | null;
     items: CartPageItem[];
     totalItemsCount: number;
+    subtotal: number;
     backPath: string;
+    onIncrementItem: (menuItemId: string) => void;
+    onDecrementItem: (menuItemId: string) => void;
     onRemoveItem: (menuItemId: string) => void;
     onClearCart: () => void;
     onBrowseRestaurants: () => void;

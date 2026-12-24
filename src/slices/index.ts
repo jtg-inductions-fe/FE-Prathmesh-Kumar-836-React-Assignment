@@ -28,6 +28,7 @@ export {
 export type { AddToCartPayload, CartItem, CartState } from './cart';
 export {
     addToCart,
+    calculateCartSubtotal,
     clearCart,
     decrementCartItem,
     getCartItemCount,

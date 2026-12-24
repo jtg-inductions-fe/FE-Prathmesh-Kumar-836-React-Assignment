@@ -1,4 +1,4 @@
-export { getCartItemCount } from './cart.helpers';
+export { calculateCartSubtotal, getCartItemCount } from './cart.helpers';
 export {
     addToCart,
     cartReducer,

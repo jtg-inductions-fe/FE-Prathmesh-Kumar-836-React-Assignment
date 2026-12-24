@@ -6,7 +6,10 @@ import { CartPage, type CartPageItem } from '@components';
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
 import {
+    addToCart,
+    calculateCartSubtotal,
     clearCart,
+    decrementCartItem,
     getCartItemCount,
     type MenuItem,
     removeFromCart,
@@ -54,7 +57,9 @@ export const CartPageContainer = () => {
                         imageUrl: menuItem.imageUrl,
                         isVeg: menuItem.isVeg,
                         price: menuItem.price,
+                        stock: menuItem.stock,
                         quantity: entry.quantity,
+                        lineTotal: menuItem.price * entry.quantity,
                     },
                 ];
             }),
@@ -75,6 +80,53 @@ export const CartPageContainer = () => {
         () => getCartItemCount(cart.items),
         [cart.items],
     );
+
+    const subtotal = useMemo(
+        () => calculateCartSubtotal(cartPageItems),
+        [cartPageItems],
+    );
+
+    const handleIncrementItem = (menuItemId: string) => {
+        if (!cart.restaurantId) {
+            return;
+        }
+
+        const menuItem = menuItemsById.get(menuItemId);
+
+        if (!menuItem) {
+            return;
+        }
+
+        const currentEntry = cart.items.find(
+            (entry) => entry.menuItemId === menuItemId,
+        );
+        const currentQty = currentEntry?.quantity ?? 0;
+
+        if (currentQty >= menuItem.stock) {
+            dispatch(
+                showNotification({
+                    message: CART_CONTAINER_MESSAGES.MAX_STOCK_REACHED(
+                        menuItem.name,
+                        menuItem.stock,
+                    ),
+                    severity: 'warning',
+                }),
+            );
+            return;
+        }
+
+        dispatch(
+            addToCart({
+                restaurantId: cart.restaurantId,
+                menuItemId,
+                maxStock: menuItem.stock,
+            }),
+        );
+    };
+
+    const handleDecrementItem = (menuItemId: string) => {
+        dispatch(decrementCartItem(menuItemId));
+    };
 
     const handleRemoveItem = (menuItemId: string) => {
         const target = menuItemsById.get(menuItemId);
@@ -112,7 +164,10 @@ export const CartPageContainer = () => {
             }
             items={cartPageItems}
             totalItemsCount={totalItemsCount}
+            subtotal={subtotal}
             backPath={ROUTES.RESTAURANTS}
+            onIncrementItem={handleIncrementItem}
+            onDecrementItem={handleDecrementItem}
             onRemoveItem={handleRemoveItem}
             onClearCart={handleClearCart}
             onBrowseRestaurants={handleBrowseRestaurants}
