@@ -22,12 +22,12 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
     };
 });
 
-export const StyledToolbar = styled(Toolbar)(({ theme }) => {
-    const { breakpoints, spacing } = theme;
+export const StyledToolbar = styled(Toolbar, {
+    shouldForwardProp: (prop) => prop !== 'isCentered',
+})<{ isCentered?: boolean }>(({ theme, isCentered }) => {
+    const { spacing, breakpoints, mixins } = theme;
     return {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
+        ...(isCentered ? mixins.flexCenter() : mixins.flexBetween()),
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
@@ -46,12 +46,10 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => {
 export const StyledToolbarGroup = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'hasStartPadding',
 })<{ hasStartPadding?: boolean }>(({ theme, hasStartPadding }) => {
-    const { breakpoints, spacing } = theme;
+    const { spacing, breakpoints, mixins } = theme;
     return {
-        display: 'flex',
+        ...mixins.flexCenter(),
         flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
         gap: spacing(2),
         ...(hasStartPadding && {
             paddingInlineStart: 0,
@@ -72,10 +70,10 @@ export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
 });
 
 export const StyledBrandLink = styled(NavLink)(({ theme }) => {
-    const { palette, typography, breakpoints, spacing } = theme;
+    const { breakpoints, spacing, typography, palette, mixins } = theme;
     return {
+        ...mixins.flexAlignCenter(),
         display: 'inline-flex',
-        alignItems: 'center',
         gap: spacing(2),
         textDecoration: 'none',
         color: palette.primary.main,

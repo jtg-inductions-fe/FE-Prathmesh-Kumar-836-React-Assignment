@@ -1,3 +1,5 @@
+export type { AuthPageProps, AuthTab } from './AuthPage';
+export { AuthPage } from './AuthPage';
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
 export type { EmptyStateProps } from './EmptyState';
@@ -8,3 +10,5 @@ export type { HeaderItem, HeaderProps } from './Header';
 export { Header } from './Header';
 export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';
+export type { RoleSelectorProps } from './RoleSelector';
+export { RoleSelector } from './RoleSelector';

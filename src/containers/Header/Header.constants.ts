@@ -18,5 +18,7 @@ export const HEADER_TEXT = {
         CART: 'View cart',
         ACCOUNT_MENU: 'Account options',
     },
+    PROFILE_GREETING: (firstName: string) =>
+        firstName ? `Hi, ${firstName}` : 'Hi',
     LOGOUT: 'Log Out',
 } as const;

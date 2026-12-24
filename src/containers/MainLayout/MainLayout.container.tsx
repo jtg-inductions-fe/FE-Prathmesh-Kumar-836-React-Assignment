@@ -1,33 +1,16 @@
 import { Outlet } from 'react-router';
 
-import { Box, Container } from '@mui/material';
-
-import { LAYOUT } from '@constants';
-
+import { StyledMainContent, StyledMainLayoutRoot } from './MainLayout.styles';
 import { HeaderContainer } from '../Header';
 
 /**
  * Authenticated main layout rendering the shared Header and responsive main content container.
  */
 export const MainLayoutContainer = () => (
-    <Box
-        sx={{
-            minHeight: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-        }}
-    >
+    <StyledMainLayoutRoot>
         <HeaderContainer />
-        <Container
-            component="main"
-            maxWidth={false}
-            sx={{
-                maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
-                py: { xs: 4, sm: 5, md: 6 },
-                px: { xs: 4, sm: 6, md: 8 },
-            }}
-        >
+        <StyledMainContent component="main" maxWidth={false}>
             <Outlet />
-        </Container>
-    </Box>
+        </StyledMainContent>
+    </StyledMainLayoutRoot>
 );

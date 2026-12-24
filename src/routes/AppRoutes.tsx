@@ -11,7 +11,11 @@ import { Card, CardContent, Typography } from '@mui/material';
 
 import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
-import { MainLayoutContainer, ToastContainer } from '@containers';
+import {
+    AuthPageContainer,
+    MainLayoutContainer,
+    ToastContainer,
+} from '@containers';
 import { useAppSelector } from '@hooks';
 
 import { RouteGuard } from './RouteGuard';
@@ -55,7 +59,7 @@ const router = createBrowserRouter([
                 children: [
                     {
                         path: ROUTES.AUTH,
-                        element: <RoutePlaceholder title="Sign In / Sign Up" />,
+                        element: <AuthPageContainer />,
                     },
                 ],
             },

@@ -14,7 +14,6 @@ export type User = AuthUser & {
 };
 
 export type AuthSliceState = {
-    users: AuthUser[];
     currentUser: AuthUser | null;
     isAuthenticated: boolean;
 };
