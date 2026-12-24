@@ -1,4 +1,10 @@
-import { Box, ButtonBase, Stack, Typography } from '@mui/material';
+import {
+    Box,
+    ButtonBase,
+    buttonBaseClasses,
+    Stack,
+    Typography,
+} from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
 export const StyledRoleSelectorRoot = styled(Stack)(({ theme }) => {
@@ -51,6 +57,10 @@ export const StyledRoleCardButton = styled(ButtonBase, {
         '&:focus-visible': {
             outline: `2px solid ${palette.primary.main}`,
             outlineOffset: 2,
+        },
+        [`&.${buttonBaseClasses.disabled}`]: {
+            opacity: 0.6,
+            cursor: 'default',
         },
         [breakpoints.up('sm')]: {
             ...mixins.flexCenter(),

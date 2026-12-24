@@ -57,9 +57,9 @@ A unified food-delivery web platform built with React, TypeScript, and Material 
 | `yarn dev`         | Start Vite development server                                      |
 | `yarn mock:api`    | Start local `json-server` mock API on port `8000` (`mock/db.json`) |
 | `yarn build`       | Type-check (`tsc -b`) and build production bundle into `dist/`     |
-| `yarn build:dev`   | Type-check and build development bundle into `dist/`               |
+| `yarn build:dev`   | Type-check and build development bundle into `dist/`           |
 | `yarn preview`     | Preview the production build locally                               |
-| `yarn lint`        | Run ESLint with auto-fix                                           |
+| `yarn lint`        | Run ESLint checks                                                  |
 | `yarn lint:fix`    | Run ESLint with auto-fix                                           |
 | `yarn prettier`    | Format codebase with Prettier                                      |
 | `yarn pre-commit`  | Run `lint-staged` checks                                           |
@@ -76,10 +76,10 @@ src/
 ├── components/     # Reusable UI components (<name>/ with .component.tsx, .styles.ts, .types.ts, .constants.ts, index.ts)
 ├── constants/      # Shared/global app, API, route, storage, and theme constants
 ├── containers/     # Mounted layout/page containers (<name>/ with .container.tsx, .styles.ts, .constants.ts, index.ts)
-├── hooks/          # Typed Redux hooks (useAppDispatch, useAppSelector) and shared form/utility hooks
+├── hooks/          # Global custom React hooks (store hooks, form hooks, debouncer)
 ├── routes/         # React Router v7 route definitions and unified RouteGuard
-├── services/       # RTK Query baseApi setup and API tags
-├── slices/         # Feature Redux slices (auth, restaurants, cart, orders, coupons, ui)
+├── services/       # RTK Query baseApi and endpoint definitions
+├── slices/         # Redux Toolkit slices, validation schemas, types, and feature helpers
 ├── store/          # Redux store configuration and redux-persist setup
 ├── theme/          # MUI theme setup, foundations (palette, typography, breakpoints, mixins), and component overrides
 ├── utils/          # Shared utility functions

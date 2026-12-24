@@ -1,7 +1,8 @@
 import type { UserRole } from '@slices';
 
-export interface RoleSelectorProps {
+export type RoleSelectorProps = {
     value: UserRole;
     onChange: (role: UserRole) => void;
     heading?: string;
-}
+    disabled?: boolean;
+};

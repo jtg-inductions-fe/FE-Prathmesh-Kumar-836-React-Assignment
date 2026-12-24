@@ -14,12 +14,15 @@ export type {
     UserRole,
 } from './auth';
 export {
+    findUserByEmail,
     hashUserPassword,
     loginSchema,
     loginSuccess,
     logout,
+    normalizeEmail,
     signupSchema,
     signupSuccess,
+    toAuthUser,
     verifyUserPassword,
 } from './auth';
 export type { CartItem, CartState } from './cart';
