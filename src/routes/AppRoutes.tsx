@@ -13,6 +13,7 @@ import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
 import {
     AuthPageContainer,
+    DiscoveryPageContainer,
     MainLayoutContainer,
     ToastContainer,
 } from '@containers';
@@ -72,9 +73,7 @@ const router = createBrowserRouter([
                 children: [
                     {
                         path: ROUTES.RESTAURANTS,
-                        element: (
-                            <RoutePlaceholder title="Restaurant Discovery" />
-                        ),
+                        element: <DiscoveryPageContainer />,
                     },
                     {
                         path: ROUTES.RESTAURANT_DETAILS(),
