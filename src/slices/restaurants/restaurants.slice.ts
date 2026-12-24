@@ -9,6 +9,7 @@ import type {
     Restaurant,
     RestaurantsSliceState,
 } from './restaurants.types';
+import { createOrder } from '../orders';
 
 const initialState: RestaurantsSliceState = {
     restaurants: MOCK_RESTAURANTS,
@@ -92,6 +93,22 @@ const restaurantsSlice = createSlice({
                 Math.min(RESTAURANT.MENU.ITEM_STOCK.MAX_LEN, normalizedStock),
             );
         },
+    },
+    extraReducers: (builder) => {
+        builder.addCase(createOrder, (state, action) => {
+            for (const orderedItem of action.payload.items) {
+                const target = state.menuItems.find(
+                    (item) => item.id === orderedItem.menuItemId,
+                );
+
+                if (target) {
+                    target.stock = Math.max(
+                        0,
+                        target.stock - orderedItem.quantity,
+                    );
+                }
+            }
+        });
     },
 });
 

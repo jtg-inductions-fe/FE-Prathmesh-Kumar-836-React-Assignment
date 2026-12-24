@@ -1,6 +1,6 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import type { OrdersSliceState } from './orders.types';
+import type { Order, OrdersSliceState } from './orders.types';
 
 const initialState: OrdersSliceState = {
     orders: [],
@@ -9,7 +9,12 @@ const initialState: OrdersSliceState = {
 const ordersSlice = createSlice({
     name: 'orders',
     initialState,
-    reducers: {},
+    reducers: {
+        createOrder: (state, action: PayloadAction<Order>) => {
+            state.orders.unshift(action.payload);
+        },
+    },
 });
 
+export const { createOrder } = ordersSlice.actions;
 export const ordersReducer = ordersSlice.reducer;

@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { AddToCartPayload, CartState } from './cart.types';
+import { createOrder } from '../orders';
 import {
     deleteMenuItem,
     deleteRestaurant,
@@ -130,6 +131,9 @@ const cartSlice = createSlice({
                     action.payload.id,
                     action.payload.stock,
                 );
+            })
+            .addCase(createOrder, (state) => {
+                resetCartState(state);
             });
     },
 });
