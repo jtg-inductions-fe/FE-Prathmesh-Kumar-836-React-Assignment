@@ -12,9 +12,12 @@ export const CART_PAGE_TEXT = {
     UNIT_PRICE_LABEL: (price: number) => `₹${price} each`,
     ITEM_COUNT_LABEL: (count: number) =>
         `${count} ${count === 1 ? 'item' : 'items'}`,
-    SUMMARY_TITLE: 'Cart Summary',
+    SUMMARY_TITLE: 'Checkout Summary',
     ITEMS_IN_CART_LABEL: 'Items in cart',
     SUBTOTAL_LABEL: 'Subtotal',
+    PAYMENT_METHOD_LABEL: 'Payment',
+    TOTAL_LABEL: 'Total',
+    PLACE_ORDER_LABEL: 'Place Order',
     EMPTY_TITLE: 'Your cart is empty',
     EMPTY_DESCRIPTION:
         'Browse restaurants and add your favourite dishes to get started.',

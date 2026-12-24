@@ -15,10 +15,13 @@ export type CartPageProps = {
     items: CartPageItem[];
     totalItemsCount: number;
     subtotal: number;
+    totalAmount: number;
+    paymentMethodLabel: string;
     backPath: string;
     onIncrementItem: (menuItemId: string) => void;
     onDecrementItem: (menuItemId: string) => void;
     onRemoveItem: (menuItemId: string) => void;
     onClearCart: () => void;
+    onPlaceOrder: () => void;
     onBrowseRestaurants: () => void;
 };

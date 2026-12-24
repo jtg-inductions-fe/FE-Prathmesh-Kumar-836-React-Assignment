@@ -9,6 +9,7 @@ import {
     addToCart,
     calculateCartSubtotal,
     clearCart,
+    createOrder,
     decrementCartItem,
     getCartItemCount,
     type MenuItem,
@@ -25,6 +26,7 @@ export const CartPageContainer = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
 
+    const currentUser = useAppSelector((state) => state.auth.currentUser);
     const cart = useAppSelector((state) => state.cart);
     const restaurants = useAppSelector(
         (state) => state.restaurants.restaurants,
@@ -85,6 +87,8 @@ export const CartPageContainer = () => {
         () => calculateCartSubtotal(cartPageItems),
         [cartPageItems],
     );
+
+    const totalAmount = subtotal;
 
     const handleIncrementItem = (menuItemId: string) => {
         if (!cart.restaurantId) {
@@ -156,6 +160,48 @@ export const CartPageContainer = () => {
         void navigate(ROUTES.RESTAURANTS);
     };
 
+    const handlePlaceOrder = () => {
+        if (!currentUser || !restaurant || cartPageItems.length === 0) {
+            return;
+        }
+
+        const now = new Date().toISOString();
+
+        dispatch(
+            createOrder({
+                id: crypto.randomUUID(),
+                customerId: currentUser.id,
+                customerName: currentUser.name,
+                restaurantId: restaurant.id,
+                restaurantName: restaurant.name,
+                items: cartPageItems.map((item) => ({
+                    menuItemId: item.menuItemId,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity,
+                    isVeg: item.isVeg,
+                })),
+                couponCode: cart.appliedCouponCode,
+                discountAmount: 0,
+                subtotal,
+                bookingFee: 0,
+                totalAmount,
+                status: 'Pending',
+                paymentMethod: CART_CONTAINER_MESSAGES.PAYMENT_METHOD,
+                createdAt: now,
+                updatedAt: now,
+            }),
+        );
+
+        dispatch(
+            showNotification({
+                message: CART_CONTAINER_MESSAGES.ORDER_PLACED,
+                severity: 'success',
+            }),
+        );
+        void navigate(ROUTES.ORDERS);
+    };
+
     return (
         <CartPage
             restaurantName={restaurant?.name ?? null}
@@ -165,11 +211,14 @@ export const CartPageContainer = () => {
             items={cartPageItems}
             totalItemsCount={totalItemsCount}
             subtotal={subtotal}
+            totalAmount={totalAmount}
+            paymentMethodLabel={CART_CONTAINER_MESSAGES.PAYMENT_METHOD}
             backPath={ROUTES.RESTAURANTS}
             onIncrementItem={handleIncrementItem}
             onDecrementItem={handleDecrementItem}
             onRemoveItem={handleRemoveItem}
             onClearCart={handleClearCart}
+            onPlaceOrder={handlePlaceOrder}
             onBrowseRestaurants={handleBrowseRestaurants}
         />
     );

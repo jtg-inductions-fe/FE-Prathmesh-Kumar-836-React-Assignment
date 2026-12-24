@@ -43,11 +43,14 @@ export const CartPage = ({
     items,
     totalItemsCount,
     subtotal,
+    totalAmount,
+    paymentMethodLabel,
     backPath,
     onIncrementItem,
     onDecrementItem,
     onRemoveItem,
     onClearCart,
+    onPlaceOrder,
     onBrowseRestaurants,
 }: CartPageProps) => {
     if (items.length === 0) {
@@ -224,19 +227,46 @@ export const CartPage = ({
                         </Typography>
                     </StyledSummaryRow>
 
-                    <Divider />
-
                     <StyledSummaryRow>
-                        <Typography variant="subtitle1" fontWeight={700}>
+                        <Typography variant="body2" color="text.secondary">
                             {CART_PAGE_TEXT.SUBTOTAL_LABEL}
                         </Typography>
-                        <Typography variant="subtitle1" fontWeight={700}>
+                        <Typography variant="body2" fontWeight={600}>
                             {`${CART_PAGE_TEXT.CURRENCY_SYMBOL}${subtotal}`}
                         </Typography>
                     </StyledSummaryRow>
 
-                    {restaurantPath && (
-                        <StyledSummaryActions>
+                    <StyledSummaryRow>
+                        <Typography variant="body2" color="text.secondary">
+                            {CART_PAGE_TEXT.PAYMENT_METHOD_LABEL}
+                        </Typography>
+                        <Typography variant="body2" fontWeight={600}>
+                            {paymentMethodLabel}
+                        </Typography>
+                    </StyledSummaryRow>
+
+                    <Divider />
+
+                    <StyledSummaryRow>
+                        <Typography variant="subtitle1" fontWeight={700}>
+                            {CART_PAGE_TEXT.TOTAL_LABEL}
+                        </Typography>
+                        <Typography variant="subtitle1" fontWeight={700}>
+                            {`${CART_PAGE_TEXT.CURRENCY_SYMBOL}${totalAmount}`}
+                        </Typography>
+                    </StyledSummaryRow>
+
+                    <StyledSummaryActions>
+                        <Button
+                            variant="contained"
+                            size="large"
+                            fullWidth
+                            onClick={onPlaceOrder}
+                        >
+                            {CART_PAGE_TEXT.PLACE_ORDER_LABEL}
+                        </Button>
+
+                        {restaurantPath && (
                             <StyledActionLinkButton
                                 component={NavLink}
                                 to={restaurantPath}
@@ -245,8 +275,8 @@ export const CartPage = ({
                             >
                                 {CART_PAGE_TEXT.ADD_MORE_ITEMS}
                             </StyledActionLinkButton>
-                        </StyledSummaryActions>
-                    )}
+                        )}
+                    </StyledSummaryActions>
                 </StyledSummaryCard>
             </StyledCartContentGrid>
         </StyledCartRoot>
