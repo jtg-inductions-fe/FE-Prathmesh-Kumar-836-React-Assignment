@@ -2,9 +2,9 @@ import { useState } from 'react';
 
 import type { AuthTab } from '@components';
 import { AuthPage } from '@components';
+import { useLoginForm, useSignupForm } from '@hooks';
 
-import { useLoginForm } from '../../hooks/useLoginForm';
-import { useSignupForm } from '../../hooks/useSignupForm';
+import { AUTH_MESSAGES } from './AuthPage.constants';
 import { HeaderContainer } from '../Header';
 
 /**
@@ -14,8 +14,14 @@ export const AuthPageContainer = () => {
     const [activeTab, setActiveTab] = useState<AuthTab>('signup');
     const [showPassword, setShowPassword] = useState(false);
 
-    const loginForm = useLoginForm();
-    const signupForm = useSignupForm();
+    const loginForm = useLoginForm({
+        ...AUTH_MESSAGES.LOGIN,
+        REQUEST_ERROR: AUTH_MESSAGES.REQUEST_ERROR,
+    });
+    const signupForm = useSignupForm({
+        ...AUTH_MESSAGES.SIGNUP,
+        REQUEST_ERROR: AUTH_MESSAGES.REQUEST_ERROR,
+    });
     const isSubmitting = loginForm.isSubmitting || signupForm.isSubmitting;
 
     const handleTabChange = (nextTab: AuthTab) => {

@@ -3,11 +3,12 @@ import { type FormEvent, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import { useAppDispatch } from '@hooks';
 import { useCreateUserMutation, useLazyGetUsersByEmailQuery } from '@services';
 import {
     type AuthUser,
+    findUserByEmail,
     hashUserPassword,
+    normalizeEmail,
     showNotification,
     type SignupFormValues,
     signupSchema,
@@ -15,13 +16,19 @@ import {
 } from '@slices';
 import { getFirstWord } from '@utils';
 
-import { findUserByEmail, normalizeEmail } from './authForm.hooks';
-import { AUTH_MESSAGES } from '../containers/AuthPage/AuthPage.constants';
+import { useAppDispatch } from './store.hooks';
+
+type SignupFormMessages = {
+    EMAIL_EXISTS_FIELD: string;
+    EMAIL_EXISTS_TOAST: string;
+    SUCCESS: (name: string) => string;
+    REQUEST_ERROR: string;
+};
 
 /**
  * Encapsulates sign-up form state, account creation, and duplicate-submit protection.
  */
-export const useSignupForm = () => {
+export const useSignupForm = (messages: SignupFormMessages) => {
     const dispatch = useAppDispatch();
     const [triggerGetUsersByEmail] = useLazyGetUsersByEmailQuery();
     const [createUser] = useCreateUserMutation();
@@ -48,19 +55,23 @@ export const useSignupForm = () => {
         const normalizedEmail = normalizeEmail(values.email);
 
         try {
-            const existingUser = await findUserByEmail(
-                triggerGetUsersByEmail,
+            const matchingUsers = await triggerGetUsersByEmail(
+                normalizedEmail,
+                false,
+            ).unwrap();
+            const existingUser = findUserByEmail(
+                matchingUsers,
                 normalizedEmail,
             );
 
             if (existingUser) {
                 signupForm.setError('email', {
                     type: 'manual',
-                    message: AUTH_MESSAGES.SIGNUP.EMAIL_EXISTS_FIELD,
+                    message: messages.EMAIL_EXISTS_FIELD,
                 });
                 dispatch(
                     showNotification({
-                        message: AUTH_MESSAGES.SIGNUP.EMAIL_EXISTS_TOAST,
+                        message: messages.EMAIL_EXISTS_TOAST,
                         severity: 'error',
                     }),
                 );
@@ -87,16 +98,14 @@ export const useSignupForm = () => {
             dispatch(signupSuccess(newAuthUser));
             dispatch(
                 showNotification({
-                    message: AUTH_MESSAGES.SIGNUP.SUCCESS(
-                        getFirstWord(newAuthUser.name),
-                    ),
+                    message: messages.SUCCESS(getFirstWord(newAuthUser.name)),
                     severity: 'success',
                 }),
             );
         } catch {
             dispatch(
                 showNotification({
-                    message: AUTH_MESSAGES.REQUEST_ERROR,
+                    message: messages.REQUEST_ERROR,
                     severity: 'error',
                 }),
             );

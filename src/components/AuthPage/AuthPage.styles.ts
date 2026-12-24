@@ -64,10 +64,14 @@ export const StyledAuthHeroPanel = styled(Box, {
 });
 
 export const StyledAuthHeroTitle = styled(Typography)(({ theme }) => {
-    const { typography } = theme;
+    const { typography, breakpoints } = theme;
     return {
         fontWeight: typography.fontWeightBold,
         lineHeight: 1.25,
+        [breakpoints.up('md')]: {
+            fontSize: typography.pxToRem(64),
+            lineHeight: 1,
+        },
     };
 });
 

@@ -3,24 +3,34 @@ import { type FormEvent, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import { useAppDispatch } from '@hooks';
 import { useLazyGetUsersByEmailQuery } from '@services';
 import {
+    findUserByEmail,
     type LoginFormValues,
     loginSchema,
     loginSuccess,
+    normalizeEmail,
     showNotification,
+    toAuthUser,
     verifyUserPassword,
 } from '@slices';
 import { getFirstWord } from '@utils';
 
-import { findUserByEmail, normalizeEmail, toAuthUser } from './authForm.hooks';
-import { AUTH_MESSAGES } from '../containers/AuthPage/AuthPage.constants';
+import { useAppDispatch } from './store.hooks';
+
+type LoginFormMessages = {
+    ACCOUNT_NOT_FOUND_FIELD: string;
+    ACCOUNT_NOT_FOUND_TOAST: string;
+    INVALID_PASSWORD_FIELD: string;
+    INVALID_PASSWORD_TOAST: string;
+    SUCCESS: (name: string) => string;
+    REQUEST_ERROR: string;
+};
 
 /**
  * Encapsulates login form state, credential verification, and duplicate-submit protection.
  */
-export const useLoginForm = () => {
+export const useLoginForm = (messages: LoginFormMessages) => {
     const dispatch = useAppDispatch();
     const [triggerGetUsersByEmail] = useLazyGetUsersByEmailQuery();
     const isSubmittingRef = useRef(false);
@@ -43,19 +53,23 @@ export const useLoginForm = () => {
         const normalizedEmail = normalizeEmail(values.email);
 
         try {
-            const existingUser = await findUserByEmail(
-                triggerGetUsersByEmail,
+            const matchingUsers = await triggerGetUsersByEmail(
+                normalizedEmail,
+                false,
+            ).unwrap();
+            const existingUser = findUserByEmail(
+                matchingUsers,
                 normalizedEmail,
             );
 
             if (!existingUser) {
                 loginForm.setError('email', {
                     type: 'manual',
-                    message: AUTH_MESSAGES.LOGIN.ACCOUNT_NOT_FOUND_FIELD,
+                    message: messages.ACCOUNT_NOT_FOUND_FIELD,
                 });
                 dispatch(
                     showNotification({
-                        message: AUTH_MESSAGES.LOGIN.ACCOUNT_NOT_FOUND_TOAST,
+                        message: messages.ACCOUNT_NOT_FOUND_TOAST,
                         severity: 'error',
                     }),
                 );
@@ -71,11 +85,11 @@ export const useLoginForm = () => {
             if (!isPasswordValid) {
                 loginForm.setError('password', {
                     type: 'manual',
-                    message: AUTH_MESSAGES.LOGIN.INVALID_PASSWORD_FIELD,
+                    message: messages.INVALID_PASSWORD_FIELD,
                 });
                 dispatch(
                     showNotification({
-                        message: AUTH_MESSAGES.LOGIN.INVALID_PASSWORD_TOAST,
+                        message: messages.INVALID_PASSWORD_TOAST,
                         severity: 'error',
                     }),
                 );
@@ -85,16 +99,14 @@ export const useLoginForm = () => {
             dispatch(loginSuccess(toAuthUser(existingUser)));
             dispatch(
                 showNotification({
-                    message: AUTH_MESSAGES.LOGIN.SUCCESS(
-                        getFirstWord(existingUser.name),
-                    ),
+                    message: messages.SUCCESS(getFirstWord(existingUser.name)),
                     severity: 'success',
                 }),
             );
         } catch {
             dispatch(
                 showNotification({
-                    message: AUTH_MESSAGES.REQUEST_ERROR,
+                    message: messages.REQUEST_ERROR,
                     severity: 'error',
                 }),
             );

@@ -24,6 +24,7 @@ export const RoleSelector = ({
     value,
     onChange,
     heading = ROLE_SELECTOR.HEADING,
+    disabled = false,
 }: RoleSelectorProps) => {
     const headingId = useId();
     const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -33,6 +34,10 @@ export const RoleSelector = ({
         event: KeyboardEvent<HTMLButtonElement>,
         index: number,
     ) => {
+        if (disabled) {
+            return;
+        }
+
         let nextIndex: number | null = null;
 
         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
@@ -67,9 +72,14 @@ export const RoleSelector = ({
                             type="button"
                             role="radio"
                             aria-checked={isSelected}
-                            tabIndex={isSelected ? 0 : -1}
+                            disabled={disabled}
+                            tabIndex={disabled ? -1 : isSelected ? 0 : -1}
                             selected={isSelected}
-                            onClick={() => onChange(option.value)}
+                            onClick={() => {
+                                if (!disabled) {
+                                    onChange(option.value);
+                                }
+                            }}
                             onKeyDown={(event) =>
                                 handleOptionKeyDown(event, index)
                             }

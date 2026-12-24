@@ -1,4 +1,4 @@
-const normalizeEmail = (email: string): string => email.trim().toLowerCase();
+import { normalizeEmail } from './auth.helpers';
 
 /**
  * Produces a SHA-256 credential digest scoped to the normalized email.
@@ -8,7 +8,9 @@ export const hashUserPassword = async (
     password: string,
 ): Promise<string> => {
     if (typeof globalThis.crypto?.subtle === 'undefined') {
-        return password;
+        throw new Error(
+            'Web Crypto API is required for secure credential hashing.',
+        );
     }
 
     const encoded = new TextEncoder().encode(

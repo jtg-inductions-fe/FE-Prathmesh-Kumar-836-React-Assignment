@@ -24,7 +24,11 @@ export const SignupForm = ({
             name="role"
             control={control}
             render={({ field }) => (
-                <RoleSelector value={field.value} onChange={field.onChange} />
+                <RoleSelector
+                    value={field.value}
+                    onChange={field.onChange}
+                    disabled={isSubmitting}
+                />
             )}
         />
 

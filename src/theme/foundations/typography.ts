@@ -34,8 +34,8 @@ const typographyStyle = (theme: Theme): TypographyOptions => ({
         fontWeight: 700,
         lineHeight: typographyUtil.pxToRem(32),
         [theme.breakpoints.up('md')]: {
-            fontSize: typographyUtil.pxToRem(64),
-            lineHeight: typographyUtil.pxToRem(64),
+            fontSize: typographyUtil.pxToRem(28),
+            lineHeight: typographyUtil.pxToRem(36),
         },
     },
     h2: {

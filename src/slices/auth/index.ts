@@ -1,4 +1,5 @@
 export { hashUserPassword, verifyUserPassword } from './auth.credentials';
+export { findUserByEmail, normalizeEmail, toAuthUser } from './auth.helpers';
 export {
     type LoginFormValues,
     loginSchema,
