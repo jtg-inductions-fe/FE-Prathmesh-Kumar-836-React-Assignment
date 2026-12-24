@@ -51,6 +51,7 @@ export const RestaurantFormDialog = ({
                             placeholder={
                                 RESTAURANT_FORM_DEFAULTS.FIELDS.NAME_PLACEHOLDER
                             }
+                            required
                             fullWidth
                         />
 
@@ -64,6 +65,7 @@ export const RestaurantFormDialog = ({
                                 RESTAURANT_FORM_DEFAULTS.FIELDS
                                     .CUISINES_PLACEHOLDER
                             }
+                            required
                             fullWidth
                         />
 
@@ -77,6 +79,7 @@ export const RestaurantFormDialog = ({
                                 RESTAURANT_FORM_DEFAULTS.FIELDS
                                     .ADDRESS_PLACEHOLDER
                             }
+                            required
                             fullWidth
                         />
 
@@ -92,6 +95,7 @@ export const RestaurantFormDialog = ({
                                     RESTAURANT_FORM_DEFAULTS.FIELDS
                                         .DELIVERY_TIME_PLACEHOLDER
                                 }
+                                required
                                 fullWidth
                             />
 
@@ -102,6 +106,7 @@ export const RestaurantFormDialog = ({
                                     <TextField
                                         {...field}
                                         select
+                                        required
                                         fullWidth
                                         label={
                                             RESTAURANT_FORM_DEFAULTS.FIELDS
@@ -134,6 +139,7 @@ export const RestaurantFormDialog = ({
                                 RESTAURANT_FORM_DEFAULTS.FIELDS
                                     .IMAGE_URL_PLACEHOLDER
                             }
+                            required
                             fullWidth
                         />
 

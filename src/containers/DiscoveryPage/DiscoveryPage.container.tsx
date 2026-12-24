@@ -53,10 +53,6 @@ const matchesDietaryFilter = (
         return true;
     }
 
-    if (filter === 'veg') {
-        return dietaryType === 'veg';
-    }
-
     return dietaryType === filter || dietaryType === 'both';
 };
 
@@ -66,7 +62,9 @@ const matchesDietaryFilter = (
 export const DiscoveryPageContainer = () => {
     const dispatch = useAppDispatch();
     const currentUser = useAppSelector((state) => state.auth.currentUser);
-    const restaurants = useAppSelector((state) => state.restaurant.restaurants);
+    const restaurants = useAppSelector(
+        (state) => state.restaurants.restaurants,
+    );
 
     const isOwner = currentUser?.role === 'owner';
     const [searchQuery, setSearchQuery] = useState('');

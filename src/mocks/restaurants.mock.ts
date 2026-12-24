@@ -1,19 +1,6 @@
-import type { DailyStoreHours, Restaurant } from '@slices';
+import type { Restaurant } from '@slices';
 
-const DEFAULT_HOURS: DailyStoreHours[] = [
-    { day: 'Monday', openTime: '10:00', closeTime: '23:00', isClosed: false },
-    { day: 'Tuesday', openTime: '10:00', closeTime: '23:00', isClosed: false },
-    {
-        day: 'Wednesday',
-        openTime: '10:00',
-        closeTime: '23:00',
-        isClosed: false,
-    },
-    { day: 'Thursday', openTime: '10:00', closeTime: '23:00', isClosed: false },
-    { day: 'Friday', openTime: '10:00', closeTime: '23:30', isClosed: false },
-    { day: 'Saturday', openTime: '10:00', closeTime: '23:30', isClosed: false },
-    { day: 'Sunday', openTime: '10:00', closeTime: '23:00', isClosed: false },
-];
+import { DEFAULT_STORE_HOURS } from '../slices/restaurants/restaurants.constants';
 
 export const MOCK_RESTAURANTS: Restaurant[] = [
     {
@@ -28,7 +15,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-01T09:30:00Z',
     },
     {
@@ -43,7 +30,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-01T10:15:00Z',
     },
     {
@@ -58,7 +45,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-01T11:00:00Z',
     },
     {
@@ -73,7 +60,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-01T11:30:00Z',
     },
     {
@@ -88,7 +75,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-01T12:00:00Z',
     },
     {
@@ -103,7 +90,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
         isOpen: false,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-01T12:30:00Z',
     },
     {
@@ -118,7 +105,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-02T08:00:00Z',
     },
     {
@@ -133,7 +120,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-02T09:00:00Z',
     },
     {
@@ -148,7 +135,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-02T10:00:00Z',
     },
     {
@@ -163,7 +150,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-02T11:00:00Z',
     },
     {
@@ -178,7 +165,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-02T12:00:00Z',
     },
     {
@@ -193,7 +180,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-02T13:00:00Z',
     },
     {
@@ -208,7 +195,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-03T09:00:00Z',
     },
     {
@@ -223,7 +210,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-03T10:00:00Z',
     },
     {
@@ -238,7 +225,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
         isOpen: false,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-03T11:00:00Z',
     },
     {
@@ -253,7 +240,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-03T12:00:00Z',
     },
     {
@@ -268,7 +255,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-03T13:00:00Z',
     },
     {
@@ -283,7 +270,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-04T09:00:00Z',
     },
     {
@@ -298,7 +285,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-04T10:00:00Z',
     },
     {
@@ -313,7 +300,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-04T11:00:00Z',
     },
     {
@@ -328,7 +315,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-04T12:00:00Z',
     },
     {
@@ -343,7 +330,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1505253758473-96b7015fcd40?auto=format&fit=crop&w=800&q=80',
         isOpen: false,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-04T13:00:00Z',
     },
     {
@@ -358,7 +345,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-05T09:00:00Z',
     },
     {
@@ -373,7 +360,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-05T10:00:00Z',
     },
     {
@@ -388,7 +375,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-05T11:00:00Z',
     },
     {
@@ -403,7 +390,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-05T12:00:00Z',
     },
     {
@@ -418,7 +405,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80',
         isOpen: false,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-05T13:00:00Z',
     },
     {
@@ -433,7 +420,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-06T09:00:00Z',
     },
     {
@@ -448,7 +435,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80',
         isOpen: true,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-06T10:00:00Z',
     },
     {
@@ -463,7 +450,7 @@ export const MOCK_RESTAURANTS: Restaurant[] = [
         imageUrl:
             'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
         isOpen: false,
-        storeHours: DEFAULT_HOURS,
+        storeHours: DEFAULT_STORE_HOURS,
         createdAt: '2026-12-06T11:00:00Z',
     },
 ];

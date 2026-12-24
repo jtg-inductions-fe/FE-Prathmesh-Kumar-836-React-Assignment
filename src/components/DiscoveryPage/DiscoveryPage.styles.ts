@@ -59,7 +59,7 @@ export const StyledDiscoveryFilters = styled(Stack)(({ theme }) => {
 });
 
 export const StyledSearchField = styled(TextField)(({ theme }) => {
-    const { palette, breakpoints } = theme;
+    const { palette, breakpoints, shape } = theme;
     return {
         width: '100%',
         [breakpoints.up('sm')]: {
@@ -67,7 +67,7 @@ export const StyledSearchField = styled(TextField)(({ theme }) => {
             minWidth: 0,
         },
         [`& .${outlinedInputClasses.root}`]: {
-            borderRadius: LAYOUT.borderRadius.md,
+            borderRadius: shape.md,
             backgroundColor: palette.background.paper,
         },
     };
@@ -76,12 +76,12 @@ export const StyledSearchField = styled(TextField)(({ theme }) => {
 export const StyledDietaryToggleGroup = styled(ToggleButtonGroup)(({
     theme,
 }) => {
-    const { palette, spacing, breakpoints } = theme;
+    const { palette, spacing, breakpoints, shape } = theme;
     return {
         width: '100%',
         backgroundColor: palette.background.paper,
         border: `1px solid ${palette.divider}`,
-        borderRadius: LAYOUT.borderRadius.pill,
+        borderRadius: shape.pill,
         padding: spacing(0.75),
         gap: spacing(0.5),
         flexShrink: 0,
@@ -94,11 +94,11 @@ export const StyledDietaryToggleGroup = styled(ToggleButtonGroup)(({
 export const StyledDietaryToggleButton = styled(ToggleButton, {
     shouldForwardProp: (prop) => prop !== 'filterTone',
 })<{ filterTone?: 'default' | 'veg' }>(({ theme, filterTone = 'default' }) => {
-    const { palette, spacing, typography, breakpoints } = theme;
+    const { palette, spacing, typography, breakpoints, shape } = theme;
     return {
         flex: 1,
         border: 0,
-        borderRadius: LAYOUT.borderRadius.pill,
+        borderRadius: shape.pill,
         padding: spacing(1.25, 2.5),
         fontSize: typography.pxToRem(13),
         fontWeight: typography.fontWeightMedium,
