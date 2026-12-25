@@ -1,30 +1,54 @@
+import { NavLink } from 'react-router';
+
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
-import { Chip, Typography } from '@mui/material';
+import {
+    Alert,
+    AlertTitle,
+    Divider,
+    Step,
+    StepLabel,
+    Typography,
+    useMediaQuery,
+} from '@mui/material';
+import { useTheme } from '@mui/material/styles';
 
-import { ORDER_STATUS_CHIP_COLOR } from '@slices';
+import { ORDER_STATUS_CHIP_COLOR, ORDER_TIMELINE_STAGES } from '@slices';
 
 import { ORDERS_PAGE_TEXT } from './OrdersPage.constants';
 import {
+    StyledDetailSection,
+    StyledDetailSplit,
     StyledOrderAccordion,
+    StyledOrderDesktopMeta,
+    StyledOrderDesktopVendor,
     StyledOrderDetails,
-    StyledOrderMetaGroup,
+    StyledOrderExtraRow,
+    StyledOrderFooterRow,
+    StyledOrderItemLabel,
+    StyledOrderItemRow,
+    StyledOrderItemsList,
+    StyledOrderMobileChipSlot,
+    StyledOrderMobileMeta,
+    StyledOrderMobileTopRow,
     StyledOrderPrimaryInfo,
     StyledOrdersHeader,
     StyledOrdersList,
     StyledOrdersRoot,
+    StyledOrderStepper,
     StyledOrderSummary,
     StyledOrderSummaryContent,
-    StyledOrderTitleRow,
+    StyledOrderTitleGroup,
     StyledOrderTotal,
-    StyledSummaryDetailRow,
-    StyledSummaryDetailStack,
+    StyledRestaurantLinkButton,
+    StyledStatusChip,
 } from './OrdersPage.styles';
 import type { OrdersPageProps } from './OrdersPage.types';
+import { DietaryEmblem } from '../DietaryEmblem';
 import { EmptyState } from '../EmptyState';
 
 /**
- * Shared Orders Portal view rendering a unified, expandable list of orders with ID, total, date, and status.
+ * Shared Orders Portal view rendering a unified, expandable list of orders with customer timeline tracking.
  */
 export const OrdersPage = ({
     orders,
@@ -33,21 +57,17 @@ export const OrdersPage = ({
     onToggleOrder,
     onBrowseRestaurants,
 }: OrdersPageProps) => {
-    const pageTitle = isOwner
-        ? ORDERS_PAGE_TEXT.TITLE_OWNER
-        : ORDERS_PAGE_TEXT.TITLE_CUSTOMER;
-    const pageSubtitle = isOwner
-        ? ORDERS_PAGE_TEXT.SUBTITLE_OWNER
-        : ORDERS_PAGE_TEXT.SUBTITLE_CUSTOMER;
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
     return (
         <StyledOrdersRoot>
             <StyledOrdersHeader>
                 <Typography variant="h2" component="h1">
-                    {pageTitle}
+                    {ORDERS_PAGE_TEXT.TITLE}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                    {pageSubtitle}
+                    {ORDERS_PAGE_TEXT.SUBTITLE}
                 </Typography>
             </StyledOrdersHeader>
 
@@ -75,6 +95,8 @@ export const OrdersPage = ({
                 <StyledOrdersList>
                     {orders.map((order) => {
                         const isExpanded = expandedOrderId === order.id;
+                        const statusTone =
+                            ORDER_STATUS_CHIP_COLOR[order.status];
 
                         return (
                             <StyledOrderAccordion
@@ -90,99 +112,240 @@ export const OrdersPage = ({
                                 >
                                     <StyledOrderSummaryContent>
                                         <StyledOrderPrimaryInfo>
-                                            <StyledOrderTitleRow>
-                                                <Typography
-                                                    variant="subtitle1"
-                                                    fontWeight={700}
-                                                >
-                                                    {`${ORDERS_PAGE_TEXT.ORDER_ID_PREFIX}${order.orderCode}`}
-                                                </Typography>
-                                                <Typography
-                                                    variant="body2"
-                                                    color="text.secondary"
-                                                >
-                                                    {order.primaryLabel}
-                                                </Typography>
-                                            </StyledOrderTitleRow>
+                                            <StyledOrderMobileTopRow>
+                                                <StyledOrderTitleGroup>
+                                                    <Typography
+                                                        variant="subtitle1"
+                                                        fontWeight={700}
+                                                    >
+                                                        {`${ORDERS_PAGE_TEXT.ORDER_ID_PREFIX}${order.orderCode}`}
+                                                    </Typography>
+                                                    <StyledOrderDesktopVendor
+                                                        variant="subtitle1"
+                                                        fontWeight={600}
+                                                    >
+                                                        {`• ${order.primaryLabel}`}
+                                                    </StyledOrderDesktopVendor>
+                                                </StyledOrderTitleGroup>
 
-                                            <Typography
+                                                <StyledOrderMobileChipSlot>
+                                                    <StyledStatusChip
+                                                        label={order.status}
+                                                        statusTone={statusTone}
+                                                        size="small"
+                                                    />
+                                                </StyledOrderMobileChipSlot>
+                                            </StyledOrderMobileTopRow>
+
+                                            <StyledOrderMobileMeta
                                                 variant="caption"
                                                 color="text.secondary"
                                             >
-                                                {`${order.formattedDate} · ${order.secondaryLabel}`}
-                                            </Typography>
+                                                {`${order.primaryLabel} • ${order.formattedShortDate} • ${order.formattedTotal}`}
+                                            </StyledOrderMobileMeta>
                                         </StyledOrderPrimaryInfo>
 
-                                        <StyledOrderMetaGroup>
+                                        <StyledOrderDesktopMeta>
+                                            <Typography
+                                                variant="body2"
+                                                color="text.secondary"
+                                            >
+                                                {order.formattedDate}
+                                            </Typography>
                                             <StyledOrderTotal variant="subtitle1">
-                                                {`${ORDERS_PAGE_TEXT.CURRENCY_SYMBOL}${order.totalAmount}`}
+                                                {order.formattedTotal}
                                             </StyledOrderTotal>
-                                            <Chip
+                                            <StyledStatusChip
                                                 label={order.status}
-                                                color={
-                                                    ORDER_STATUS_CHIP_COLOR[
-                                                        order.status
-                                                    ]
-                                                }
+                                                statusTone={statusTone}
                                                 size="small"
                                             />
-                                        </StyledOrderMetaGroup>
+                                        </StyledOrderDesktopMeta>
                                     </StyledOrderSummaryContent>
                                 </StyledOrderSummary>
 
                                 <StyledOrderDetails
                                     id={`order-panel-${order.id}`}
                                 >
-                                    <StyledSummaryDetailStack>
-                                        <StyledSummaryDetailRow>
-                                            <Typography
-                                                variant="body2"
-                                                color="text.secondary"
-                                            >
-                                                {`${ORDERS_PAGE_TEXT.SUMMARY_ITEMS_LABEL} (${ORDERS_PAGE_TEXT.ITEMS_COUNT_LABEL(order.itemsCount)})`}
-                                            </Typography>
-                                            <Typography
-                                                variant="body2"
-                                                fontWeight={500}
-                                            >
-                                                {order.itemsSummary}
-                                            </Typography>
-                                        </StyledSummaryDetailRow>
-
-                                        <StyledSummaryDetailRow>
-                                            <Typography
-                                                variant="body2"
-                                                color="text.secondary"
-                                            >
-                                                {
-                                                    ORDERS_PAGE_TEXT.SUMMARY_PAYMENT_LABEL
-                                                }
-                                            </Typography>
-                                            <Typography
-                                                variant="body2"
-                                                fontWeight={500}
-                                            >
-                                                {order.paymentMethod}
-                                            </Typography>
-                                        </StyledSummaryDetailRow>
-
-                                        <StyledSummaryDetailRow>
+                                    <StyledDetailSplit>
+                                        <StyledDetailSection>
                                             <Typography
                                                 variant="subtitle2"
                                                 fontWeight={700}
                                             >
                                                 {
-                                                    ORDERS_PAGE_TEXT.SUMMARY_TOTAL_LABEL
+                                                    ORDERS_PAGE_TEXT.SUMMARY_ITEMS_TITLE
                                                 }
                                             </Typography>
-                                            <Typography
-                                                variant="subtitle2"
-                                                fontWeight={700}
-                                            >
-                                                {`${ORDERS_PAGE_TEXT.CURRENCY_SYMBOL}${order.totalAmount}`}
-                                            </Typography>
-                                        </StyledSummaryDetailRow>
-                                    </StyledSummaryDetailStack>
+
+                                            <StyledOrderItemsList>
+                                                {order.items.map((item) => (
+                                                    <StyledOrderItemRow
+                                                        key={item.menuItemId}
+                                                    >
+                                                        <StyledOrderItemLabel>
+                                                            <DietaryEmblem
+                                                                dietaryType={
+                                                                    item.isVeg
+                                                                        ? 'veg'
+                                                                        : 'non-veg'
+                                                                }
+                                                            />
+                                                            <Typography
+                                                                variant="body2"
+                                                                noWrap
+                                                            >
+                                                                {ORDERS_PAGE_TEXT.ITEM_QUANTITY_NAME(
+                                                                    item.quantity,
+                                                                    item.name,
+                                                                )}
+                                                            </Typography>
+                                                        </StyledOrderItemLabel>
+
+                                                        <Typography
+                                                            variant="body2"
+                                                            color="text.secondary"
+                                                        >
+                                                            {`— ${item.formattedLineTotal}`}
+                                                        </Typography>
+                                                    </StyledOrderItemRow>
+                                                ))}
+
+                                                {order.bookingFee > 0 && (
+                                                    <StyledOrderExtraRow>
+                                                        <Typography
+                                                            variant="caption"
+                                                            color="text.secondary"
+                                                        >
+                                                            {
+                                                                ORDERS_PAGE_TEXT.BOOKING_FEE_LABEL
+                                                            }
+                                                        </Typography>
+                                                        <Typography
+                                                            variant="caption"
+                                                            color="text.secondary"
+                                                        >
+                                                            {
+                                                                order.formattedBookingFee
+                                                            }
+                                                        </Typography>
+                                                    </StyledOrderExtraRow>
+                                                )}
+
+                                                {order.discountAmount > 0 && (
+                                                    <StyledOrderExtraRow>
+                                                        <Typography
+                                                            variant="caption"
+                                                            color="success.main"
+                                                        >
+                                                            {ORDERS_PAGE_TEXT.DISCOUNT_LABEL(
+                                                                order.couponCode,
+                                                            )}
+                                                        </Typography>
+                                                        <Typography
+                                                            variant="caption"
+                                                            color="success.main"
+                                                        >
+                                                            {`-${order.formattedDiscount}`}
+                                                        </Typography>
+                                                    </StyledOrderExtraRow>
+                                                )}
+                                            </StyledOrderItemsList>
+
+                                            <Divider />
+
+                                            <StyledOrderFooterRow>
+                                                <Typography
+                                                    variant="subtitle2"
+                                                    fontWeight={700}
+                                                >
+                                                    {ORDERS_PAGE_TEXT.TOTAL_SUMMARY_LABEL(
+                                                        order.formattedTotal,
+                                                    )}
+                                                </Typography>
+
+                                                <Typography
+                                                    variant="caption"
+                                                    color="text.secondary"
+                                                >
+                                                    {`${ORDERS_PAGE_TEXT.PAYMENT_LABEL}: ${order.paymentMethod}`}
+                                                </Typography>
+                                            </StyledOrderFooterRow>
+
+                                            {!isOwner && (
+                                                <StyledRestaurantLinkButton
+                                                    component={NavLink}
+                                                    to={order.restaurantPath}
+                                                    size="small"
+                                                    variant="text"
+                                                >
+                                                    {
+                                                        ORDERS_PAGE_TEXT.VIEW_RESTAURANT_LABEL
+                                                    }
+                                                </StyledRestaurantLinkButton>
+                                            )}
+                                        </StyledDetailSection>
+
+                                        {!isOwner && (
+                                            <StyledDetailSection>
+                                                <Typography
+                                                    variant="subtitle2"
+                                                    fontWeight={700}
+                                                >
+                                                    {
+                                                        ORDERS_PAGE_TEXT.ORDER_PROGRESS_TITLE
+                                                    }
+                                                </Typography>
+
+                                                {order.status === 'Rejected' ? (
+                                                    <Alert
+                                                        severity="error"
+                                                        variant="outlined"
+                                                    >
+                                                        <AlertTitle>
+                                                            {
+                                                                ORDERS_PAGE_TEXT.REJECTED_TITLE
+                                                            }
+                                                        </AlertTitle>
+                                                        {
+                                                            ORDERS_PAGE_TEXT.REJECTED_DESCRIPTION
+                                                        }
+                                                    </Alert>
+                                                ) : (
+                                                    <StyledOrderStepper
+                                                        activeStep={
+                                                            order.status ===
+                                                            'Delivered'
+                                                                ? ORDER_TIMELINE_STAGES.length
+                                                                : ORDER_TIMELINE_STAGES.indexOf(
+                                                                      order.status,
+                                                                  )
+                                                        }
+                                                        orientation={
+                                                            isMobile
+                                                                ? 'vertical'
+                                                                : 'horizontal'
+                                                        }
+                                                        alternativeLabel={
+                                                            !isMobile
+                                                        }
+                                                    >
+                                                        {ORDER_TIMELINE_STAGES.map(
+                                                            (stage) => (
+                                                                <Step
+                                                                    key={stage}
+                                                                >
+                                                                    <StepLabel>
+                                                                        {stage}
+                                                                    </StepLabel>
+                                                                </Step>
+                                                            ),
+                                                        )}
+                                                    </StyledOrderStepper>
+                                                )}
+                                            </StyledDetailSection>
+                                        )}
+                                    </StyledDetailSplit>
                                 </StyledOrderDetails>
                             </StyledOrderAccordion>
                         );

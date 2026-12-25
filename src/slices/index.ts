@@ -36,7 +36,13 @@ export {
     removeFromCart,
 } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';
-export type { Order, OrderItem, OrdersSliceState, OrderStatus } from './orders';
+export type {
+    Order,
+    OrderItem,
+    OrdersSliceState,
+    OrderStatus,
+    OrderStatusTone,
+} from './orders';
 export {
     createOrder,
     ORDER_STATUS_CHIP_COLOR,

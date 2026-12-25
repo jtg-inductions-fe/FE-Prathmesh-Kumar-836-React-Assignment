@@ -6,19 +6,33 @@ import { type OrdersListItem, OrdersPage } from '@components';
 import { ROUTES } from '@constants';
 import { useAppSelector } from '@hooks';
 
-const ORDER_DATE_FORMATTER = new Intl.DateTimeFormat('en-IN', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
+const ORDER_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
 });
 
-const formatOrderDate = (isoString: string): string => {
+const ORDER_SHORT_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: '2-digit',
+});
+
+const CURRENCY_NUMBER_FORMATTER = new Intl.NumberFormat('en-IN');
+
+const formatCurrency = (amount: number): string =>
+    `₹${CURRENCY_NUMBER_FORMATTER.format(amount)}`;
+
+const formatOrderDate = (
+    isoString: string,
+    formatter: Intl.DateTimeFormat,
+): string => {
     const parsed = new Date(isoString);
 
     if (Number.isNaN(parsed.getTime())) {
         return isoString;
     }
 
-    return ORDER_DATE_FORMATTER.format(parsed);
+    return formatter.format(parsed);
 };
 
 /**
@@ -74,21 +88,43 @@ export const OrdersPageContainer = () => {
                     0,
                 );
                 const itemsSummary = order.items
-                    .map((item) => `${item.name} × ${item.quantity}`)
+                    .map((item) => `${item.quantity}x ${item.name}`)
                     .join(', ');
 
                 return {
                     id: order.id,
-                    orderCode: order.id.slice(0, 8).toUpperCase(),
-                    primaryLabel: order.restaurantName,
-                    secondaryLabel: isOwner
+                    orderCode: `ORD-${order.id.slice(0, 4).toUpperCase()}`,
+                    restaurantId: order.restaurantId,
+                    restaurantPath: ROUTES.RESTAURANT_DETAILS(
+                        order.restaurantId,
+                    ),
+                    primaryLabel: isOwner
                         ? `Customer: ${order.customerName}`
-                        : `${itemsCount} ${itemsCount === 1 ? 'item' : 'items'}`,
-                    totalAmount: order.totalAmount,
-                    formattedDate: formatOrderDate(order.createdAt),
+                        : order.restaurantName,
+                    formattedTotal: formatCurrency(order.totalAmount),
+                    formattedSubtotal: formatCurrency(order.subtotal),
+                    formattedBookingFee: formatCurrency(order.bookingFee),
+                    formattedDiscount: formatCurrency(order.discountAmount),
+                    bookingFee: order.bookingFee,
+                    discountAmount: order.discountAmount,
+                    couponCode: order.couponCode,
+                    formattedDate: formatOrderDate(
+                        order.createdAt,
+                        ORDER_DATE_FORMATTER,
+                    ),
+                    formattedShortDate: formatOrderDate(
+                        order.createdAt,
+                        ORDER_SHORT_DATE_FORMATTER,
+                    ),
                     status: order.status,
                     itemsCount,
                     itemsSummary,
+                    items: order.items.map((item) => ({
+                        ...item,
+                        formattedLineTotal: formatCurrency(
+                            Number((item.price * item.quantity).toFixed(2)),
+                        ),
+                    })),
                     paymentMethod: order.paymentMethod,
                 };
             }),

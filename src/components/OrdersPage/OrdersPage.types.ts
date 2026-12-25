@@ -1,15 +1,28 @@
-import type { OrderStatus } from '@slices';
+import type { OrderItem, OrderStatus } from '@slices';
+
+export type OrderDetailItem = OrderItem & {
+    formattedLineTotal: string;
+};
 
 export type OrdersListItem = {
     id: string;
     orderCode: string;
+    restaurantId: string;
+    restaurantPath: string;
     primaryLabel: string;
-    secondaryLabel: string;
-    totalAmount: number;
+    formattedTotal: string;
+    formattedSubtotal: string;
+    formattedBookingFee: string;
+    formattedDiscount: string;
+    bookingFee: number;
+    discountAmount: number;
+    couponCode: string | null;
     formattedDate: string;
+    formattedShortDate: string;
     status: OrderStatus;
     itemsCount: number;
     itemsSummary: string;
+    items: OrderDetailItem[];
     paymentMethod: string;
 };
 
