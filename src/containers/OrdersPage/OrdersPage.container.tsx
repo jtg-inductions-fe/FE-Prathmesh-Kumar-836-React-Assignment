@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router';
 
 import { type OrdersListItem, OrdersPage } from '@components';
 import { ROUTES } from '@constants';
-import { useAppSelector } from '@hooks';
+import { useAppDispatch, useAppSelector } from '@hooks';
+import { type OrderStatus, showNotification, updateOrderStatus } from '@slices';
 
 const ORDER_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
     month: 'short',
@@ -40,6 +41,7 @@ const formatOrderDate = (
  */
 export const OrdersPageContainer = () => {
     const navigate = useNavigate();
+    const dispatch = useAppDispatch();
     const currentUser = useAppSelector((state) => state.auth.currentUser);
     const restaurants = useAppSelector(
         (state) => state.restaurants.restaurants,
@@ -135,6 +137,29 @@ export const OrdersPageContainer = () => {
         setExpandedOrderId((current) => (current === orderId ? null : orderId));
     };
 
+    const handleUpdateOrderStatus = (
+        orderId: string,
+        nextStatus: OrderStatus,
+    ) => {
+        if (!isOwner) {
+            return;
+        }
+
+        const targetOrder = visibleOrders.find((order) => order.id === orderId);
+
+        if (!targetOrder) {
+            return;
+        }
+
+        dispatch(updateOrderStatus({ orderId, status: nextStatus }));
+        dispatch(
+            showNotification({
+                message: `Order #ORD-${orderId.slice(0, 4).toUpperCase()} updated to ${nextStatus}.`,
+                severity: nextStatus === 'Rejected' ? 'warning' : 'success',
+            }),
+        );
+    };
+
     const handleBrowseRestaurants = () => {
         void navigate(ROUTES.RESTAURANTS);
     };
@@ -145,6 +170,7 @@ export const OrdersPageContainer = () => {
             expandedOrderId={expandedOrderId}
             isOwner={isOwner}
             onToggleOrder={handleToggleOrder}
+            onUpdateOrderStatus={isOwner ? handleUpdateOrderStatus : undefined}
             onBrowseRestaurants={!isOwner ? handleBrowseRestaurants : undefined}
         />
     );

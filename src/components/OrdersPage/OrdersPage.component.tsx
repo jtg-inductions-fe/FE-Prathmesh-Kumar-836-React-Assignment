@@ -5,6 +5,7 @@ import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import {
     Alert,
     AlertTitle,
+    Button,
     Divider,
     Step,
     StepLabel,
@@ -13,10 +14,15 @@ import {
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 
-import { ORDER_STATUS_CHIP_COLOR, ORDER_TIMELINE_STAGES } from '@slices';
+import {
+    ORDER_STATUS_CHIP_COLOR,
+    ORDER_TIMELINE_STAGES,
+    type OrderStatus,
+} from '@slices';
 
 import { ORDERS_PAGE_TEXT } from './OrdersPage.constants';
 import {
+    StyledActionHintGroup,
     StyledDetailSection,
     StyledDetailSplit,
     StyledOrderAccordion,
@@ -40,10 +46,12 @@ import {
     StyledOrderSummaryContent,
     StyledOrderTitleGroup,
     StyledOrderTotal,
+    StyledOwnerActionsRow,
+    StyledOwnerDetailStack,
     StyledRestaurantLinkButton,
     StyledStatusChip,
 } from './OrdersPage.styles';
-import type { OrdersPageProps } from './OrdersPage.types';
+import type { OrdersListItem, OrdersPageProps } from './OrdersPage.types';
 import { DietaryEmblem } from '../DietaryEmblem';
 import { EmptyState } from '../EmptyState';
 
@@ -55,10 +63,131 @@ export const OrdersPage = ({
     expandedOrderId,
     isOwner,
     onToggleOrder,
+    onUpdateOrderStatus,
     onBrowseRestaurants,
 }: OrdersPageProps) => {
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+    const renderOwnerActions = (orderId: string, status: OrderStatus) => {
+        if (!onUpdateOrderStatus) {
+            return null;
+        }
+
+        if (status === 'Pending') {
+            return (
+                <StyledOwnerActionsRow>
+                    <Button
+                        variant="contained"
+                        color="success"
+                        onClick={() => onUpdateOrderStatus(orderId, 'Accepted')}
+                    >
+                        {ORDERS_PAGE_TEXT.OWNER_ACTIONS.ACCEPT}
+                    </Button>
+                    <Button
+                        variant="outlined"
+                        color="error"
+                        onClick={() => onUpdateOrderStatus(orderId, 'Rejected')}
+                    >
+                        {ORDERS_PAGE_TEXT.OWNER_ACTIONS.REJECT}
+                    </Button>
+                    <StyledActionHintGroup>
+                        <Button variant="outlined" disabled>
+                            {
+                                ORDERS_PAGE_TEXT.OWNER_ACTIONS
+                                    .MARK_OUT_FOR_DELIVERY
+                            }
+                        </Button>
+                        <Typography variant="caption" color="text.secondary">
+                            {
+                                ORDERS_PAGE_TEXT.OWNER_ACTIONS
+                                    .AVAILABLE_AFTER_ACCEPTING
+                            }
+                        </Typography>
+                    </StyledActionHintGroup>
+                </StyledOwnerActionsRow>
+            );
+        }
+
+        if (status === 'Accepted') {
+            return (
+                <StyledOwnerActionsRow>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        onClick={() =>
+                            onUpdateOrderStatus(orderId, 'Preparing')
+                        }
+                    >
+                        {ORDERS_PAGE_TEXT.OWNER_ACTIONS.START_PREPARING}
+                    </Button>
+                    <StyledActionHintGroup>
+                        <Button variant="outlined" disabled>
+                            {
+                                ORDERS_PAGE_TEXT.OWNER_ACTIONS
+                                    .MARK_OUT_FOR_DELIVERY
+                            }
+                        </Button>
+                        <Typography variant="caption" color="text.secondary">
+                            {
+                                ORDERS_PAGE_TEXT.OWNER_ACTIONS
+                                    .AVAILABLE_WHILE_PREPARING
+                            }
+                        </Typography>
+                    </StyledActionHintGroup>
+                </StyledOwnerActionsRow>
+            );
+        }
+
+        if (status === 'Preparing') {
+            return (
+                <StyledOwnerActionsRow>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        onClick={() =>
+                            onUpdateOrderStatus(orderId, 'Out for Delivery')
+                        }
+                    >
+                        {ORDERS_PAGE_TEXT.OWNER_ACTIONS.MARK_OUT_FOR_DELIVERY}
+                    </Button>
+                </StyledOwnerActionsRow>
+            );
+        }
+
+        if (status === 'Out for Delivery') {
+            return (
+                <StyledOwnerActionsRow>
+                    <Button
+                        variant="contained"
+                        color="success"
+                        onClick={() =>
+                            onUpdateOrderStatus(orderId, 'Delivered')
+                        }
+                    >
+                        {ORDERS_PAGE_TEXT.OWNER_ACTIONS.MARK_DELIVERED}
+                    </Button>
+                </StyledOwnerActionsRow>
+            );
+        }
+
+        return (
+            <Typography variant="caption" color="text.secondary">
+                {status === 'Delivered'
+                    ? ORDERS_PAGE_TEXT.OWNER_ACTIONS.COMPLETED_NOTE
+                    : ORDERS_PAGE_TEXT.OWNER_ACTIONS.REJECTED_NOTE}
+            </Typography>
+        );
+    };
+
+    const renderOwnerDetails = (order: OrdersListItem) => (
+        <StyledOwnerDetailStack>
+            <Typography variant="body2" color="text.secondary">
+                {`${order.itemsSummary} • ${order.paymentMethod} • ${ORDERS_PAGE_TEXT.TOTAL_SUMMARY_LABEL(order.formattedTotal)}`}
+            </Typography>
+            {renderOwnerActions(order.id, order.status)}
+        </StyledOwnerDetailStack>
+    );
 
     return (
         <StyledOrdersRoot>
@@ -167,112 +296,117 @@ export const OrdersPage = ({
                                 <StyledOrderDetails
                                     id={`order-panel-${order.id}`}
                                 >
-                                    <StyledDetailSplit>
-                                        <StyledDetailSection>
-                                            <Typography
-                                                variant="subtitle2"
-                                                fontWeight={700}
-                                            >
-                                                {
-                                                    ORDERS_PAGE_TEXT.SUMMARY_ITEMS_TITLE
-                                                }
-                                            </Typography>
-
-                                            <StyledOrderItemsList>
-                                                {order.items.map((item) => (
-                                                    <StyledOrderItemRow
-                                                        key={item.menuItemId}
-                                                    >
-                                                        <StyledOrderItemLabel>
-                                                            <DietaryEmblem
-                                                                dietaryType={
-                                                                    item.isVeg
-                                                                        ? 'veg'
-                                                                        : 'non-veg'
-                                                                }
-                                                            />
-                                                            <Typography
-                                                                variant="body2"
-                                                                noWrap
-                                                            >
-                                                                {ORDERS_PAGE_TEXT.ITEM_QUANTITY_NAME(
-                                                                    item.quantity,
-                                                                    item.name,
-                                                                )}
-                                                            </Typography>
-                                                        </StyledOrderItemLabel>
-
-                                                        <Typography
-                                                            variant="body2"
-                                                            color="text.secondary"
-                                                        >
-                                                            {`— ${item.formattedLineTotal}`}
-                                                        </Typography>
-                                                    </StyledOrderItemRow>
-                                                ))}
-
-                                                {order.bookingFee > 0 && (
-                                                    <StyledOrderExtraRow>
-                                                        <Typography
-                                                            variant="caption"
-                                                            color="text.secondary"
-                                                        >
-                                                            {
-                                                                ORDERS_PAGE_TEXT.BOOKING_FEE_LABEL
-                                                            }
-                                                        </Typography>
-                                                        <Typography
-                                                            variant="caption"
-                                                            color="text.secondary"
-                                                        >
-                                                            {
-                                                                order.formattedBookingFee
-                                                            }
-                                                        </Typography>
-                                                    </StyledOrderExtraRow>
-                                                )}
-
-                                                {order.discountAmount > 0 && (
-                                                    <StyledOrderExtraRow>
-                                                        <Typography
-                                                            variant="caption"
-                                                            color="success.main"
-                                                        >
-                                                            {ORDERS_PAGE_TEXT.DISCOUNT_LABEL(
-                                                                order.couponCode,
-                                                            )}
-                                                        </Typography>
-                                                        <Typography
-                                                            variant="caption"
-                                                            color="success.main"
-                                                        >
-                                                            {`-${order.formattedDiscount}`}
-                                                        </Typography>
-                                                    </StyledOrderExtraRow>
-                                                )}
-                                            </StyledOrderItemsList>
-
-                                            <Divider />
-
-                                            <StyledOrderFooterRow>
+                                    {isOwner ? (
+                                        renderOwnerDetails(order)
+                                    ) : (
+                                        <StyledDetailSplit>
+                                            <StyledDetailSection>
                                                 <Typography
                                                     variant="subtitle2"
                                                     fontWeight={700}
                                                 >
-                                                    {ORDERS_PAGE_TEXT.TOTAL_SUMMARY_LABEL(
-                                                        order.formattedTotal,
+                                                    {
+                                                        ORDERS_PAGE_TEXT.SUMMARY_ITEMS_TITLE
+                                                    }
+                                                </Typography>
+
+                                                <StyledOrderItemsList>
+                                                    {order.items.map((item) => (
+                                                        <StyledOrderItemRow
+                                                            key={
+                                                                item.menuItemId
+                                                            }
+                                                        >
+                                                            <StyledOrderItemLabel>
+                                                                <DietaryEmblem
+                                                                    dietaryType={
+                                                                        item.isVeg
+                                                                            ? 'veg'
+                                                                            : 'non-veg'
+                                                                    }
+                                                                />
+                                                                <Typography
+                                                                    variant="body2"
+                                                                    noWrap
+                                                                >
+                                                                    {ORDERS_PAGE_TEXT.ITEM_QUANTITY_NAME(
+                                                                        item.quantity,
+                                                                        item.name,
+                                                                    )}
+                                                                </Typography>
+                                                            </StyledOrderItemLabel>
+
+                                                            <Typography
+                                                                variant="body2"
+                                                                color="text.secondary"
+                                                            >
+                                                                {`— ${item.formattedLineTotal}`}
+                                                            </Typography>
+                                                        </StyledOrderItemRow>
+                                                    ))}
+
+                                                    {order.bookingFee > 0 && (
+                                                        <StyledOrderExtraRow>
+                                                            <Typography
+                                                                variant="caption"
+                                                                color="text.secondary"
+                                                            >
+                                                                {
+                                                                    ORDERS_PAGE_TEXT.BOOKING_FEE_LABEL
+                                                                }
+                                                            </Typography>
+                                                            <Typography
+                                                                variant="caption"
+                                                                color="text.secondary"
+                                                            >
+                                                                {
+                                                                    order.formattedBookingFee
+                                                                }
+                                                            </Typography>
+                                                        </StyledOrderExtraRow>
                                                     )}
-                                                </Typography>
 
-                                                <Typography
-                                                    variant="caption"
-                                                    color="text.secondary"
-                                                >
-                                                    {`${ORDERS_PAGE_TEXT.PAYMENT_LABEL}: ${order.paymentMethod}`}
-                                                </Typography>
-                                            </StyledOrderFooterRow>
+                                                    {order.discountAmount >
+                                                        0 && (
+                                                        <StyledOrderExtraRow>
+                                                            <Typography
+                                                                variant="caption"
+                                                                color="success.main"
+                                                            >
+                                                                {ORDERS_PAGE_TEXT.DISCOUNT_LABEL(
+                                                                    order.couponCode,
+                                                                )}
+                                                            </Typography>
+                                                            <Typography
+                                                                variant="caption"
+                                                                color="success.main"
+                                                            >
+                                                                {`-${order.formattedDiscount}`}
+                                                            </Typography>
+                                                        </StyledOrderExtraRow>
+                                                    )}
+                                                </StyledOrderItemsList>
 
-                                            {!isOwner && (
+                                                <Divider />
+
+                                                <StyledOrderFooterRow>
+                                                    <Typography
+                                                        variant="subtitle2"
+                                                        fontWeight={700}
+                                                    >
+                                                        {ORDERS_PAGE_TEXT.TOTAL_SUMMARY_LABEL(
+                                                            order.formattedTotal,
+                                                        )}
+                                                    </Typography>
+
+                                                    <Typography
+                                                        variant="caption"
+                                                        color="text.secondary"
+                                                    >
+                                                        {`${ORDERS_PAGE_TEXT.PAYMENT_LABEL}: ${order.paymentMethod}`}
+                                                    </Typography>
+                                                </StyledOrderFooterRow>
+
                                                 <StyledRestaurantLinkButton
                                                     component={NavLink}
                                                     to={order.restaurantPath}
@@ -283,10 +417,8 @@ export const OrdersPage = ({
                                                         ORDERS_PAGE_TEXT.VIEW_RESTAURANT_LABEL
                                                     }
                                                 </StyledRestaurantLinkButton>
-                                            )}
-                                        </StyledDetailSection>
+                                            </StyledDetailSection>
 
-                                        {!isOwner && (
                                             <StyledDetailSection>
                                                 <Typography
                                                     variant="subtitle2"
@@ -344,8 +476,8 @@ export const OrdersPage = ({
                                                     </StyledOrderStepper>
                                                 )}
                                             </StyledDetailSection>
-                                        )}
-                                    </StyledDetailSplit>
+                                        </StyledDetailSplit>
+                                    )}
                                 </StyledOrderDetails>
                             </StyledOrderAccordion>
                         );

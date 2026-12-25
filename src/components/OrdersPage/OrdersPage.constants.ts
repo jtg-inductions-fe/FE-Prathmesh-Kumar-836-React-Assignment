@@ -22,4 +22,15 @@ export const ORDERS_PAGE_TEXT = {
     EMPTY_OWNER_TITLE: 'No incoming orders yet',
     EMPTY_OWNER_DESCRIPTION:
         'Customer orders for your restaurants will appear here once placed.',
+    OWNER_ACTIONS: {
+        ACCEPT: 'Accept Order',
+        REJECT: 'Reject Order',
+        START_PREPARING: 'Start Preparing',
+        MARK_OUT_FOR_DELIVERY: 'Mark Out for Delivery',
+        MARK_DELIVERED: 'Mark Delivered',
+        AVAILABLE_AFTER_ACCEPTING: 'Available after accepting',
+        AVAILABLE_WHILE_PREPARING: 'Available while preparing',
+        COMPLETED_NOTE: 'Order delivered — no further actions.',
+        REJECTED_NOTE: 'Order rejected — no further actions.',
+    },
 } as const;
