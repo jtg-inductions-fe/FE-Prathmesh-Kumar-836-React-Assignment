@@ -21,3 +21,15 @@ export const ORDER_STATUS_CHIP_COLOR: Record<OrderStatus, OrderStatusTone> = {
     Delivered: 'success',
     Rejected: 'error',
 };
+
+export const ORDER_STATUS_TRANSITIONS: Record<
+    OrderStatus,
+    readonly OrderStatus[]
+> = {
+    Pending: ['Accepted', 'Rejected'],
+    Accepted: ['Preparing'],
+    Preparing: ['Out for Delivery'],
+    'Out for Delivery': ['Delivered'],
+    Delivered: [],
+    Rejected: [],
+};

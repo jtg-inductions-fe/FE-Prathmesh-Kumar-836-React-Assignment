@@ -42,11 +42,14 @@ export type {
     OrdersSliceState,
     OrderStatus,
     OrderStatusTone,
+    UpdateOrderStatusPayload,
 } from './orders';
 export {
     createOrder,
     ORDER_STATUS_CHIP_COLOR,
+    ORDER_STATUS_TRANSITIONS,
     ORDER_TIMELINE_STAGES,
+    updateOrderStatus,
 } from './orders';
 export type {
     DailyStoreHours,
