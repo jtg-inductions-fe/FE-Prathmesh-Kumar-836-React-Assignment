@@ -37,7 +37,11 @@ export {
 } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';
 export type { Order, OrderItem, OrdersSliceState, OrderStatus } from './orders';
-export { createOrder } from './orders';
+export {
+    createOrder,
+    ORDER_STATUS_CHIP_COLOR,
+    ORDER_TIMELINE_STAGES,
+} from './orders';
 export type {
     DailyStoreHours,
     DayOfWeek,

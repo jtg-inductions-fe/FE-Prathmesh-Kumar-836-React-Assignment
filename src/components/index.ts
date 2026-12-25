@@ -23,6 +23,8 @@ export type {
     MenuItemFormMode,
 } from './MenuItemFormDialog';
 export { MenuItemFormDialog } from './MenuItemFormDialog';
+export type { OrdersListItem, OrdersPageProps } from './OrdersPage';
+export { OrdersPage } from './OrdersPage';
 export type { RestaurantBannerProps } from './RestaurantBanner';
 export { RestaurantBanner } from './RestaurantBanner';
 export type {

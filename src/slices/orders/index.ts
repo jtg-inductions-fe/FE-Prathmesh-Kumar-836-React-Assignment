@@ -1,3 +1,7 @@
+export {
+    ORDER_STATUS_CHIP_COLOR,
+    ORDER_TIMELINE_STAGES,
+} from './orders.constants';
 export { createOrder, ordersReducer } from './orders.slice';
 export type {
     Order,
