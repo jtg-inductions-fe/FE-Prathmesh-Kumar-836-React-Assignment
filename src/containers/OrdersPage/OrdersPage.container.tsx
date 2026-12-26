@@ -5,7 +5,12 @@ import { useNavigate } from 'react-router';
 import { type OrdersListItem, OrdersPage } from '@components';
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
-import { type OrderStatus, showNotification, updateOrderStatus } from '@slices';
+import {
+    canTransitionOrderStatus,
+    type OrderStatus,
+    showNotification,
+    updateOrderStatus,
+} from '@slices';
 
 const ORDER_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
     month: 'short',
@@ -149,6 +154,10 @@ export const OrdersPageContainer = () => {
         const targetOrder = visibleOrders.find((order) => order.id === orderId);
 
         if (!targetOrder) {
+            return;
+        }
+
+        if (!canTransitionOrderStatus(targetOrder.status, nextStatus)) {
             return;
         }
 

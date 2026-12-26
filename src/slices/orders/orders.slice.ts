@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import { ORDER_STATUS_TRANSITIONS } from './orders.constants';
+import { canTransitionOrderStatus } from './orders.helpers';
 import type {
     Order,
     OrdersSliceState,
@@ -16,6 +16,10 @@ const ordersSlice = createSlice({
     initialState,
     reducers: {
         createOrder: (state, action: PayloadAction<Order>) => {
+            if (state.orders.some((order) => order.id === action.payload.id)) {
+                return;
+            }
+
             state.orders.unshift(action.payload);
         },
         updateOrderStatus: (
@@ -25,11 +29,7 @@ const ordersSlice = createSlice({
             const { orderId, status } = action.payload;
             const target = state.orders.find((order) => order.id === orderId);
 
-            if (!target) {
-                return;
-            }
-
-            if (!ORDER_STATUS_TRANSITIONS[target.status].includes(status)) {
+            if (!target || !canTransitionOrderStatus(target.status, status)) {
                 return;
             }
 

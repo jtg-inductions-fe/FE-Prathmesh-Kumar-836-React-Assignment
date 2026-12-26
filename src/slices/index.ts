@@ -45,7 +45,9 @@ export type {
     UpdateOrderStatusPayload,
 } from './orders';
 export {
+    canTransitionOrderStatus,
     createOrder,
+    isTerminalOrderStatus,
     ORDER_STATUS_CHIP_COLOR,
     ORDER_STATUS_TRANSITIONS,
     ORDER_TIMELINE_STAGES,

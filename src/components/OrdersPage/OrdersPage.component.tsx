@@ -15,6 +15,8 @@ import {
 import { useTheme } from '@mui/material/styles';
 
 import {
+    canTransitionOrderStatus,
+    isTerminalOrderStatus,
     ORDER_STATUS_CHIP_COLOR,
     ORDER_TIMELINE_STAGES,
     type OrderStatus,
@@ -74,12 +76,23 @@ export const OrdersPage = ({
             return null;
         }
 
+        if (isTerminalOrderStatus(status)) {
+            return (
+                <Typography variant="caption" color="text.secondary">
+                    {status === 'Delivered'
+                        ? ORDERS_PAGE_TEXT.OWNER_ACTIONS.COMPLETED_NOTE
+                        : ORDERS_PAGE_TEXT.OWNER_ACTIONS.REJECTED_NOTE}
+                </Typography>
+            );
+        }
+
         if (status === 'Pending') {
             return (
                 <StyledOwnerActionsRow>
                     <Button
                         variant="contained"
                         color="success"
+                        disabled={!canTransitionOrderStatus(status, 'Accepted')}
                         onClick={() => onUpdateOrderStatus(orderId, 'Accepted')}
                     >
                         {ORDERS_PAGE_TEXT.OWNER_ACTIONS.ACCEPT}
@@ -87,6 +100,7 @@ export const OrdersPage = ({
                     <Button
                         variant="outlined"
                         color="error"
+                        disabled={!canTransitionOrderStatus(status, 'Rejected')}
                         onClick={() => onUpdateOrderStatus(orderId, 'Rejected')}
                     >
                         {ORDERS_PAGE_TEXT.OWNER_ACTIONS.REJECT}
@@ -115,6 +129,9 @@ export const OrdersPage = ({
                     <Button
                         variant="contained"
                         color="primary"
+                        disabled={
+                            !canTransitionOrderStatus(status, 'Preparing')
+                        }
                         onClick={() =>
                             onUpdateOrderStatus(orderId, 'Preparing')
                         }
@@ -145,6 +162,12 @@ export const OrdersPage = ({
                     <Button
                         variant="contained"
                         color="primary"
+                        disabled={
+                            !canTransitionOrderStatus(
+                                status,
+                                'Out for Delivery',
+                            )
+                        }
                         onClick={() =>
                             onUpdateOrderStatus(orderId, 'Out for Delivery')
                         }
@@ -155,28 +178,17 @@ export const OrdersPage = ({
             );
         }
 
-        if (status === 'Out for Delivery') {
-            return (
-                <StyledOwnerActionsRow>
-                    <Button
-                        variant="contained"
-                        color="success"
-                        onClick={() =>
-                            onUpdateOrderStatus(orderId, 'Delivered')
-                        }
-                    >
-                        {ORDERS_PAGE_TEXT.OWNER_ACTIONS.MARK_DELIVERED}
-                    </Button>
-                </StyledOwnerActionsRow>
-            );
-        }
-
         return (
-            <Typography variant="caption" color="text.secondary">
-                {status === 'Delivered'
-                    ? ORDERS_PAGE_TEXT.OWNER_ACTIONS.COMPLETED_NOTE
-                    : ORDERS_PAGE_TEXT.OWNER_ACTIONS.REJECTED_NOTE}
-            </Typography>
+            <StyledOwnerActionsRow>
+                <Button
+                    variant="contained"
+                    color="success"
+                    disabled={!canTransitionOrderStatus(status, 'Delivered')}
+                    onClick={() => onUpdateOrderStatus(orderId, 'Delivered')}
+                >
+                    {ORDERS_PAGE_TEXT.OWNER_ACTIONS.MARK_DELIVERED}
+                </Button>
+            </StyledOwnerActionsRow>
         );
     };
 
