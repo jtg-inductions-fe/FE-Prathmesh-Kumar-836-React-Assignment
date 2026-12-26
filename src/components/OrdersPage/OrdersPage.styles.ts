@@ -42,9 +42,12 @@ export const StyledOrdersHeader = styled(Stack)(({ theme }) => {
 });
 
 export const StyledOrdersList = styled(Stack)(({ theme }) => {
-    const { spacing } = theme;
+    const { spacing, breakpoints } = theme;
     return {
         gap: spacing(2),
+        [breakpoints.up('sm')]: {
+            gap: spacing(2.5),
+        },
     };
 });
 
@@ -141,6 +144,29 @@ export const StyledOrderMobileMeta = styled(Typography)(({ theme }) => {
     };
 });
 
+export const StyledOrderTabletDate = styled(Typography)(({ theme }) => {
+    const { breakpoints } = theme;
+    return {
+        display: 'none',
+        [breakpoints.up('sm')]: {
+            display: 'block',
+        },
+        [breakpoints.up('md')]: {
+            display: 'none',
+        },
+    };
+});
+
+export const StyledOrderDesktopDate = styled(Typography)(({ theme }) => {
+    const { breakpoints } = theme;
+    return {
+        display: 'none',
+        [breakpoints.up('md')]: {
+            display: 'inline',
+        },
+    };
+});
+
 export const StyledOrderDesktopMeta = styled(Stack)(({ theme }) => {
     const { spacing, breakpoints, mixins } = theme;
     return {
@@ -203,9 +229,12 @@ export const StyledDetailSplit = styled(Stack)(({ theme }) => {
         gridTemplateColumns: '1fr',
         gap: spacing(2.5),
         [breakpoints.up('md')]: {
-            gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.25fr)',
+            gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)',
             gap: spacing(4),
             alignItems: 'start',
+        },
+        [breakpoints.up('lg')]: {
+            gap: spacing(5),
         },
     };
 });
@@ -304,11 +333,13 @@ export const StyledActionHintGroup = styled(Stack)(({ theme }) => {
 });
 
 export const StyledOrderStepper = styled(Stepper)(({ theme }) => {
-    const { palette, spacing, typography } = theme;
+    const { breakpoints, palette, spacing, typography } = theme;
     return {
         paddingTop: spacing(0.5),
-        [`& .${stepClasses.root}`]: {
-            paddingInline: spacing(0.5),
+        [breakpoints.up('sm')]: {
+            [`& .${stepClasses.root}`]: {
+                paddingInline: spacing(0.5),
+            },
         },
         [`& .${stepConnectorClasses.line}`]: {
             borderColor: palette.divider,
@@ -343,6 +374,8 @@ export const StyledOrderStepper = styled(Stepper)(({ theme }) => {
             fontSize: typography.pxToRem(12),
             lineHeight: 1.25,
             color: palette.text.secondary,
+        },
+        [`& .${stepLabelClasses.label}.${stepLabelClasses.alternativeLabel}`]: {
             marginTop: spacing(0.75),
         },
         [`& .${stepLabelClasses.label}.${stepLabelClasses.completed}`]: {

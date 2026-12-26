@@ -28,6 +28,7 @@ import {
     StyledDetailSection,
     StyledDetailSplit,
     StyledOrderAccordion,
+    StyledOrderDesktopDate,
     StyledOrderDesktopMeta,
     StyledOrderDesktopVendor,
     StyledOrderDetails,
@@ -46,6 +47,7 @@ import {
     StyledOrderStepper,
     StyledOrderSummary,
     StyledOrderSummaryContent,
+    StyledOrderTabletDate,
     StyledOrderTitleGroup,
     StyledOrderTotal,
     StyledOwnerActionsRow,
@@ -349,15 +351,22 @@ export const OrdersPage = ({
                                             >
                                                 {`${order.primaryLabel} • ${order.formattedShortDate} • ${order.formattedTotal}`}
                                             </StyledOrderMobileMeta>
+
+                                            <StyledOrderTabletDate
+                                                variant="caption"
+                                                color="text.secondary"
+                                            >
+                                                {order.formattedDate}
+                                            </StyledOrderTabletDate>
                                         </StyledOrderPrimaryInfo>
 
                                         <StyledOrderDesktopMeta>
-                                            <Typography
+                                            <StyledOrderDesktopDate
                                                 variant="body2"
                                                 color="text.secondary"
                                             >
                                                 {order.formattedDate}
-                                            </Typography>
+                                            </StyledOrderDesktopDate>
                                             <StyledOrderTotal variant="subtitle1">
                                                 {order.formattedTotal}
                                             </StyledOrderTotal>
