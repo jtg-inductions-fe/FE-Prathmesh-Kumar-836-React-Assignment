@@ -12,9 +12,10 @@ export const ORDERS_PAGE_TEXT = {
         code ? `Discount (${code})` : 'Discount',
     PAYMENT_LABEL: 'Payment',
     VIEW_RESTAURANT_LABEL: 'View Restaurant',
+    REJECTED_STAGE_LABEL: 'Rejected',
+    PENDING_STAGE_LABEL: 'Pending',
     REJECTED_TITLE: 'Order Rejected',
-    REJECTED_DESCRIPTION:
-        'Pending → Rejected. This order was declined by the restaurant.',
+    REJECTED_DESCRIPTION: 'This order was declined by the restaurant.',
     EMPTY_CUSTOMER_TITLE: 'No orders yet',
     EMPTY_CUSTOMER_DESCRIPTION:
         'Place your first order from a restaurant to track it here.',

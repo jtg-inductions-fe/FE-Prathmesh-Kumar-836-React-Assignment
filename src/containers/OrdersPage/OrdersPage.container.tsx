@@ -97,6 +97,7 @@ export const OrdersPageContainer = () => {
                     id: order.id,
                     orderCode: `ORD-${order.id.slice(0, 4).toUpperCase()}`,
                     restaurantId: order.restaurantId,
+                    restaurantName: order.restaurantName,
                     restaurantPath: ROUTES.RESTAURANT_DETAILS(
                         order.restaurantId,
                     ),

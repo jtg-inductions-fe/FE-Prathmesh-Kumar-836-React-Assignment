@@ -5,6 +5,7 @@ import {
     Button,
     Chip,
     Stack,
+    stepClasses,
     stepConnectorClasses,
     stepIconClasses,
     stepLabelClasses,
@@ -306,6 +307,9 @@ export const StyledOrderStepper = styled(Stepper)(({ theme }) => {
     const { palette, spacing, typography } = theme;
     return {
         paddingTop: spacing(0.5),
+        [`& .${stepClasses.root}`]: {
+            paddingInline: spacing(0.5),
+        },
         [`& .${stepConnectorClasses.line}`]: {
             borderColor: palette.divider,
         },
@@ -332,8 +336,12 @@ export const StyledOrderStepper = styled(Stepper)(({ theme }) => {
         [`& .${stepIconClasses.root}.${stepIconClasses.completed}`]: {
             color: palette.primary.main,
         },
+        [`& .${stepIconClasses.root}.${stepIconClasses.error}`]: {
+            color: palette.error.main,
+        },
         [`& .${stepLabelClasses.label}`]: {
             fontSize: typography.pxToRem(12),
+            lineHeight: 1.25,
             color: palette.text.secondary,
             marginTop: spacing(0.75),
         },
@@ -343,6 +351,10 @@ export const StyledOrderStepper = styled(Stepper)(({ theme }) => {
         },
         [`& .${stepLabelClasses.label}.${stepLabelClasses.active}`]: {
             color: palette.text.primary,
+            fontWeight: typography.fontWeightBold,
+        },
+        [`& .${stepLabelClasses.label}.${stepLabelClasses.error}`]: {
+            color: palette.error.main,
             fontWeight: typography.fontWeightBold,
         },
     };

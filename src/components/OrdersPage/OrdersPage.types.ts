@@ -8,6 +8,7 @@ export type OrdersListItem = {
     id: string;
     orderCode: string;
     restaurantId: string;
+    restaurantName: string;
     restaurantPath: string;
     primaryLabel: string;
     formattedTotal: string;
