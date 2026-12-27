@@ -1,3 +1,15 @@
+import type { FilterOption } from '@components';
+
+export type DietaryFilterOption = 'all' | 'veg' | 'non-veg';
+
+export const DIETARY_FILTER_OPTIONS: ReadonlyArray<
+    FilterOption<DietaryFilterOption>
+> = [
+    { value: 'all', label: 'All' },
+    { value: 'veg', label: 'Veg', tone: 'accent' },
+    { value: 'non-veg', label: 'Non-Veg' },
+];
+
 export const SEARCH_DEBOUNCE_MS = 300;
 export const DEFAULT_RESTAURANT_RATING = 4.5;
 

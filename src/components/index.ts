@@ -1,10 +1,6 @@
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
-export type {
-    DietaryFilterOption,
-    DiscoveryPageProps,
-    DiscoveryRestaurantItem,
-} from './DiscoveryPage';
+export type { DiscoveryEmptyConfig, DiscoveryPageProps } from './DiscoveryPage';
 export { DiscoveryPage } from './DiscoveryPage';
 export type { EmptyStateProps } from './EmptyState';
 export { EmptyState } from './EmptyState';
@@ -26,3 +22,9 @@ export type {
     RestaurantFormMode,
 } from './RestaurantFormDialog';
 export { RestaurantFormDialog } from './RestaurantFormDialog';
+export type {
+    FilterOption,
+    FilterOptionTone,
+    SearchFilterBarProps,
+} from './SearchFilterBar';
+export { SearchFilterBar } from './SearchFilterBar';
