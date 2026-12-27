@@ -13,6 +13,7 @@ import {
     type SignupFormValues,
     signupSchema,
     signupSuccess,
+    toAuthUser,
 } from '@slices';
 import { getFirstWord } from '@utils';
 
@@ -90,15 +91,15 @@ export const useSignupForm = (messages: SignupFormMessages) => {
                 values.password,
             );
 
-            await createUser({
+            const createdUser = await createUser({
                 ...newAuthUser,
                 password: passwordDigest,
             }).unwrap();
 
-            dispatch(signupSuccess(newAuthUser));
+            dispatch(signupSuccess(toAuthUser(createdUser)));
             dispatch(
                 showNotification({
-                    message: messages.SUCCESS(getFirstWord(newAuthUser.name)),
+                    message: messages.SUCCESS(getFirstWord(createdUser.name)),
                     severity: 'success',
                 }),
             );
