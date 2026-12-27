@@ -7,9 +7,10 @@ A unified food-delivery web platform built with React, TypeScript, and Material 
 - **Frontend:** React 19, TypeScript 5.7
 - **UI & Styling:** Material UI 6 (`@mui/material`, `@mui/icons-material`, `@emotion/styled`)
 - **Routing:** React Router v7 (`react-router`)
-- **State Management:** Redux Toolkit (`@reduxjs/toolkit`, `react-redux`)
+- **State Management:** Redux Toolkit & RTK Query (`@reduxjs/toolkit`, `react-redux`, `redux-persist`)
+- **Mock API:** `json-server` (`mock/db.json`)
 - **Build Tool:** Vite 6
-- **Code Quality:** ESLint 9, Prettier 3 (`prettier-plugin-css-order`), Husky, `lint-staged`
+- **Code Quality:** ESLint 9, Prettier 3, Husky, `lint-staged`
 
 ## Getting Started
 
@@ -33,49 +34,63 @@ A unified food-delivery web platform built with React, TypeScript, and Material 
     yarn
     ```
 
-3. **Run the development server**
+3. **Configure environment variables**
+
+    Copy `.env.template` to `.env` if you need a custom port or mock API URL (`PORT=3000`, `VITE_API_BASE_URL=http://localhost:8000`).
+
+4. **Start the mock API server**
+
+    ```bash
+    yarn mock:api
+    ```
+
+5. **Run the development server**
 
     ```bash
     yarn dev
     ```
 
-    > To customize the port, create a `.env` file at the project root using `.env.template` as a reference and set `PORT=<New Port>`.
-
 ### Available Scripts
 
-| Command            | Description                                                    |
-| ------------------ | -------------------------------------------------------------- |
-| `yarn dev`         | Start Vite development server                                  |
-| `yarn build`       | Type-check (`tsc -b`) and build production bundle into `dist/` |
-| `yarn build:dev`   | Type-check and build development bundle into `dist/`           |
-| `yarn preview`     | Preview the production build locally                           |
-| `yarn lint`        | Run ESLint with auto-fix                                       |
-| `yarn prettier`    | Format codebase with Prettier                                  |
-| `yarn pre-commit`  | Run `lint-staged` checks                                       |
-| `yarn postinstall` | Reinstall Husky Git hooks if needed                            |
+| Command            | Description                                                        |
+| ------------------ | ------------------------------------------------------------------ |
+| `yarn dev`         | Start Vite development server                                      |
+| `yarn mock:api`    | Start local `json-server` mock API on port `8000` (`mock/db.json`) |
+| `yarn build`       | Type-check (`tsc -b`) and build production bundle into `dist/`     |
+| `yarn build:dev`   | Type-check and build development bundle into `dist/`               |
+| `yarn preview`     | Preview the production build locally                               |
+| `yarn lint`        | Run ESLint with auto-fix                                           |
+| `yarn lint:fix`    | Run ESLint with auto-fix                                           |
+| `yarn prettier`    | Format codebase with Prettier                                      |
+| `yarn pre-commit`  | Run `lint-staged` checks                                           |
+| `yarn postinstall` | Reinstall Husky Git hooks if needed                                |
 
 ## Project Structure & Conventions
 
 ```text
+mock/
+└── db.json         # json-server mock database (users, restaurants, menuItems, orders, coupons)
+
 src/
 ├── assets/         # Static fonts and media
-├── components/     # Reusable UI components (<name>/ with .component.tsx, .styles.ts, .types.ts, index.ts)
-├── constants/      # Shared/global app, API, route, and theme constants
-├── containers/     # Mounted page/shell containers (<name>/ with .container.tsx, .styles.ts, .types.ts, .constant.ts, index.ts)
-├── mocks/          # Mock application data
-├── models/         # Shared TypeScript types and data models
-├── routes/         # React Router v7 route definitions and role-based guards (ProtectedRoute, GuestRoute)
-├── store/          # Redux Toolkit store, slices, hooks, and state types
+├── components/     # Reusable UI components (<name>/ with .component.tsx, .styles.ts, .types.ts, .constants.ts, index.ts)
+├── constants/      # Shared/global app, API, route, storage, and theme constants
+├── containers/     # Mounted layout/page containers (<name>/ with .container.tsx, .styles.ts, .constants.ts, index.ts)
+├── hooks/          # Typed Redux hooks (useAppDispatch, useAppSelector) and shared form/utility hooks
+├── routes/         # React Router v7 route definitions and unified RouteGuard
+├── services/       # RTK Query baseApi setup and API tags
+├── slices/         # Feature Redux slices (auth, restaurants, cart, orders, coupons, ui)
+├── store/          # Redux store configuration and redux-persist setup
 ├── theme/          # MUI theme setup, foundations (palette, typography, breakpoints, mixins), and component overrides
 ├── utils/          # Shared utility functions
 └── index.tsx       # Application entry point
 ```
 
-- **Styling:** Uses MUI `styled` components in `*.styles.ts` files (no inline `sx` props).
-- **Constants:** Global constants belong in `constants/`; component-specific text and configuration stay in the component folder.
+- **Styling:** Uses MUI `styled` components in `*.styles.ts` files (no inline `sx` props in feature components).
+- **Constants:** Global constants belong in `constants/`; component-specific text and configuration stay in the component or container folder.
 - **Responsive Breakpoints:** `xs: 0`, `sm: 480`, `md: 1024`, `lg: 1440`, `xl: 1920`.
-- **Path Aliases:** Configured in `tsconfig.paths.json`, with paths mapped into `src/`. Available aliases include `@assets/*`, `@components`, `@constants`, `@containers`, `@layout`, `@mocks`, `@models`, `@routes`, `@store`, `@theme`, and `@utils`.
-- **Implementation Status:** Route shells, role-based guards, mock Redux state, and the application shell are implemented. Page-specific functionality is still in placeholder state.
+- **Path Aliases:** Configured in `tsconfig.paths.json`, mapping `@assets/*`, `@components`, `@constants`, `@containers`, `@hooks`, `@routes`, `@services`, `@slices`, `@store`, `@theme`, and `@utils` into `src/`.
+- **Implementation Status:** App shell (`Header`, `MainLayout`, `Toast`), unified `RouteGuard`, persisted Redux store, RTK Query `baseApi`, and `json-server` mock API setup are implemented. Page views currently render route placeholders.
 - **Commit Convention:** `[<INITIALS>_A<num>_<2-digit>]: <Message>` (enforced by `.husky/commit-msg`).
 
 ## Routes
