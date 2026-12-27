@@ -57,7 +57,7 @@ A unified food-delivery web platform built with React, TypeScript, and Material 
 | `yarn dev`         | Start Vite development server                                      |
 | `yarn mock:api`    | Start local `json-server` mock API on port `8000` (`mock/db.json`) |
 | `yarn build`       | Type-check (`tsc -b`) and build production bundle into `dist/`     |
-| `yarn build:dev`   | Type-check and build development bundle into `dist/`           |
+| `yarn build:dev`   | Type-check and build development bundle into `dist/`               |
 | `yarn preview`     | Preview the production build locally                               |
 | `yarn lint`        | Run ESLint checks                                                  |
 | `yarn lint:fix`    | Run ESLint with auto-fix                                           |
