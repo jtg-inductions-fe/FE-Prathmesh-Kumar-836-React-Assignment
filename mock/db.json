@@ -1,0 +1,25 @@
+{
+    "users": [
+        {
+            "id": "pguYDbaSh4Q",
+            "name": "Prathmesh Ojha",
+            "email": "customer@gmail.com",
+            "role": "customer",
+            "createdAt": "2026-12-23T04:23:59.325Z",
+            "password": "a044e4468f72aa9fdfb2a95dfd046d3b72ae3a6b839abfeba99ad3d77c8cab0c"
+        },
+        {
+            "id": "OkxnaveBrsQ",
+            "name": "Owner Ojha",
+            "email": "owner@gmail.com",
+            "role": "owner",
+            "createdAt": "2026-12-27T09:28:56.807Z",
+            "password": "14c75c8f95a161f5ea95e47ccecd75aa841e2044d5a39a7328ace8209daed791"
+        }
+    ],
+    "restaurants": [],
+    "menuItems": [],
+    "orders": [],
+    "coupons": [],
+    "$schema": "./node_modules/json-server/schema.json"
+}
