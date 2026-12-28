@@ -16,7 +16,7 @@ let theme = createTheme({
     mixins,
     palette,
     shape: {
-        borderRadius: LAYOUT.borderRadius.lg,
+        ...LAYOUT.borderRadius,
     },
     spacing: (factor: number) =>
         theme.typography.pxToRem(factor * SCALING_FACTOR),

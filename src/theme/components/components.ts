@@ -1,18 +1,16 @@
 import type { Components, Theme } from '@mui/material/styles';
 
-import InterRegularTTF from '@assets/fonts/inter/inter-regular.ttf';
-import InterRegularWOFF2 from '@assets/fonts/inter/inter-regular.woff2';
-import { LAYOUT } from '@constants';
+import RobotoSlabVariableTTF from '@assets/fonts/roboto-slab/RobotoSlab-VariableFont_wght.ttf';
 
 export const components: Components<Theme> = {
     MuiCssBaseline: {
         styleOverrides: ({ palette }) => ({
             '@font-face': {
                 fontDisplay: 'swap',
-                fontFamily: 'Inter',
+                fontFamily: 'Roboto Slab',
                 fontStyle: 'normal',
-                fontWeight: '400 700',
-                src: `url(${InterRegularWOFF2}) format('woff2'), url(${InterRegularTTF}) format('truetype')`,
+                fontWeight: '100 900',
+                src: `url(${RobotoSlabVariableTTF}) format('truetype')`,
             },
             html: {
                 fontSize: '62.5%',
@@ -28,14 +26,30 @@ export const components: Components<Theme> = {
             disableElevation: true,
         },
         styleOverrides: {
-            root: ({ theme: { typography } }) => ({
-                borderRadius: LAYOUT.borderRadius.md,
-                fontWeight: typography.fontWeightMedium,
-                textTransform: 'none',
-            }),
-            outlined: ({ theme: { palette } }) => ({
-                borderColor: palette.divider,
-            }),
+            root: ({ theme }) => {
+                const { typography, shape } = theme;
+                return {
+                    borderRadius: shape.md,
+                    fontWeight: typography.fontWeightMedium,
+                    textTransform: 'none',
+                };
+            },
+            outlined: ({ theme }) => {
+                const { palette } = theme;
+                return {
+                    borderColor: palette.divider,
+                };
+            },
+        },
+    },
+    MuiPaper: {
+        styleOverrides: {
+            rounded: ({ theme }) => {
+                const { shape } = theme;
+                return {
+                    borderRadius: shape.lg,
+                };
+            },
         },
     },
     MuiCard: {
@@ -43,39 +57,51 @@ export const components: Components<Theme> = {
             elevation: 0,
         },
         styleOverrides: {
-            root: ({ theme: { palette } }) => ({
-                border: `1px solid ${palette.divider}`,
-                boxShadow:
-                    '0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04)',
-            }),
+            root: ({ theme }) => {
+                const { palette } = theme;
+                return {
+                    border: `1px solid ${palette.divider}`,
+                    boxShadow:
+                        '0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04)',
+                };
+            },
         },
     },
     MuiOutlinedInput: {
         styleOverrides: {
-            root: ({ theme: { palette } }) => ({
-                borderRadius: LAYOUT.borderRadius.md,
-                backgroundColor: palette.background.paper,
-                '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: palette.divider,
-                },
-            }),
+            root: ({ theme }) => {
+                const { palette, shape } = theme;
+                return {
+                    borderRadius: shape.md,
+                    backgroundColor: palette.background.paper,
+                    '& .MuiOutlinedInput-notchedOutline': {
+                        borderColor: palette.divider,
+                    },
+                };
+            },
         },
     },
     MuiChip: {
         styleOverrides: {
-            root: ({ theme: { typography } }) => ({
-                fontWeight: typography.fontWeightMedium,
-                borderRadius: LAYOUT.borderRadius.pill,
-            }),
+            root: ({ theme }) => {
+                const { typography, shape } = theme;
+                return {
+                    fontWeight: typography.fontWeightMedium,
+                    borderRadius: shape.pill,
+                };
+            },
         },
     },
     MuiTab: {
         styleOverrides: {
-            root: ({ theme: { spacing, typography } }) => ({
-                textTransform: 'none',
-                fontWeight: typography.fontWeightMedium,
-                minHeight: spacing(11),
-            }),
+            root: ({ theme }) => {
+                const { spacing, typography } = theme;
+                return {
+                    textTransform: 'none',
+                    fontWeight: typography.fontWeightMedium,
+                    minHeight: spacing(11),
+                };
+            },
         },
     },
 };
