@@ -10,5 +10,6 @@ export const CHECKOUT_SUMMARY_DEFAULTS = {
     PAYMENT_METHOD_LABEL: 'Payment',
     TOTAL_LABEL: 'Total',
     PLACE_ORDER_LABEL: 'Place Order',
+    PLACING_ORDER_LABEL: 'Placing Order...',
     ADD_MORE_ITEMS: 'Add More Items',
 } as const;

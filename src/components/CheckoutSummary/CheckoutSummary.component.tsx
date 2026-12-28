@@ -22,6 +22,7 @@ export const CheckoutSummary = ({
     totalAmount,
     paymentMethodLabel,
     restaurantPath,
+    isPlacingOrder = false,
     onPlaceOrder,
 }: CheckoutSummaryProps) => (
     <StyledSummaryCard variant="outlined">
@@ -88,9 +89,12 @@ export const CheckoutSummary = ({
                 variant="contained"
                 size="large"
                 fullWidth
+                disabled={isPlacingOrder}
                 onClick={onPlaceOrder}
             >
-                {CHECKOUT_SUMMARY_DEFAULTS.PLACE_ORDER_LABEL}
+                {isPlacingOrder
+                    ? CHECKOUT_SUMMARY_DEFAULTS.PLACING_ORDER_LABEL
+                    : CHECKOUT_SUMMARY_DEFAULTS.PLACE_ORDER_LABEL}
             </Button>
 
             {restaurantPath && (

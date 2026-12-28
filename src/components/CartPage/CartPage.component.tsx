@@ -134,6 +134,7 @@ export const CartPage = ({
                         totalAmount={totalAmount}
                         paymentMethodLabel={paymentMethodLabel}
                         restaurantPath={restaurantPath}
+                        isPlacingOrder={isPlacingOrder}
                         onPlaceOrder={onPlaceOrder}
                     />
                 </StyledCartContentGrid>
