@@ -1,9 +1,7 @@
 import { NavLink } from 'react-router';
 
-import AddIcon from '@mui/icons-material/Add';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
-import RemoveIcon from '@mui/icons-material/Remove';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { Button, Divider, Typography } from '@mui/material';
 
@@ -26,9 +24,6 @@ import {
     StyledMobileCheckoutBar,
     StyledMobileCheckoutContent,
     StyledMobileTotalGroup,
-    StyledQuantityStepper,
-    StyledQuantityText,
-    StyledStepperButton,
     StyledSummaryActions,
     StyledSummaryCard,
     StyledSummaryLabelGroup,
@@ -37,6 +32,7 @@ import {
 import type { CartPageProps } from './CartPage.types';
 import { DietaryEmblem } from '../DietaryEmblem';
 import { EmptyState } from '../EmptyState';
+import { ItemCounter } from '../ItemCounter';
 
 /**
  * Customer cart page presenting active cart items, quantity updates, subtotal calculation, and empty-cart state.
@@ -167,42 +163,25 @@ export const CartPage = ({
                                     </Typography>
 
                                     <StyledCartItemFooter>
-                                        <StyledQuantityStepper>
-                                            <StyledStepperButton
-                                                size="small"
-                                                aria-label={CART_PAGE_TEXT.DECREASE_QUANTITY_ARIA(
-                                                    item.name,
-                                                )}
-                                                onClick={() =>
-                                                    onDecrementItem(
-                                                        item.menuItemId,
-                                                    )
-                                                }
-                                            >
-                                                <RemoveIcon fontSize="small" />
-                                            </StyledStepperButton>
-
-                                            <StyledQuantityText variant="body2">
-                                                {item.quantity}
-                                            </StyledQuantityText>
-
-                                            <StyledStepperButton
-                                                size="small"
-                                                disabled={
-                                                    item.quantity >= item.stock
-                                                }
-                                                aria-label={CART_PAGE_TEXT.INCREASE_QUANTITY_ARIA(
-                                                    item.name,
-                                                )}
-                                                onClick={() =>
-                                                    onIncrementItem(
-                                                        item.menuItemId,
-                                                    )
-                                                }
-                                            >
-                                                <AddIcon fontSize="small" />
-                                            </StyledStepperButton>
-                                        </StyledQuantityStepper>
+                                        <ItemCounter
+                                            quantity={item.quantity}
+                                            fullWidth={false}
+                                            disableIncrement={
+                                                item.quantity >= item.stock
+                                            }
+                                            decrementAriaLabel={CART_PAGE_TEXT.DECREASE_QUANTITY_ARIA(
+                                                item.name,
+                                            )}
+                                            incrementAriaLabel={CART_PAGE_TEXT.INCREASE_QUANTITY_ARIA(
+                                                item.name,
+                                            )}
+                                            onDecrement={() =>
+                                                onDecrementItem(item.menuItemId)
+                                            }
+                                            onIncrement={() =>
+                                                onIncrementItem(item.menuItemId)
+                                            }
+                                        />
 
                                         <Button
                                             size="small"
