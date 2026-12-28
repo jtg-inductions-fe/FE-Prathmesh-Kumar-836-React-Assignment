@@ -10,6 +10,8 @@ export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';
 export type { MenuItemCardProps } from './MenuItemCard';
 export { MenuItemCard } from './MenuItemCard';
+export type { ItemCounterProps } from './ItemCounter';
+export { ItemCounter } from './ItemCounter';
 export type {
     MenuItemFormDialogProps,
     MenuItemFormMode,
@@ -31,6 +33,8 @@ export type { FilterOption, SearchFilterBarProps } from './SearchFilterBar';
 export { SearchFilterBar } from './SearchFilterBar';
 export type { StatusStateProps } from './StatusState';
 export { StatusState } from './StatusState';
+export type { StockEditorProps } from './StockEditor';
+export { StockEditor } from './StockEditor';
 export type { StoreHoursDialogProps } from './StoreHoursDialog';
 export { StoreHoursDialog } from './StoreHoursDialog';
 export type { ToastProps } from './Toast';
