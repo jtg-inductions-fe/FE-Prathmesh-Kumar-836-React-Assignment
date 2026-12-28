@@ -5,6 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import type { MenuItemFormMode } from '@components';
 import {
+    useCreateMenuItemMutation,
+    useDeleteMenuItemMutation,
+    useUpdateMenuItemMutation,
+} from '@services';
+import {
     addMenuItem,
     deleteMenuItem,
     MENU_CATEGORIES,
@@ -70,6 +75,9 @@ export const useMenuItemCrud = ({
     notifications,
 }: MenuItemCrudOptions) => {
     const dispatch = useAppDispatch();
+    const [createMenuItemRequest] = useCreateMenuItemMutation();
+    const [updateMenuItemRequest] = useUpdateMenuItemMutation();
+    const [deleteMenuItemRequest] = useDeleteMenuItemMutation();
 
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [formMode, setFormMode] = useState<MenuItemFormMode>('create');
@@ -111,7 +119,7 @@ export const useMenuItemCrud = ({
         setEditingMenuItem(null);
     };
 
-    const handleFormValid = (values: MenuItemFormValues) => {
+    const handleFormValid = async (values: MenuItemFormValues) => {
         if (!restaurantId || !isOwnRestaurant) {
             return;
         }
@@ -123,18 +131,22 @@ export const useMenuItemCrud = ({
         const trimmedImageUrl = values.imageUrl.trim();
 
         if (formMode === 'edit' && editingMenuItem) {
-            dispatch(
-                updateMenuItem({
-                    ...editingMenuItem,
-                    name: trimmedName,
-                    description: trimmedDescription,
-                    category: values.category,
-                    price,
-                    stock,
-                    isVeg: values.isVeg,
-                    imageUrl: trimmedImageUrl,
-                }),
-            );
+            const updatedMenuItem: MenuItem = {
+                ...editingMenuItem,
+                name: trimmedName,
+                description: trimmedDescription,
+                category: values.category,
+                price,
+                stock,
+                isVeg: values.isVeg,
+                imageUrl: trimmedImageUrl,
+            };
+
+            dispatch(updateMenuItem(updatedMenuItem));
+            await updateMenuItemRequest(updatedMenuItem)
+                .unwrap()
+                .catch(() => undefined);
+
             dispatch(
                 showNotification({
                     message: notifications.MENU_ITEM_UPDATED(trimmedName),
@@ -142,20 +154,24 @@ export const useMenuItemCrud = ({
                 }),
             );
         } else {
-            dispatch(
-                addMenuItem({
-                    id: crypto.randomUUID(),
-                    restaurantId,
-                    name: trimmedName,
-                    description: trimmedDescription,
-                    category: values.category,
-                    price,
-                    stock,
-                    isVeg: values.isVeg,
-                    imageUrl: trimmedImageUrl,
-                    createdAt: new Date().toISOString(),
-                }),
-            );
+            const draftMenuItem: MenuItem = {
+                id: crypto.randomUUID(),
+                restaurantId,
+                name: trimmedName,
+                description: trimmedDescription,
+                category: values.category,
+                price,
+                stock,
+                isVeg: values.isVeg,
+                imageUrl: trimmedImageUrl,
+                createdAt: new Date().toISOString(),
+            };
+
+            const savedMenuItem = await createMenuItemRequest(draftMenuItem)
+                .unwrap()
+                .catch(() => draftMenuItem);
+
+            dispatch(addMenuItem(savedMenuItem));
             dispatch(
                 showNotification({
                     message: notifications.MENU_ITEM_CREATED(trimmedName),
@@ -179,6 +195,9 @@ export const useMenuItemCrud = ({
             }
 
             dispatch(updateMenuItemStock({ id: item.id, stock: nextStock }));
+            void updateMenuItemRequest({ ...item, stock: nextStock })
+                .unwrap()
+                .catch(() => undefined);
 
             if (nextStock === 0 && item.stock > 0) {
                 dispatch(
@@ -201,7 +220,7 @@ export const useMenuItemCrud = ({
                 );
             }
         },
-        [dispatch, isOwnRestaurant, notifications],
+        [dispatch, isOwnRestaurant, notifications, updateMenuItemRequest],
     );
 
     const handleConfirmDeleteMenuItem = () => {
@@ -209,12 +228,16 @@ export const useMenuItemCrud = ({
             return;
         }
 
-        dispatch(deleteMenuItem(menuItemPendingDelete.id));
+        const targetId = menuItemPendingDelete.id;
+        const targetName = menuItemPendingDelete.name;
+
+        dispatch(deleteMenuItem(targetId));
+        void deleteMenuItemRequest(targetId)
+            .unwrap()
+            .catch(() => undefined);
         dispatch(
             showNotification({
-                message: notifications.MENU_ITEM_DELETED(
-                    menuItemPendingDelete.name,
-                ),
+                message: notifications.MENU_ITEM_DELETED(targetName),
                 severity: 'success',
             }),
         );

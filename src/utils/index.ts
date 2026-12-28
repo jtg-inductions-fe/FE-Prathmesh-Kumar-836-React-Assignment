@@ -1,3 +1,4 @@
+export { mergeRecordsById } from './collection.utils';
 export {
     loadFromStorage,
     removeFromStorage,

@@ -19,7 +19,97 @@
     ],
     "restaurants": [],
     "menuItems": [],
-    "orders": [],
+    "orders": [
+        {
+            "id": "bit7JyZ_hg4",
+            "customerId": "pguYDbaSh4Q",
+            "customerName": "Prathmesh Ojha",
+            "restaurantId": "rest-1",
+            "restaurantName": "Spice Garden",
+            "items": [
+                {
+                    "menuItemId": "item-3",
+                    "name": "Paneer Tikka Masala",
+                    "price": 320,
+                    "quantity": 5,
+                    "isVeg": true
+                },
+                {
+                    "menuItemId": "item-4",
+                    "name": "Butter Chicken",
+                    "price": 360,
+                    "quantity": 3,
+                    "isVeg": false
+                },
+                {
+                    "menuItemId": "item-6",
+                    "name": "Hyderabadi Veg Dum Biryani",
+                    "price": 290,
+                    "quantity": 2,
+                    "isVeg": true
+                }
+            ],
+            "couponCode": null,
+            "discountAmount": 0,
+            "subtotal": 3260,
+            "bookingFee": 32.6,
+            "totalAmount": 3292.6,
+            "status": "Pending",
+            "paymentMethod": "Cash on Delivery",
+            "createdAt": "2026-12-28T07:15:01.624Z",
+            "updatedAt": "2026-12-28T07:15:01.624Z"
+        },
+        {
+            "id": "fUe8VSNtqL4",
+            "customerId": "pguYDbaSh4Q",
+            "customerName": "Prathmesh Ojha",
+            "restaurantId": "7805bd7c-b07c-4633-b4cc-9b341d9441f2",
+            "restaurantName": "Test",
+            "items": [
+                {
+                    "menuItemId": "8c27d475-8f87-4a2c-9dd3-2921dc0f6a61",
+                    "name": "Shahi Paneer",
+                    "price": 320,
+                    "quantity": 5,
+                    "isVeg": true
+                }
+            ],
+            "couponCode": null,
+            "discountAmount": 0,
+            "subtotal": 1600,
+            "bookingFee": 20,
+            "totalAmount": 1620,
+            "status": "Delivered",
+            "paymentMethod": "Cash on Delivery",
+            "createdAt": "2026-12-28T07:20:02.465Z",
+            "updatedAt": "2026-12-28T07:20:32.897Z"
+        },
+        {
+            "id": "lhSgCXYatF8",
+            "customerId": "pguYDbaSh4Q",
+            "customerName": "Prathmesh Ojha",
+            "restaurantId": "7805bd7c-b07c-4633-b4cc-9b341d9441f2",
+            "restaurantName": "Test",
+            "items": [
+                {
+                    "menuItemId": "8c27d475-8f87-4a2c-9dd3-2921dc0f6a61",
+                    "name": "Shahi Paneer",
+                    "price": 320,
+                    "quantity": 3,
+                    "isVeg": true
+                }
+            ],
+            "couponCode": null,
+            "discountAmount": 0,
+            "subtotal": 960,
+            "bookingFee": 20,
+            "totalAmount": 980,
+            "status": "Delivered",
+            "paymentMethod": "Cash on Delivery",
+            "createdAt": "2026-12-28T07:41:33.077Z",
+            "updatedAt": "2026-12-28T07:41:44.843Z"
+        }
+    ],
     "coupons": [],
     "$schema": "./node_modules/json-server/schema.json"
 }

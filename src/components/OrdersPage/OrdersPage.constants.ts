@@ -2,6 +2,7 @@ export const ORDERS_PAGE_TEXT = {
     CURRENCY_SYMBOL: '₹',
     TITLE: 'Orders & Live Tracking',
     SUBTITLE: 'Unified Customer & Owner Order Portal',
+    LOADING_MESSAGE: 'Loading orders...',
     ORDER_ID_PREFIX: '#',
     SUMMARY_ITEMS_TITLE: 'Order Items',
     ORDER_PROGRESS_TITLE: 'Order Progress',

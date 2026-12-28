@@ -6,11 +6,17 @@ import { type OrdersListItem, OrdersPage } from '@components';
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
 import {
+    useGetOrdersQuery,
+    useGetRestaurantsQuery,
+    useUpdateOrderStatusMutation,
+} from '@services';
+import {
     canTransitionOrderStatus,
     type OrderStatus,
     showNotification,
     updateOrderStatus,
 } from '@slices';
+import { mergeRecordsById } from '@utils';
 
 const ORDER_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
     month: 'short',
@@ -48,10 +54,44 @@ export const OrdersPageContainer = () => {
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
     const currentUser = useAppSelector((state) => state.auth.currentUser);
-    const restaurants = useAppSelector(
+    const reduxRestaurants = useAppSelector(
         (state) => state.restaurants.restaurants,
     );
-    const orders = useAppSelector((state) => state.orders.orders);
+    const { data: apiRestaurants, isError: isRestaurantsError } =
+        useGetRestaurantsQuery(undefined, {
+            refetchOnMountOrArgChange: true,
+        });
+
+    const restaurants = useMemo(
+        () =>
+            mergeRecordsById(
+                reduxRestaurants,
+                !isRestaurantsError ? apiRestaurants : undefined,
+            ),
+        [apiRestaurants, isRestaurantsError, reduxRestaurants],
+    );
+    const reduxOrders = useAppSelector((state) => state.orders.orders);
+    const {
+        data: apiOrders,
+        isLoading: isOrdersLoading,
+        isError: isOrdersError,
+    } = useGetOrdersQuery(undefined, {
+        refetchOnMountOrArgChange: true,
+    });
+    const [updateOrderStatusRequest] = useUpdateOrderStatusMutation();
+    const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
+
+    const orders = useMemo(
+        () =>
+            mergeRecordsById(
+                reduxOrders,
+                !isOrdersError ? apiOrders : undefined,
+                (localOrder, remoteOrder) =>
+                    new Date(remoteOrder.updatedAt).getTime() >=
+                    new Date(localOrder.updatedAt).getTime(),
+            ),
+        [apiOrders, isOrdersError, reduxOrders],
+    );
 
     const isOwner = currentUser?.role === 'owner';
 
@@ -147,7 +187,7 @@ export const OrdersPageContainer = () => {
         orderId: string,
         nextStatus: OrderStatus,
     ) => {
-        if (!isOwner) {
+        if (!isOwner || updatingOrderId) {
             return;
         }
 
@@ -161,13 +201,31 @@ export const OrdersPageContainer = () => {
             return;
         }
 
-        dispatch(updateOrderStatus({ orderId, status: nextStatus }));
-        dispatch(
-            showNotification({
-                message: `Order #ORD-${orderId.slice(0, 4).toUpperCase()} updated to ${nextStatus}.`,
-                severity: nextStatus === 'Rejected' ? 'warning' : 'success',
-            }),
-        );
+        const submitStatusUpdate = async () => {
+            setUpdatingOrderId(orderId);
+            const updatedAt = new Date().toISOString();
+
+            dispatch(updateOrderStatus({ orderId, status: nextStatus }));
+
+            // Sync status to mock API when available; localStorage state updates immediately.
+            await updateOrderStatusRequest({
+                orderId,
+                status: nextStatus,
+                updatedAt,
+            })
+                .unwrap()
+                .catch(() => undefined);
+
+            dispatch(
+                showNotification({
+                    message: `Order #ORD-${orderId.slice(0, 4).toUpperCase()} updated to ${nextStatus}.`,
+                    severity: nextStatus === 'Rejected' ? 'warning' : 'success',
+                }),
+            );
+            setUpdatingOrderId(null);
+        };
+
+        void submitStatusUpdate();
     };
 
     const handleBrowseRestaurants = () => {
@@ -179,6 +237,8 @@ export const OrdersPageContainer = () => {
             orders={orderListItems}
             expandedOrderId={expandedOrderId}
             isOwner={isOwner}
+            isLoading={isOrdersLoading && reduxOrders.length === 0}
+            updatingOrderId={updatingOrderId}
             onToggleOrder={handleToggleOrder}
             onUpdateOrderStatus={isOwner ? handleUpdateOrderStatus : undefined}
             onBrowseRestaurants={!isOwner ? handleBrowseRestaurants : undefined}

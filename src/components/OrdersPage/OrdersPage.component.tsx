@@ -58,6 +58,7 @@ import {
 import type { OrdersListItem, OrdersPageProps } from './OrdersPage.types';
 import { DietaryEmblem } from '../DietaryEmblem';
 import { EmptyState } from '../EmptyState';
+import { LoadingState } from '../LoadingState';
 
 /**
  * Shared Orders Portal view rendering a unified, expandable list of orders with customer timeline tracking.
@@ -66,6 +67,8 @@ export const OrdersPage = ({
     orders,
     expandedOrderId,
     isOwner,
+    isLoading = false,
+    updatingOrderId = null,
     onToggleOrder,
     onUpdateOrderStatus,
     onBrowseRestaurants,
@@ -77,6 +80,8 @@ export const OrdersPage = ({
         if (!onUpdateOrderStatus) {
             return null;
         }
+
+        const isUpdating = updatingOrderId === orderId;
 
         if (isTerminalOrderStatus(status)) {
             return (
@@ -94,7 +99,10 @@ export const OrdersPage = ({
                     <Button
                         variant="contained"
                         color="success"
-                        disabled={!canTransitionOrderStatus(status, 'Accepted')}
+                        disabled={
+                            isUpdating ||
+                            !canTransitionOrderStatus(status, 'Accepted')
+                        }
                         onClick={() => onUpdateOrderStatus(orderId, 'Accepted')}
                     >
                         {ORDERS_PAGE_TEXT.OWNER_ACTIONS.ACCEPT}
@@ -102,7 +110,10 @@ export const OrdersPage = ({
                     <Button
                         variant="outlined"
                         color="error"
-                        disabled={!canTransitionOrderStatus(status, 'Rejected')}
+                        disabled={
+                            isUpdating ||
+                            !canTransitionOrderStatus(status, 'Rejected')
+                        }
                         onClick={() => onUpdateOrderStatus(orderId, 'Rejected')}
                     >
                         {ORDERS_PAGE_TEXT.OWNER_ACTIONS.REJECT}
@@ -132,6 +143,7 @@ export const OrdersPage = ({
                         variant="contained"
                         color="primary"
                         disabled={
+                            isUpdating ||
                             !canTransitionOrderStatus(status, 'Preparing')
                         }
                         onClick={() =>
@@ -165,6 +177,7 @@ export const OrdersPage = ({
                         variant="contained"
                         color="primary"
                         disabled={
+                            isUpdating ||
                             !canTransitionOrderStatus(
                                 status,
                                 'Out for Delivery',
@@ -185,7 +198,10 @@ export const OrdersPage = ({
                 <Button
                     variant="contained"
                     color="success"
-                    disabled={!canTransitionOrderStatus(status, 'Delivered')}
+                    disabled={
+                        isUpdating ||
+                        !canTransitionOrderStatus(status, 'Delivered')
+                    }
                     onClick={() => onUpdateOrderStatus(orderId, 'Delivered')}
                 >
                     {ORDERS_PAGE_TEXT.OWNER_ACTIONS.MARK_DELIVERED}
@@ -279,7 +295,9 @@ export const OrdersPage = ({
                 </Typography>
             </StyledOrdersHeader>
 
-            {orders.length === 0 ? (
+            {isLoading ? (
+                <LoadingState message={ORDERS_PAGE_TEXT.LOADING_MESSAGE} />
+            ) : orders.length === 0 ? (
                 <EmptyState
                     title={
                         isOwner

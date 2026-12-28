@@ -31,6 +31,8 @@ export type OrdersPageProps = {
     orders: OrdersListItem[];
     expandedOrderId: string | null;
     isOwner: boolean;
+    isLoading?: boolean;
+    updatingOrderId?: string | null;
     onToggleOrder: (orderId: string) => void;
     onUpdateOrderStatus?: (orderId: string, status: OrderStatus) => void;
     onBrowseRestaurants?: () => void;
