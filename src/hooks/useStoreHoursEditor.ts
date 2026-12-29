@@ -1,9 +1,6 @@
-import { useUpdateRestaurantMutation } from '@services';
 import { type FormEvent, useState } from 'react';
 
-import { useUpdateRestaurantMutation } from '@services';
 import { useForm } from 'react-hook-form';
-import { useUpdateRestaurantMutation } from '@services';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { useUpdateRestaurantMutation } from '@services';
@@ -17,7 +14,6 @@ import {
     updateRestaurantStoreHours,
 } from '@slices';
 
-import { useUpdateRestaurantMutation } from '@services';
 import { useAppDispatch } from './store.hooks';
 
 type StoreHoursEditorOptions = {

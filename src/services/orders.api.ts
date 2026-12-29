@@ -1,7 +1,7 @@
-import { API_ENDPOINTS } from '@constants';
+import { API_ENDPOINTS, API_TAGS } from '@constants';
 import type { Order, OrderStatus } from '@slices';
 
-import { API_TAGS, baseApi } from './baseApi';
+import { baseApi } from './baseApi';
 
 type UpdateOrderStatusRequest = {
     orderId: string;
