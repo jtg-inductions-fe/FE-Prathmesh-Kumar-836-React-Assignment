@@ -1,1 +1,1 @@
-export { API_TAGS, baseApi } from './baseApi';
+export { baseApi } from './baseApi';

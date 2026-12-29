@@ -3,34 +3,17 @@ import { Navigate, Outlet, useLocation } from 'react-router';
 import { ROUTES } from '@constants';
 import { useAppSelector } from '@hooks';
 
-import type { RedirectState, RouteGuardProps } from './routes.types';
+import type { RouteGuardProps } from './routes.types';
 
 /**
- * Unified route guard for guest-only, authenticated, and role-restricted routes.
+ * Route guard protecting authenticated and role-restricted routes.
  */
-export const RouteGuard = ({
-    requireAuth = true,
-    allowedRoles,
-    children,
-}: RouteGuardProps) => {
+export const RouteGuard = ({ allowedRoles, children }: RouteGuardProps) => {
     const location = useLocation();
     const { isAuthenticated, currentUser } = useAppSelector(
         (state) => state.auth,
     );
     const role = currentUser?.role ?? 'customer';
-
-    if (!requireAuth) {
-        if (!isAuthenticated) {
-            return <>{children ?? <Outlet />}</>;
-        }
-
-        const redirectFrom = (location.state as RedirectState | null)?.from;
-        const redirectTarget = redirectFrom?.pathname
-            ? `${redirectFrom.pathname}${redirectFrom.search ?? ''}`
-            : ROUTES.RESTAURANTS;
-
-        return <Navigate to={redirectTarget} replace />;
-    }
 
     if (!isAuthenticated) {
         return <Navigate to={ROUTES.AUTH} state={{ from: location }} replace />;

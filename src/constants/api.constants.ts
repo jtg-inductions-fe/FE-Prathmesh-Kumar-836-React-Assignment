@@ -9,3 +9,11 @@ export const API_ENDPOINTS = {
     ORDERS: '/orders',
     COUPONS: '/coupons',
 } as const;
+
+export const API_TAGS = {
+    USER: 'User',
+    RESTAURANT: 'Restaurant',
+    MENU_ITEM: 'MenuItem',
+    ORDER: 'Order',
+    COUPON: 'Coupon',
+} as const;

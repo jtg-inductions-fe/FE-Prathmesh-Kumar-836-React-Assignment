@@ -5,26 +5,31 @@ import {
     Navigate,
     Outlet,
     RouterProvider,
+    useLocation,
 } from 'react-router';
-
-import { Card, CardContent, Typography } from '@mui/material';
 
 import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
 import { MainLayoutContainer, ToastContainer } from '@containers';
 import { useAppSelector } from '@hooks';
 
+import { ErrorPage, NotFoundPage } from './RouteFallback';
 import { RouteGuard } from './RouteGuard';
+import type { RedirectState } from './routes.types';
 
-const RoutePlaceholder = ({ title }: { title: string }) => (
-    <Card>
-        <CardContent sx={{ p: { xs: 4, md: 6 } }}>
-            <Typography variant="h2" component="h1">
-                {title}
-            </Typography>
-        </CardContent>
-    </Card>
-);
+const AuthRoute = () => {
+    const location = useLocation();
+    const { isAuthenticated } = useAppSelector((state) => state.auth);
+
+    if (isAuthenticated) {
+        const redirectFrom = (location.state as RedirectState | null)?.from;
+        const redirectTarget = redirectFrom?.pathname
+            ? `${redirectFrom.pathname}${redirectFrom.search ?? ''}`
+            : ROUTES.RESTAURANTS;
+
+        return <Navigate to={redirectTarget} replace />;
+    }
+};
 
 const HomeRedirect = () => {
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -49,15 +54,11 @@ const RootLayout = () => (
 const router = createBrowserRouter([
     {
         element: <RootLayout />,
+        errorElement: <ErrorPage />,
         children: [
             {
-                element: <RouteGuard requireAuth={false} />,
-                children: [
-                    {
-                        path: ROUTES.AUTH,
-                        element: <RoutePlaceholder title="Sign In / Sign Up" />,
-                    },
-                ],
+                path: ROUTES.AUTH,
+                element: <AuthRoute />,
             },
             {
                 element: (
@@ -67,42 +68,12 @@ const router = createBrowserRouter([
                 ),
                 children: [
                     {
-                        path: ROUTES.RESTAURANTS,
-                        element: (
-                            <RoutePlaceholder title="Restaurant Discovery" />
-                        ),
-                    },
-                    {
-                        path: ROUTES.RESTAURANT_DETAILS(),
-                        element: (
-                            <RoutePlaceholder title="Restaurant Details & Menu" />
-                        ),
-                    },
-                    {
-                        path: ROUTES.ORDERS,
-                        element: <RoutePlaceholder title="Orders Portal" />,
-                    },
-                    {
                         element: <RouteGuard allowedRoles={['customer']} />,
-                        children: [
-                            {
-                                path: ROUTES.CART,
-                                element: (
-                                    <RoutePlaceholder title="Cart & Checkout" />
-                                ),
-                            },
-                        ],
+                        children: [],
                     },
                     {
                         element: <RouteGuard allowedRoles={['owner']} />,
-                        children: [
-                            {
-                                path: ROUTES.COUPONS,
-                                element: (
-                                    <RoutePlaceholder title="Manage Coupons" />
-                                ),
-                            },
-                        ],
+                        children: [],
                     },
                 ],
             },
@@ -112,7 +83,7 @@ const router = createBrowserRouter([
             },
             {
                 path: '*',
-                element: <HomeRedirect />,
+                element: <NotFoundPage />,
             },
         ],
     },

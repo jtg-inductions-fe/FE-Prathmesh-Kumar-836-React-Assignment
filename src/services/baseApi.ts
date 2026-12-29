@@ -1,14 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-import { API_CONFIG } from '@constants';
-
-export const API_TAGS = {
-    USER: 'User',
-    RESTAURANT: 'Restaurant',
-    MENU_ITEM: 'MenuItem',
-    ORDER: 'Order',
-    COUPON: 'Coupon',
-} as const;
+import { API_CONFIG, API_TAGS } from '@constants';
 
 export const baseApi = createApi({
     reducerPath: 'api',

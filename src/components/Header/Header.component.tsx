@@ -51,7 +51,7 @@ export const Header = ({
                     {brandIcon}
                 </StyledBrandIconBadge>
             )}
-            <span>{brandName}</span>
+            {brandName}
         </StyledBrandLink>
     );
 
