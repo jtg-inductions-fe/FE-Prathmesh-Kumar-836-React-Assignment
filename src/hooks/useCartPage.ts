@@ -284,7 +284,15 @@ export const useCartPage = ({
 
             for (const cartItem of cartPageItems) {
                 const menuItem = menuItemsById.get(cartItem.menuItemId);
-                if (menuItem) {
+                const existsInApi =
+                    !isMenuItemsError &&
+                    Boolean(
+                        apiMenuItems?.some(
+                            (apiItem) => apiItem.id === cartItem.menuItemId,
+                        ),
+                    );
+
+                if (menuItem && existsInApi) {
                     void updateMenuItemRequest({
                         ...menuItem,
                         stock: Math.max(0, menuItem.stock - cartItem.quantity),
