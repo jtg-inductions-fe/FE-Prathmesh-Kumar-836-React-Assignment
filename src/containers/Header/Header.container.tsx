@@ -29,6 +29,7 @@ import {
     StyledBrandIconBadge,
     StyledBrandLink,
     StyledDesktopNav,
+    StyledHeaderBrandGroup,
     StyledMobileMenuButton,
     StyledNavLink,
     StyledToolbar,
@@ -98,12 +99,7 @@ export const HeaderContainer = () => {
         <>
             <StyledAppBar position="sticky" elevation={0}>
                 <StyledToolbar>
-                    <Stack
-                        direction="row"
-                        alignItems="center"
-                        spacing={2}
-                        sx={{ pl: { xs: 0, sm: 2 } }}
-                    >
+                    <StyledHeaderBrandGroup>
                         <StyledMobileMenuButton
                             size="small"
                             aria-label={HEADER_TEXT.ARIA.OPEN_MENU}
@@ -113,7 +109,7 @@ export const HeaderContainer = () => {
                         </StyledMobileMenuButton>
 
                         {renderBrand()}
-                    </Stack>
+                    </StyledHeaderBrandGroup>
 
                     <StyledDesktopNav
                         component="nav"

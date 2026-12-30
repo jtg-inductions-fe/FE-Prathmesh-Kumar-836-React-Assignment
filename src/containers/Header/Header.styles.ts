@@ -43,6 +43,20 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => {
     };
 });
 
+export const StyledHeaderBrandGroup = styled(Stack)(({ theme }) => {
+    const { breakpoints, spacing } = theme;
+    return {
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing(2),
+        paddingInlineStart: 0,
+        [breakpoints.up('sm')]: {
+            paddingInlineStart: spacing(2),
+        },
+    };
+});
+
 export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
     const { breakpoints } = theme;
     return {

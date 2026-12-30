@@ -31,7 +31,7 @@ export const ConfirmDialog = ({
         >
             {title}
         </DialogTitle>
-        <DialogContent sx={{ pt: 1 }}>
+        <DialogContent sx={{ paddingTop: 1 }}>
             <DialogContentText>{message}</DialogContentText>
         </DialogContent>
         <StyledDialogActions>
