@@ -97,10 +97,10 @@ export const StyledRoleLabel = styled(Typography)(({ theme }) => {
 });
 
 export const StyledSelectedBadge = styled(Box)(({ theme }) => {
-    const { palette, spacing, breakpoints, mixins } = theme;
+    const { palette, spacing, breakpoints } = theme;
     return {
-        ...mixins.flexAlignCenter(),
         display: 'inline-flex',
+        alignItems: 'center',
         position: 'absolute',
         top: spacing(1.5),
         right: spacing(1.5),

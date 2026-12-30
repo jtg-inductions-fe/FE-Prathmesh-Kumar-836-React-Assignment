@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 
-import { Button } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 
 import { FormPasswordField, FormTextField } from '@components';
 import { useLoginForm } from '@hooks';
 
 import { LOGIN_FORM_MESSAGES, LOGIN_FORM_TEXT } from './LoginForm.constants';
-import { StyledLoginForm } from './LoginForm.styles';
 import type { LoginFormContainerProps } from './LoginForm.types';
 
 /**
@@ -28,7 +27,13 @@ export const LoginFormContainer = ({
     }, [isSubmitting, onSubmittingChange]);
 
     return (
-        <StyledLoginForm component="form" noValidate onSubmit={handleSubmit}>
+        <Stack
+            component="form"
+            noValidate
+            onSubmit={handleSubmit}
+            spacing={2.5}
+            flex={1}
+        >
             <FormTextField
                 name="email"
                 control={control}
@@ -60,6 +65,6 @@ export const LoginFormContainer = ({
             >
                 {LOGIN_FORM_TEXT.SUBMIT_LABEL}
             </Button>
-        </StyledLoginForm>
+        </Stack>
     );
 };

@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 
-import { Button } from '@mui/material';
+import { Button, Stack } from '@mui/material';
 
 import { FormPasswordField, FormTextField } from '@components';
 import { useSignupForm } from '@hooks';
 
 import { SIGNUP_FORM_MESSAGES, SIGNUP_FORM_TEXT } from './SignupForm.constants';
-import { StyledSignupForm } from './SignupForm.styles';
 import type { SignupFormContainerProps } from './SignupForm.types';
 import { RoleSelectorContainer } from '../RoleSelector';
 
@@ -29,7 +28,13 @@ export const SignupFormContainer = ({
     }, [isSubmitting, onSubmittingChange]);
 
     return (
-        <StyledSignupForm component="form" noValidate onSubmit={handleSubmit}>
+        <Stack
+            component="form"
+            noValidate
+            onSubmit={handleSubmit}
+            spacing={2.5}
+            flex={1}
+        >
             <RoleSelectorContainer control={control} disabled={isSubmitting} />
 
             <FormTextField
@@ -83,6 +88,6 @@ export const SignupFormContainer = ({
             >
                 {SIGNUP_FORM_TEXT.SUBMIT_LABEL}
             </Button>
-        </StyledSignupForm>
+        </Stack>
     );
 };
