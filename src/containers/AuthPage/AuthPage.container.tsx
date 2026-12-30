@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Box, Stack, Tab, Tabs } from '@mui/material';
 
 import { LoginForm, SignupForm } from '@components';
 import { useLoginForm, useSignupForm } from '@hooks';
@@ -8,6 +8,7 @@ import { useLoginForm, useSignupForm } from '@hooks';
 import { AUTH_MESSAGES, AUTH_PAGE } from './AuthPage.constants';
 import {
     StyledAuthHeroPanel,
+    StyledAuthHeroTitle,
     StyledAuthMain,
     StyledAuthSplitCard,
 } from './AuthPage.styles';
@@ -53,15 +54,9 @@ export const AuthPageContainer = () => {
             <StyledAuthMain imageUrl={AUTH_PAGE.HERO_IMAGE_URL}>
                 <StyledAuthSplitCard elevation={3}>
                     <StyledAuthHeroPanel imageUrl={AUTH_PAGE.HERO_IMAGE_URL}>
-                        <Typography
-                            variant="h1"
-                            sx={({ typography }) => ({
-                                fontSize: { md: typography.pxToRem(64) },
-                                lineHeight: { xs: 1.25, md: 1 },
-                            })}
-                        >
+                        <StyledAuthHeroTitle variant="h1">
                             {AUTH_PAGE.HERO_TITLE}
-                        </Typography>
+                        </StyledAuthHeroTitle>
                     </StyledAuthHeroPanel>
 
                     <Stack spacing={4} p={{ xs: 5, sm: 6 }}>
@@ -74,34 +69,54 @@ export const AuthPageContainer = () => {
                             aria-label={AUTH_PAGE.ARIA.AUTH_TABS}
                         >
                             <Tab
+                                id="auth-tab-signup"
                                 label={AUTH_PAGE.TABS.SIGNUP}
                                 value="signup"
+                                aria-controls="auth-tabpanel-signup"
                                 disabled={isSubmitting}
                             />
                             <Tab
+                                id="auth-tab-login"
                                 label={AUTH_PAGE.TABS.LOGIN}
                                 value="login"
+                                aria-controls="auth-tabpanel-login"
                                 disabled={isSubmitting}
                             />
                         </Tabs>
 
-                        {activeTab === 'signup' ? (
-                            <SignupForm
-                                control={signupForm.control}
-                                showPassword={showPassword}
-                                isSubmitting={isSubmitting}
-                                onTogglePassword={handleTogglePassword}
-                                onSubmit={signupForm.handleSubmit}
-                            />
-                        ) : (
-                            <LoginForm
-                                control={loginForm.control}
-                                showPassword={showPassword}
-                                isSubmitting={isSubmitting}
-                                onTogglePassword={handleTogglePassword}
-                                onSubmit={loginForm.handleSubmit}
-                            />
-                        )}
+                        <Box
+                            role="tabpanel"
+                            id="auth-tabpanel-signup"
+                            aria-labelledby="auth-tab-signup"
+                            hidden={activeTab !== 'signup'}
+                        >
+                            {activeTab === 'signup' && (
+                                <SignupForm
+                                    control={signupForm.control}
+                                    showPassword={showPassword}
+                                    isSubmitting={isSubmitting}
+                                    onTogglePassword={handleTogglePassword}
+                                    onSubmit={signupForm.handleSubmit}
+                                />
+                            )}
+                        </Box>
+
+                        <Box
+                            role="tabpanel"
+                            id="auth-tabpanel-login"
+                            aria-labelledby="auth-tab-login"
+                            hidden={activeTab !== 'login'}
+                        >
+                            {activeTab === 'login' && (
+                                <LoginForm
+                                    control={loginForm.control}
+                                    showPassword={showPassword}
+                                    isSubmitting={isSubmitting}
+                                    onTogglePassword={handleTogglePassword}
+                                    onSubmit={loginForm.handleSubmit}
+                                />
+                            )}
+                        </Box>
                     </Stack>
                 </StyledAuthSplitCard>
             </StyledAuthMain>

@@ -1,4 +1,4 @@
-import { Box, Paper } from '@mui/material';
+import { Box, Paper, Typography } from '@mui/material';
 import { alpha, type Palette, styled } from '@mui/material/styles';
 
 const getHeroBackground = (palette: Palette, imageUrl: string) =>
@@ -50,6 +50,17 @@ export const StyledAuthHeroPanel = styled(Box, {
         [breakpoints.up('md')]: {
             ...mixins.flexColumn(),
             justifyContent: 'center',
+        },
+    };
+});
+
+export const StyledAuthHeroTitle = styled(Typography)(({ theme }) => {
+    const { breakpoints, typography } = theme;
+    return {
+        lineHeight: 1.25,
+        [breakpoints.up('md')]: {
+            fontSize: typography.pxToRem(64),
+            lineHeight: 1,
         },
     };
 });
