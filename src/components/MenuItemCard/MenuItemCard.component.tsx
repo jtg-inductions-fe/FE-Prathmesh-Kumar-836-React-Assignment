@@ -59,7 +59,7 @@ export const MenuItemCard = ({
         if (isOutOfStock) {
             return (
                 <StyledOutOfStockButton variant="contained" disabled>
-                    <span>{outOfStockLabel}</span>
+                    {outOfStockLabel}
                     <StyledOutOfStockSubtext variant="caption">
                         {cannotAddLabel}
                     </StyledOutOfStockSubtext>
