@@ -7,10 +7,9 @@ import {
 } from 'react-router';
 
 import { ROUTES } from '@constants';
-import { AuthPageContainer } from '@containers';
 import { useAppSelector } from '@hooks';
-import { MainLayout, RootLayout } from '@layout';
-import { ErrorPage, NotFoundPage } from '@pages';
+import { AuthLayout, MainLayout, RootLayout } from '@layout';
+import { AuthPage, ErrorPage, NotFoundPage } from '@pages';
 
 import { RouteGuard } from './RouteGuard';
 import type { RedirectState } from './routes.types';
@@ -52,8 +51,13 @@ const router = createBrowserRouter([
                 element: <AuthRoute />,
                 children: [
                     {
-                        index: true,
-                        element: <AuthPageContainer />,
+                        element: <AuthLayout />,
+                        children: [
+                            {
+                                index: true,
+                                element: <AuthPage />,
+                            },
+                        ],
                     },
                 ],
             },
