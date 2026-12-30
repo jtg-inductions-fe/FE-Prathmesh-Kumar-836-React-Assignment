@@ -2,24 +2,42 @@ import { type MouseEvent, useState } from 'react';
 
 import { NavLink } from 'react-router';
 
+import MenuIcon from '@mui/icons-material/Menu';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import {
     Avatar,
     Badge,
     Divider,
+    Drawer,
     IconButton,
+    List,
+    ListItemButton,
+    ListItemText,
     Menu,
     MenuItem,
+    Stack,
 } from '@mui/material';
 
-import { Header, type HeaderItem } from '@components';
 import { ROUTES } from '@constants';
 import { useAppDispatch, useAppSelector } from '@hooks';
 import { logout } from '@slices';
 
 import { HEADER_TEXT } from './Header.constants';
+import {
+    StyledAppBar,
+    StyledBrandIconBadge,
+    StyledBrandLink,
+    StyledDesktopNav,
+    StyledMobileMenuButton,
+    StyledNavLink,
+    StyledToolbar,
+} from './Header.styles';
+import type { HeaderItem } from './Header.types';
 
+/**
+ * Connected application navigation bar with role-based links, mobile drawer, cart indicator, and account menu.
+ */
 export const HeaderContainer = () => {
     const dispatch = useAppDispatch();
     const { currentUser } = useAppSelector((state) => state.auth);
@@ -32,6 +50,7 @@ export const HeaderContainer = () => {
         0,
     );
 
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [accountMenuAnchor, setAccountMenuAnchor] =
         useState<HTMLElement | null>(null);
 
@@ -50,6 +69,9 @@ export const HeaderContainer = () => {
             : []),
     ];
 
+    const handleDrawerOpen = () => setIsDrawerOpen(true);
+    const handleDrawerClose = () => setIsDrawerOpen(false);
+
     const handleOpenAccountMenu = (event: MouseEvent<HTMLElement>) => {
         setAccountMenuAnchor(event.currentTarget);
     };
@@ -63,49 +85,108 @@ export const HeaderContainer = () => {
         dispatch(logout());
     };
 
-    const actions = (
-        <>
-            {!isOwner && (
-                <IconButton
-                    component={NavLink}
-                    to={ROUTES.CART}
-                    aria-label={HEADER_TEXT.ARIA.CART}
-                >
-                    <Badge badgeContent={cartItemCount} color="primary">
-                        <ShoppingCartOutlinedIcon />
-                    </Badge>
-                </IconButton>
-            )}
-
-            <IconButton
-                aria-label={HEADER_TEXT.ARIA.ACCOUNT_MENU}
-                onClick={handleOpenAccountMenu}
-                size="small"
-            >
-                <Avatar>{userInitial}</Avatar>
-            </IconButton>
-
-            <Menu
-                anchorEl={accountMenuAnchor}
-                open={Boolean(accountMenuAnchor)}
-                onClose={handleCloseAccountMenu}
-            >
-                <MenuItem disabled>{userName}</MenuItem>
-                <Divider />
-                <MenuItem onClick={handleLogout}>{HEADER_TEXT.LOGOUT}</MenuItem>
-            </Menu>
-        </>
+    const renderBrand = (onClick?: () => void) => (
+        <StyledBrandLink to={ROUTES.RESTAURANTS} onClick={onClick}>
+            <StyledBrandIconBadge component="span">
+                <RestaurantIcon fontSize="small" />
+            </StyledBrandIconBadge>
+            {HEADER_TEXT.BRAND_NAME}
+        </StyledBrandLink>
     );
 
     return (
-        <Header
-            brandName={HEADER_TEXT.BRAND_NAME}
-            brandPath={ROUTES.RESTAURANTS}
-            brandIcon={<RestaurantIcon fontSize="small" />}
-            navItems={navItems}
-            actions={actions}
-            primaryNavAriaLabel={HEADER_TEXT.ARIA.PRIMARY_NAVIGATION}
-            openMenuAriaLabel={HEADER_TEXT.ARIA.OPEN_MENU}
-        />
+        <>
+            <StyledAppBar position="sticky" elevation={0}>
+                <StyledToolbar>
+                    <Stack
+                        direction="row"
+                        alignItems="center"
+                        spacing={2}
+                        sx={{ pl: { xs: 0, sm: 2 } }}
+                    >
+                        <StyledMobileMenuButton
+                            size="small"
+                            aria-label={HEADER_TEXT.ARIA.OPEN_MENU}
+                            onClick={handleDrawerOpen}
+                        >
+                            <MenuIcon />
+                        </StyledMobileMenuButton>
+
+                        {renderBrand()}
+                    </Stack>
+
+                    <StyledDesktopNav
+                        component="nav"
+                        aria-label={HEADER_TEXT.ARIA.PRIMARY_NAVIGATION}
+                    >
+                        {navItems.map((item) => (
+                            <StyledNavLink key={item.path} to={item.path}>
+                                {item.label}
+                            </StyledNavLink>
+                        ))}
+                    </StyledDesktopNav>
+
+                    <Stack direction="row" alignItems="center" spacing={2}>
+                        {!isOwner && (
+                            <IconButton
+                                component={NavLink}
+                                to={ROUTES.CART}
+                                aria-label={HEADER_TEXT.ARIA.CART}
+                            >
+                                <Badge
+                                    badgeContent={cartItemCount}
+                                    color="primary"
+                                >
+                                    <ShoppingCartOutlinedIcon />
+                                </Badge>
+                            </IconButton>
+                        )}
+
+                        <IconButton
+                            aria-label={HEADER_TEXT.ARIA.ACCOUNT_MENU}
+                            onClick={handleOpenAccountMenu}
+                            size="small"
+                        >
+                            <Avatar>{userInitial}</Avatar>
+                        </IconButton>
+
+                        <Menu
+                            anchorEl={accountMenuAnchor}
+                            open={Boolean(accountMenuAnchor)}
+                            onClose={handleCloseAccountMenu}
+                        >
+                            <MenuItem disabled>{userName}</MenuItem>
+                            <Divider />
+                            <MenuItem onClick={handleLogout}>
+                                {HEADER_TEXT.LOGOUT}
+                            </MenuItem>
+                        </Menu>
+                    </Stack>
+                </StyledToolbar>
+            </StyledAppBar>
+
+            <Drawer
+                anchor="left"
+                open={isDrawerOpen}
+                onClose={handleDrawerClose}
+            >
+                <Stack width={260} p={4} spacing={2}>
+                    {renderBrand(handleDrawerClose)}
+                    <Divider />
+                    <List>
+                        {navItems.map((item) => (
+                            <ListItemButton
+                                key={item.path}
+                                component={NavLink}
+                                to={item.path}
+                                onClick={handleDrawerClose}
+                            >
+                                <ListItemText primary={item.label} />
+                            </ListItemButton>
+                        ))}
+                    </List>
+                </Stack>
+            </Drawer>
+        </>
     );
 };

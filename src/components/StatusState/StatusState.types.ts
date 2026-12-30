@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type StatusPageProps = {
+export type StatusStateProps = {
     code?: string;
     title: string;
     description: string;

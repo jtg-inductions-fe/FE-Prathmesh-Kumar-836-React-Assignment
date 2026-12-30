@@ -1,19 +1,15 @@
-import { Suspense } from 'react';
-
 import {
     createBrowserRouter,
     Navigate,
-    Outlet,
     RouterProvider,
     useLocation,
 } from 'react-router';
 
-import { LoadingState } from '@components';
 import { ROUTES } from '@constants';
-import { MainLayoutContainer, ToastContainer } from '@containers';
 import { useAppSelector } from '@hooks';
+import { MainLayout, RootLayout } from '@layout';
+import { ErrorPage, NotFoundPage } from '@pages';
 
-import { ErrorPage, NotFoundPage } from './RouteFallback';
 import { RouteGuard } from './RouteGuard';
 import type { RedirectState } from './routes.types';
 
@@ -29,6 +25,8 @@ const AuthRoute = () => {
 
         return <Navigate to={redirectTarget} replace />;
     }
+
+    return null;
 };
 
 const HomeRedirect = () => {
@@ -42,15 +40,6 @@ const HomeRedirect = () => {
     );
 };
 
-const RootLayout = () => (
-    <>
-        <Suspense fallback={<LoadingState isFullHeight />}>
-            <Outlet />
-        </Suspense>
-        <ToastContainer />
-    </>
-);
-
 const router = createBrowserRouter([
     {
         element: <RootLayout />,
@@ -63,7 +52,7 @@ const router = createBrowserRouter([
             {
                 element: (
                     <RouteGuard>
-                        <MainLayoutContainer />
+                        <MainLayout />
                     </RouteGuard>
                 ),
                 children: [

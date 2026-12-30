@@ -43,25 +43,6 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => {
     };
 });
 
-export const StyledToolbarGroup = styled(Stack, {
-    shouldForwardProp: (prop) => prop !== 'hasStartPadding',
-})<{ hasStartPadding?: boolean }>(({ theme, hasStartPadding }) => {
-    const { breakpoints, spacing } = theme;
-    return {
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: spacing(2),
-        ...(hasStartPadding && {
-            paddingInlineStart: 0,
-            [breakpoints.up('sm')]: {
-                paddingInlineStart: spacing(2),
-            },
-        }),
-    };
-});
-
 export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
     const { breakpoints } = theme;
     return {
@@ -132,14 +113,5 @@ export const StyledNavLink = styled(NavLink)(({ theme }) => {
             textDecorationThickness: '2px',
             textUnderlineOffset: spacing(2),
         },
-    };
-});
-
-export const StyledDrawerContent = styled(Stack)(({ theme }) => {
-    const { spacing, typography } = theme;
-    return {
-        width: typography.pxToRem(260),
-        padding: spacing(4),
-        gap: spacing(2),
     };
 });

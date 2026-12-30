@@ -3,49 +3,20 @@ import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router';
 import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import SearchOffOutlinedIcon from '@mui/icons-material/SearchOffOutlined';
 
-import { StatusPage } from '@components';
+import { StatusState } from '@components';
 import { ROUTES } from '@constants';
 
-import { ROUTE_FALLBACK_COPY } from './RouteFallback.constants';
-
-const useGoHomeHandler = () => {
-    const navigate = useNavigate();
-
-    return () => {
-        void navigate(ROUTES.ROOT, { replace: true });
-    };
-};
+import { ERROR_PAGE } from './ErrorPage.constants';
 
 /**
- * Fallback view rendered for unmatched routes (`*`).
- */
-export const NotFoundPage = () => {
-    const handleGoHome = useGoHomeHandler();
-
-    return (
-        <StatusPage
-            code={ROUTE_FALLBACK_COPY.NOT_FOUND.CODE}
-            title={ROUTE_FALLBACK_COPY.NOT_FOUND.TITLE}
-            description={ROUTE_FALLBACK_COPY.NOT_FOUND.DESCRIPTION}
-            icon={<SearchOffOutlinedIcon fontSize="large" />}
-            primaryActionLabel={ROUTE_FALLBACK_COPY.ACTIONS.GO_HOME}
-            handlePrimaryAction={handleGoHome}
-        />
-    );
-};
-
-/**
- * Route error boundary view rendered via `errorElement` in the data router.
+ * Route error boundary page rendered via `errorElement` in the data router.
  */
 export const ErrorPage = () => {
     const error = useRouteError();
     const navigate = useNavigate();
-    const handleGoHome = useGoHomeHandler();
 
     const isNotFoundError = isRouteErrorResponse(error) && error.status === 404;
-    const copy = isNotFoundError
-        ? ROUTE_FALLBACK_COPY.NOT_FOUND
-        : ROUTE_FALLBACK_COPY.ERROR;
+    const copy = isNotFoundError ? ERROR_PAGE.NOT_FOUND : ERROR_PAGE.GENERIC;
 
     let description: string = copy.DESCRIPTION;
     if (!isNotFoundError) {
@@ -56,12 +27,16 @@ export const ErrorPage = () => {
         }
     }
 
+    const handleGoHome = () => {
+        void navigate(ROUTES.ROOT, { replace: true });
+    };
+
     const handleReload = () => {
         void navigate(0);
     };
 
     return (
-        <StatusPage
+        <StatusState
             code={copy.CODE}
             title={copy.TITLE}
             description={description}
@@ -72,10 +47,10 @@ export const ErrorPage = () => {
                     <ErrorOutlineOutlinedIcon fontSize="large" />
                 )
             }
-            primaryActionLabel={ROUTE_FALLBACK_COPY.ACTIONS.GO_HOME}
+            primaryActionLabel={ERROR_PAGE.ACTIONS.GO_HOME}
             handlePrimaryAction={handleGoHome}
             secondaryActionLabel={
-                isNotFoundError ? undefined : ROUTE_FALLBACK_COPY.ACTIONS.RELOAD
+                isNotFoundError ? undefined : ERROR_PAGE.ACTIONS.RELOAD
             }
             handleSecondaryAction={isNotFoundError ? undefined : handleReload}
         />

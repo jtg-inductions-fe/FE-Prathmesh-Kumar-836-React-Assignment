@@ -1,11 +1,11 @@
-export const ROUTE_FALLBACK_COPY = {
+export const ERROR_PAGE = {
     NOT_FOUND: {
         CODE: '404',
         TITLE: 'Page not found',
         DESCRIPTION:
             'The page you are looking for does not exist or may have been moved.',
     },
-    ERROR: {
+    GENERIC: {
         CODE: 'Oops',
         TITLE: 'Something went wrong',
         DESCRIPTION:

@@ -4,14 +4,14 @@ import {
     StyledStatusActions,
     StyledStatusCard,
     StyledStatusIconBadge,
-    StyledStatusPageWrapper,
-} from './StatusPage.styles';
-import type { StatusPageProps } from './StatusPage.types';
+    StyledStatusRoot,
+} from './StatusState.styles';
+import type { StatusStateProps } from './StatusState.types';
 
 /**
- * Shared centered status page used for Not Found and Route Error fallbacks.
+ * Reusable centered status card for fallback, empty-route, and error states.
  */
-export const StatusPage = ({
+export const StatusState = ({
     code,
     title,
     description,
@@ -20,8 +20,8 @@ export const StatusPage = ({
     handlePrimaryAction,
     secondaryActionLabel,
     handleSecondaryAction,
-}: StatusPageProps) => (
-    <StyledStatusPageWrapper component="main">
+}: StatusStateProps) => (
+    <StyledStatusRoot component="main">
         <StyledStatusCard elevation={0}>
             <StyledStatusIconBadge>{icon}</StyledStatusIconBadge>
             {code && (
@@ -46,5 +46,5 @@ export const StatusPage = ({
                 )}
             </StyledStatusActions>
         </StyledStatusCard>
-    </StyledStatusPageWrapper>
+    </StyledStatusRoot>
 );

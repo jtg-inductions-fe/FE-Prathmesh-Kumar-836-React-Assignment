@@ -1,7 +1,7 @@
 import { Avatar, Paper, Stack, type StackProps } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
-export const StyledStatusPageWrapper = styled(Stack)<StackProps<'main'>>(({
+export const StyledStatusRoot = styled(Stack)<StackProps<'main'>>(({
     theme,
 }) => {
     const { spacing } = theme;
