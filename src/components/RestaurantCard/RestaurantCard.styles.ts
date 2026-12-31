@@ -70,14 +70,12 @@ export const StyledCardOverlayButton = styled(IconButton, {
     };
 });
 
-export const StyledCardActionArea = styled(CardActionArea)(({ theme }) => {
-    const { mixins } = theme;
-    return {
-        ...mixins.flexColumn(),
-        alignItems: 'stretch',
-        justifyContent: 'flex-start',
-        height: '100%',
-    };
+export const StyledCardActionArea = styled(CardActionArea)({
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    justifyContent: 'flex-start',
+    height: '100%',
 }) as <C extends React.ElementType>(
     props: CardActionAreaProps<C, { component?: C }>,
 ) => React.ReactElement;
@@ -141,9 +139,10 @@ export const StyledRatingIcon = styled(StarRoundedIcon)(({ theme }) => {
 });
 
 export const StyledCardContent = styled(CardContent)(({ theme }) => {
-    const { spacing, mixins, breakpoints } = theme;
+    const { spacing, breakpoints } = theme;
     return {
-        ...mixins.flexColumn(),
+        display: 'flex',
+        flexDirection: 'column',
         gap: spacing(1),
         padding: spacing(3, 2.5, 2.5),
         '&:last-child': {
@@ -159,10 +158,12 @@ export const StyledCardContent = styled(CardContent)(({ theme }) => {
 });
 
 export const StyledTitleRow = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
+        display: 'flex',
         flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(2),
     };
 });
