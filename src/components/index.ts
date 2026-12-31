@@ -6,6 +6,13 @@ export type { FormTextFieldProps } from './FormTextField';
 export { FormTextField } from './FormTextField';
 export type { LoadingStateProps } from './LoadingState';
 export { LoadingState } from './LoadingState';
+export type {
+    RestaurantCardDietaryType,
+    RestaurantCardProps,
+} from './RestaurantCard';
+export { RestaurantCard } from './RestaurantCard';
+export type { FilterOption, SearchFilterBarProps } from './SearchFilterBar';
+export { SearchFilterBar } from './SearchFilterBar';
 export type { StatusStateProps } from './StatusState';
 export { StatusState } from './StatusState';
 export type { ToastProps } from './Toast';

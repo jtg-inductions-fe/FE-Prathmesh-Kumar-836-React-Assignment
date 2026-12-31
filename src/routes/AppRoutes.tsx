@@ -9,7 +9,7 @@ import {
 import { ROUTES } from '@constants';
 import { useAppSelector } from '@hooks';
 import { AuthLayout, MainLayout, RootLayout } from '@layout';
-import { AuthPage, ErrorPage, NotFoundPage } from '@pages';
+import { AuthPage, DiscoveryPage, ErrorPage, NotFoundPage } from '@pages';
 
 import { RouteGuard } from './RouteGuard';
 import type { RedirectState } from './routes.types';
@@ -68,6 +68,10 @@ const router = createBrowserRouter([
                     </RouteGuard>
                 ),
                 children: [
+                    {
+                        path: ROUTES.RESTAURANTS,
+                        element: <DiscoveryPage />,
+                    },
                     {
                         element: <RouteGuard allowedRoles={['customer']} />,
                         children: [],
