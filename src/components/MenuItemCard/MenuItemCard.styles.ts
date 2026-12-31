@@ -78,11 +78,11 @@ export const StyledMenuItemBody = styled(Stack)(({ theme }) => {
 });
 
 export const StyledMenuItemHeader = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
         alignItems: 'flex-start',
+        justifyContent: 'space-between',
         gap: spacing(2),
     };
 });
@@ -107,10 +107,11 @@ export const StyledMenuItemDescription = styled(Typography)(({ theme }) => {
 });
 
 export const StyledMenuItemMeta = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(2),
         marginTop: spacing(0.5),
     };
@@ -143,12 +144,12 @@ export const StyledStockChip = styled(Chip, {
 });
 
 export const StyledMenuItemFooter = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
         flexWrap: 'wrap',
         alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(2),
     };
 });
