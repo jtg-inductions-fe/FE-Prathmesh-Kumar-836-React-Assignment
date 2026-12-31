@@ -19,11 +19,12 @@ export const StyledSummaryCard = styled(Card)(({ theme }) => {
 });
 
 export const StyledSummaryRow = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
+        display: 'flex',
         flexDirection: 'row',
         alignItems: 'flex-start',
+        justifyContent: 'space-between',
         gap: spacing(2),
     };
 });

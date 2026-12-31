@@ -30,14 +30,15 @@ export const StyledBackButton = styled(Button)(({ theme }) => {
 }) as typeof Button;
 
 export const StyledCartHeader = styled(Stack)(({ theme }) => {
-    const { spacing, breakpoints, mixins } = theme;
+    const { spacing, breakpoints } = theme;
     return {
+        display: 'flex',
         alignItems: 'flex-start',
         gap: spacing(2),
         [breakpoints.up('sm')]: {
-            ...mixins.flexBetween(),
             flexDirection: 'row',
             alignItems: 'center',
+            justifyContent: 'space-between',
         },
     };
 });
@@ -92,10 +93,12 @@ export const StyledMobileCheckoutBar = styled(Paper)(({ theme }) => {
 });
 
 export const StyledMobileCheckoutContent = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
+        display: 'flex',
         flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(2),
         padding: spacing(2, 3),
     };

@@ -55,20 +55,20 @@ export const StyledCartItemBody = styled(Stack)(({ theme }) => {
 });
 
 export const StyledCartItemTop = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
         alignItems: 'flex-start',
+        justifyContent: 'space-between',
         gap: spacing(1.5),
     };
 });
 
 export const StyledCartItemTitleRow = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexAlignCenter(),
         flexDirection: 'row',
+        alignItems: 'center',
         gap: spacing(1),
         minWidth: 0,
     };
@@ -85,11 +85,12 @@ export const StyledCartItemTitle = styled(Typography)<TypographyProps<'h2'>>(({
 });
 
 export const StyledCartItemFooter = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
         flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(1.5),
         marginTop: spacing(0.5),
     };
