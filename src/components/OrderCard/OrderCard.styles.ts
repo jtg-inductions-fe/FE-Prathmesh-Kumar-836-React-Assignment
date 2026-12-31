@@ -41,15 +41,15 @@ export const StyledOrderSummary = styled(AccordionSummary)(({ theme }) => {
 });
 
 export const StyledOrderSummaryContent = styled(Stack)(({ theme }) => {
-    const { spacing, breakpoints, mixins } = theme;
+    const { spacing, breakpoints } = theme;
     return {
         width: '100%',
         paddingRight: spacing(1.5),
         gap: spacing(0.75),
         [breakpoints.up('sm')]: {
-            ...mixins.flexBetween(),
             flexDirection: 'row',
             alignItems: 'center',
+            justifyContent: 'space-between',
             gap: spacing(2),
         },
     };
@@ -65,21 +65,21 @@ export const StyledOrderPrimaryInfo = styled(Stack)(({ theme }) => {
 });
 
 export const StyledOrderMobileTopRow = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(1.5),
     };
 });
 
 export const StyledOrderTitleGroup = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexAlignCenter(),
         flexDirection: 'row',
         flexWrap: 'wrap',
+        alignItems: 'center',
         gap: spacing(0.75),
         minWidth: 0,
     };
@@ -128,13 +128,13 @@ export const StyledOrderDesktopDate = styled(Typography)(({ theme }) => {
 });
 
 export const StyledOrderDesktopMeta = styled(Stack)(({ theme }) => {
-    const { spacing, breakpoints, mixins } = theme;
+    const { spacing, breakpoints } = theme;
     return {
         display: 'none',
         [breakpoints.up('sm')]: {
-            ...mixins.flexAlignCenter(),
             display: 'flex',
             flexDirection: 'row',
+            alignItems: 'center',
             gap: spacing(2),
             flexShrink: 0,
         },
@@ -215,41 +215,42 @@ export const StyledOrderItemsList = styled(Stack)(({ theme }) => {
 });
 
 export const StyledOrderItemRow = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(1.5),
     };
 });
 
 export const StyledOrderItemLabel = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexAlignCenter(),
         flexDirection: 'row',
+        alignItems: 'center',
         gap: spacing(1),
         minWidth: 0,
     };
 });
 
 export const StyledOrderExtraRow = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(1.5),
     };
 });
 
 export const StyledOrderFooterRow = styled(Stack)(({ theme }) => {
-    const { spacing, mixins } = theme;
+    const { spacing } = theme;
     return {
-        ...mixins.flexBetween(),
         flexDirection: 'row',
         flexWrap: 'wrap',
         alignItems: 'center',
+        justifyContent: 'space-between',
         gap: spacing(1),
         paddingTop: spacing(0.5),
     };
