@@ -41,23 +41,25 @@ import type { HeaderItem } from './Header.types';
  * Connected application navigation bar with role-based links, mobile drawer, cart indicator, and account menu.
  */
 export const HeaderContainer = () => {
+    // Hooks
     const dispatch = useAppDispatch();
     const { isAuthenticated, currentUser } = useAppSelector(
         (state) => state.auth,
     );
     const { items: cartItems } = useAppSelector((state) => state.cart);
 
+    // States
+    const [accountMenuAnchor, setAccountMenuAnchor] =
+        useState<HTMLElement | null>(null);
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+    // Local variables
     const role = currentUser?.role ?? 'customer';
     const userName = currentUser?.name ?? '';
     const cartItemCount = cartItems.reduce(
         (sum, item) => sum + item.quantity,
         0,
     );
-
-    const [accountMenuAnchor, setAccountMenuAnchor] =
-        useState<HTMLElement | null>(null);
-    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-
     const isOwner = role === 'owner';
     const profileGreeting = HEADER_TEXT.PROFILE_GREETING(
         getFirstWord(userName),
@@ -76,6 +78,7 @@ export const HeaderContainer = () => {
             : []),
     ];
 
+    // Handlers
     const handleDrawerOpen = () => setIsDrawerOpen(true);
     const handleDrawerClose = () => setIsDrawerOpen(false);
 
@@ -124,9 +127,7 @@ export const HeaderContainer = () => {
                         <>
                             <StyledDesktopNav
                                 component="nav"
-                                aria-label={
-                                    HEADER_TEXT.ARIA.PRIMARY_NAVIGATION
-                                }
+                                aria-label={HEADER_TEXT.ARIA.PRIMARY_NAVIGATION}
                             >
                                 {navItems.map((item) => (
                                     <StyledNavLink
@@ -159,9 +160,7 @@ export const HeaderContainer = () => {
                                 )}
 
                                 <IconButton
-                                    aria-label={
-                                        HEADER_TEXT.ARIA.ACCOUNT_MENU
-                                    }
+                                    aria-label={HEADER_TEXT.ARIA.ACCOUNT_MENU}
                                     onClick={handleOpenAccountMenu}
                                     size="small"
                                 >

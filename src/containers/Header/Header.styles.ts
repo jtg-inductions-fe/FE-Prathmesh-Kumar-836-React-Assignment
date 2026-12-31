@@ -23,9 +23,11 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
 });
 
 export const StyledToolbar = styled(Toolbar)(({ theme }) => {
-    const { breakpoints, mixins, spacing } = theme;
+    const { breakpoints, spacing } = theme;
     return {
-        ...mixins.flexBetween(),
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
         marginInline: 'auto',
@@ -65,10 +67,10 @@ export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
 });
 
 export const StyledBrandLink = styled(NavLink)(({ theme }) => {
-    const { breakpoints, mixins, palette, spacing, typography } = theme;
+    const { breakpoints, palette, spacing, typography } = theme;
     return {
-        ...mixins.flexAlignCenter(),
         display: 'inline-flex',
+        alignItems: 'center',
         gap: spacing(2),
         textDecoration: 'none',
         color: palette.primary.main,

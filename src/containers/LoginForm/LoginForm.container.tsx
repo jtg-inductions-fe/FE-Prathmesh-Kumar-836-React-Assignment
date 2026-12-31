@@ -1,23 +1,53 @@
-import { useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useRef } from 'react';
+
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import { Button, Stack } from '@mui/material';
 
-import { FormPasswordField, FormTextField } from '@components';
-import { useLoginForm } from '@hooks';
+import { FormTextField } from '@components';
+import { useAppDispatch } from '@hooks';
+import { useLazyGetUsersByEmailQuery } from '@services';
+import {
+    findUserByEmail,
+    type LoginFormValues,
+    loginSchema,
+    loginSuccess,
+    normalizeEmail,
+    showNotification,
+    toAuthUser,
+    verifyUserPassword,
+} from '@slices';
+import { getFirstWord } from '@utils';
 
 import { LOGIN_FORM_MESSAGES, LOGIN_FORM_TEXT } from './LoginForm.constants';
 import type { LoginFormContainerProps } from './LoginForm.types';
 
 /**
- * Connected login form container managing credentials validation, password visibility, and submission.
+ * Connected login form container managing credentials validation and submission.
  */
 export const LoginFormContainer = ({
     onSubmittingChange,
 }: LoginFormContainerProps) => {
-    const [showPassword, setShowPassword] = useState(false);
-    const { control, isSubmitting, handleSubmit } =
-        useLoginForm(LOGIN_FORM_MESSAGES);
+    // Hooks
+    const dispatch = useAppDispatch();
+    const [triggerGetUsersByEmail] = useLazyGetUsersByEmailQuery();
+    const isSubmittingRef = useRef(false);
+    const {
+        control,
+        formState: { isSubmitting },
+        setError,
+        handleSubmit,
+    } = useForm<LoginFormValues>({
+        resolver: zodResolver(loginSchema),
+        defaultValues: {
+            email: '',
+            password: '',
+        },
+        mode: 'onTouched',
+    });
 
+    // Effects
     useEffect(() => {
         onSubmittingChange?.(isSubmitting);
 
@@ -26,11 +56,89 @@ export const LoginFormContainer = ({
         };
     }, [isSubmitting, onSubmittingChange]);
 
+    // Handlers
+    const handleLoginValid = async (values: LoginFormValues) => {
+        if (isSubmittingRef.current) {
+            return;
+        }
+
+        isSubmittingRef.current = true;
+        const normalizedEmail = normalizeEmail(values.email);
+
+        try {
+            const matchingUsers = await triggerGetUsersByEmail(
+                normalizedEmail,
+                false,
+            ).unwrap();
+            const existingUser = findUserByEmail(
+                matchingUsers,
+                normalizedEmail,
+            );
+
+            if (!existingUser) {
+                setError('email', {
+                    type: 'manual',
+                    message: LOGIN_FORM_MESSAGES.ACCOUNT_NOT_FOUND_FIELD,
+                });
+                dispatch(
+                    showNotification({
+                        message: LOGIN_FORM_MESSAGES.ACCOUNT_NOT_FOUND_TOAST,
+                        severity: 'error',
+                    }),
+                );
+                return;
+            }
+
+            const isPasswordValid = await verifyUserPassword(
+                normalizedEmail,
+                values.password,
+                existingUser.password,
+            );
+
+            if (!isPasswordValid) {
+                setError('password', {
+                    type: 'manual',
+                    message: LOGIN_FORM_MESSAGES.INVALID_PASSWORD_FIELD,
+                });
+                dispatch(
+                    showNotification({
+                        message: LOGIN_FORM_MESSAGES.INVALID_PASSWORD_TOAST,
+                        severity: 'error',
+                    }),
+                );
+                return;
+            }
+
+            dispatch(loginSuccess(toAuthUser(existingUser)));
+            dispatch(
+                showNotification({
+                    message: LOGIN_FORM_MESSAGES.SUCCESS(
+                        getFirstWord(existingUser.name),
+                    ),
+                    severity: 'success',
+                }),
+            );
+        } catch {
+            dispatch(
+                showNotification({
+                    message: LOGIN_FORM_MESSAGES.REQUEST_ERROR,
+                    severity: 'error',
+                }),
+            );
+        } finally {
+            isSubmittingRef.current = false;
+        }
+    };
+
+    const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+        void handleSubmit(handleLoginValid)(event);
+    };
+
     return (
         <Stack
             component="form"
             noValidate
-            onSubmit={handleSubmit}
+            onSubmit={handleFormSubmit}
             spacing={2.5}
             flex={1}
         >
@@ -45,15 +153,15 @@ export const LoginFormContainer = ({
                 fullWidth
             />
 
-            <FormPasswordField
+            <FormTextField
                 name="password"
                 control={control}
                 label={LOGIN_FORM_TEXT.PASSWORD_LABEL}
+                type="password"
                 autoComplete="current-password"
-                showPassword={showPassword}
                 disabled={isSubmitting}
                 required
-                onTogglePassword={() => setShowPassword((prev) => !prev)}
+                fullWidth
             />
 
             <Button

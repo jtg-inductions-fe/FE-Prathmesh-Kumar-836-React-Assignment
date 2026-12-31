@@ -2,8 +2,6 @@ export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
 export type { EmptyStateProps } from './EmptyState';
 export { EmptyState } from './EmptyState';
-export type { FormPasswordFieldProps } from './FormPasswordField';
-export { FormPasswordField } from './FormPasswordField';
 export type { FormTextFieldProps } from './FormTextField';
 export { FormTextField } from './FormTextField';
 export type { LoadingStateProps } from './LoadingState';

@@ -8,4 +8,5 @@ export type FormTextFieldProps<TFieldValues extends FieldValues> = Omit<
 > & {
     name: Path<TFieldValues>;
     control: Control<TFieldValues>;
+    toggleAriaLabel?: string;
 };

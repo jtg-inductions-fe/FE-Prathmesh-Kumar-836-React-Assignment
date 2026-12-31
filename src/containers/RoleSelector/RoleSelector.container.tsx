@@ -1,17 +1,9 @@
 import { Controller } from 'react-hook-form';
 
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { FormControl } from '@mui/material';
+import { FormControl, FormLabel, Radio, Typography } from '@mui/material';
 
 import { ROLE_SELECTOR } from './RoleSelector.constants';
-import {
-    StyledRoleCard,
-    StyledRoleGrid,
-    StyledRoleLabel,
-    StyledRoleLegend,
-    StyledRoleRadio,
-    StyledSelectedBadge,
-} from './RoleSelector.styles';
+import { StyledRoleCard, StyledRoleGrid } from './RoleSelector.styles';
 import type { RoleSelectorContainerProps } from './RoleSelector.types';
 
 /**
@@ -26,39 +18,31 @@ export const RoleSelectorContainer = ({
         control={control}
         render={({ field }) => (
             <FormControl component="fieldset" disabled={disabled}>
-                <StyledRoleLegend component="legend">
+                <FormLabel component="legend">
                     {ROLE_SELECTOR.HEADING}
-                </StyledRoleLegend>
+                </FormLabel>
 
                 <StyledRoleGrid
                     value={field.value}
                     onChange={(_event, nextValue) => field.onChange(nextValue)}
                 >
-                    {ROLE_SELECTOR.OPTIONS.map((option) => {
-                        const isSelected = field.value === option.value;
-                        return (
-                            <StyledRoleCard
-                                key={option.value}
-                                component="label"
-                                selected={isSelected}
+                    {ROLE_SELECTOR.OPTIONS.map((option) => (
+                        <StyledRoleCard
+                            key={option.value}
+                            component="label"
+                            selected={field.value === option.value}
+                            disabled={disabled}
+                        >
+                            <Radio
+                                value={option.value}
+                                size="small"
                                 disabled={disabled}
-                            >
-                                <StyledRoleRadio
-                                    value={option.value}
-                                    size="small"
-                                    disabled={disabled}
-                                />
-                                <StyledRoleLabel variant="body2">
-                                    {option.label}
-                                </StyledRoleLabel>
-                                {isSelected && (
-                                    <StyledSelectedBadge aria-hidden="true">
-                                        <CheckCircleIcon fontSize="small" />
-                                    </StyledSelectedBadge>
-                                )}
-                            </StyledRoleCard>
-                        );
-                    })}
+                            />
+                            <Typography variant="subtitle2">
+                                {option.label}
+                            </Typography>
+                        </StyledRoleCard>
+                    ))}
                 </StyledRoleGrid>
             </FormControl>
         )}

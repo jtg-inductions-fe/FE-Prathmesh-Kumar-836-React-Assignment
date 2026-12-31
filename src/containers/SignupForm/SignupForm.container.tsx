@@ -1,24 +1,59 @@
-import { useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useRef } from 'react';
+
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import { Button, Stack } from '@mui/material';
 
-import { FormPasswordField, FormTextField } from '@components';
-import { useSignupForm } from '@hooks';
+import { FormTextField } from '@components';
+import { useAppDispatch } from '@hooks';
+import { useCreateUserMutation, useLazyGetUsersByEmailQuery } from '@services';
+import {
+    type AuthUser,
+    findUserByEmail,
+    hashUserPassword,
+    normalizeEmail,
+    showNotification,
+    type SignupFormValues,
+    signupSchema,
+    signupSuccess,
+    toAuthUser,
+} from '@slices';
+import { getFirstWord } from '@utils';
 
 import { SIGNUP_FORM_MESSAGES, SIGNUP_FORM_TEXT } from './SignupForm.constants';
 import type { SignupFormContainerProps } from './SignupForm.types';
 import { RoleSelectorContainer } from '../RoleSelector';
 
 /**
- * Connected sign-up form container managing role selection, validation, password visibility, and submission.
+ * Connected sign-up form container managing role selection, validation, and submission.
  */
 export const SignupFormContainer = ({
     onSubmittingChange,
 }: SignupFormContainerProps) => {
-    const [showPassword, setShowPassword] = useState(false);
-    const { control, isSubmitting, handleSubmit } =
-        useSignupForm(SIGNUP_FORM_MESSAGES);
+    // Hooks
+    const dispatch = useAppDispatch();
+    const [triggerGetUsersByEmail] = useLazyGetUsersByEmailQuery();
+    const [createUser] = useCreateUserMutation();
+    const isSubmittingRef = useRef(false);
+    const {
+        control,
+        formState: { isSubmitting },
+        setError,
+        handleSubmit,
+    } = useForm<SignupFormValues>({
+        resolver: zodResolver(signupSchema),
+        defaultValues: {
+            role: 'customer',
+            firstName: '',
+            lastName: '',
+            email: '',
+            password: '',
+        },
+        mode: 'onTouched',
+    });
 
+    // Effects
     useEffect(() => {
         onSubmittingChange?.(isSubmitting);
 
@@ -27,11 +62,86 @@ export const SignupFormContainer = ({
         };
     }, [isSubmitting, onSubmittingChange]);
 
+    // Handlers
+    const handleSignupValid = async (values: SignupFormValues) => {
+        if (isSubmittingRef.current) {
+            return;
+        }
+
+        isSubmittingRef.current = true;
+        const normalizedEmail = normalizeEmail(values.email);
+
+        try {
+            const matchingUsers = await triggerGetUsersByEmail(
+                normalizedEmail,
+                false,
+            ).unwrap();
+            const existingUser = findUserByEmail(
+                matchingUsers,
+                normalizedEmail,
+            );
+
+            if (existingUser) {
+                setError('email', {
+                    type: 'manual',
+                    message: SIGNUP_FORM_MESSAGES.EMAIL_EXISTS_FIELD,
+                });
+                dispatch(
+                    showNotification({
+                        message: SIGNUP_FORM_MESSAGES.EMAIL_EXISTS_TOAST,
+                        severity: 'error',
+                    }),
+                );
+                return;
+            }
+
+            const newAuthUser: AuthUser = {
+                id: crypto.randomUUID(),
+                name: `${values.firstName.trim()} ${values.lastName.trim()}`,
+                email: normalizedEmail,
+                role: values.role,
+                createdAt: new Date().toISOString(),
+            };
+            const passwordDigest = await hashUserPassword(
+                normalizedEmail,
+                values.password,
+            );
+
+            const createdUser = await createUser({
+                ...newAuthUser,
+                password: passwordDigest,
+            }).unwrap();
+
+            dispatch(signupSuccess(toAuthUser(createdUser)));
+            dispatch(
+                showNotification({
+                    message: SIGNUP_FORM_MESSAGES.SUCCESS(
+                        getFirstWord(createdUser.name),
+                    ),
+                    severity: 'success',
+                }),
+            );
+        } catch {
+            dispatch(
+                showNotification({
+                    message: SIGNUP_FORM_MESSAGES.REQUEST_ERROR,
+                    severity: 'error',
+                }),
+            );
+        } finally {
+            isSubmittingRef.current = false;
+        }
+    };
+
+    const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+        void handleSubmit(handleSignupValid)(event);
+    };
+
     return (
         <Stack
             component="form"
             noValidate
-            onSubmit={handleSubmit}
+            onSubmit={handleFormSubmit}
             spacing={2.5}
             flex={1}
         >
@@ -68,15 +178,15 @@ export const SignupFormContainer = ({
                 fullWidth
             />
 
-            <FormPasswordField
+            <FormTextField
                 name="password"
                 control={control}
                 label={SIGNUP_FORM_TEXT.PASSWORD_LABEL}
+                type="password"
                 autoComplete="new-password"
-                showPassword={showPassword}
                 disabled={isSubmitting}
                 required
-                onTogglePassword={() => setShowPassword((prev) => !prev)}
+                fullWidth
             />
 
             <Button

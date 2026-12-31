@@ -7,9 +7,11 @@ const getHeroBackground = (palette: Palette, imageUrl: string) =>
 export const StyledAuthMain = styled(Box, {
     shouldForwardProp: (prop) => prop !== 'imageUrl',
 })<{ imageUrl: string }>(({ theme, imageUrl }) => {
-    const { palette, spacing, breakpoints, mixins } = theme;
+    const { palette, spacing, breakpoints } = theme;
     return {
-        ...mixins.flexCenter(),
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         flex: 1,
         padding: spacing(4),
         [breakpoints.down('md')]: {
@@ -39,7 +41,7 @@ export const StyledAuthSplitCard = styled(Paper)(({ theme }) => {
 export const StyledAuthHeroPanel = styled(Box, {
     shouldForwardProp: (prop) => prop !== 'imageUrl',
 })<{ imageUrl: string }>(({ theme, imageUrl }) => {
-    const { palette, spacing, breakpoints, mixins } = theme;
+    const { palette, spacing, breakpoints } = theme;
     return {
         display: 'none',
         padding: spacing(8),
@@ -48,7 +50,8 @@ export const StyledAuthHeroPanel = styled(Box, {
         backgroundPosition: 'center',
         color: palette.common.white,
         [breakpoints.up('md')]: {
-            ...mixins.flexColumn(),
+            display: 'flex',
+            flexDirection: 'column',
             justifyContent: 'center',
         },
     };

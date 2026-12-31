@@ -58,9 +58,6 @@ export const LAYOUT = {
         MOBILE: 56,
         DESKTOP: 64,
     },
-    FORM_CONTROL: {
-        HEIGHT: 48,
-    },
     borderRadius: {
         sm: 6,
         md: 8,
