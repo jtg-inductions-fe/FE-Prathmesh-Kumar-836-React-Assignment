@@ -10,8 +10,6 @@ import { useAppDispatch } from '@hooks';
 import { useLazyGetUsersByEmailQuery } from '@services';
 import {
     findUserByEmail,
-    type LoginFormValues,
-    loginSchema,
     loginSuccess,
     normalizeEmail,
     showNotification,
@@ -21,6 +19,7 @@ import {
 import { getFirstWord } from '@utils';
 
 import { LOGIN_FORM_MESSAGES, LOGIN_FORM_TEXT } from './LoginForm.constants';
+import { type LoginFormValues, loginSchema } from './LoginForm.schemas';
 import type { LoginFormContainerProps } from './LoginForm.types';
 
 /**

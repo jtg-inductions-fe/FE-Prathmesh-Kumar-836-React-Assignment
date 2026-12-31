@@ -13,3 +13,24 @@ export const LOGIN_FORM_MESSAGES = {
     SUCCESS: (name: string) => `Welcome back, ${name}!`,
     REQUEST_ERROR: 'Unable to connect to the server. Please try again.',
 } as const;
+
+export const LOGIN_VALIDATION_LENGTH = {
+    EMAIL: {
+        MAX: 254,
+    },
+    PASSWORD: {
+        MAX: 64,
+    },
+} as const;
+
+export const LOGIN_VALIDATION_MESSAGES = {
+    EMAIL: {
+        REQUIRED: 'Email is required',
+        INVALID: 'Enter a valid email address',
+        MAX: `Email must be at most ${LOGIN_VALIDATION_LENGTH.EMAIL.MAX} characters`,
+    },
+    PASSWORD: {
+        REQUIRED: 'Password is required',
+        MAX: `Password must be at most ${LOGIN_VALIDATION_LENGTH.PASSWORD.MAX} characters`,
+    },
+} as const;

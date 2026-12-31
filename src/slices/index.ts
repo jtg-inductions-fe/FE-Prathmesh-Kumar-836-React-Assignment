@@ -5,22 +5,13 @@ import { ordersReducer } from './orders';
 import { restaurantsReducer } from './restaurants';
 import { uiReducer } from './ui';
 
-export type {
-    AuthSliceState,
-    AuthUser,
-    LoginFormValues,
-    SignupFormValues,
-    User,
-    UserRole,
-} from './auth';
+export type { AuthSliceState, AuthUser, User, UserRole } from './auth';
 export {
     findUserByEmail,
     hashUserPassword,
-    loginSchema,
     loginSuccess,
     logout,
     normalizeEmail,
-    signupSchema,
     signupSuccess,
     toAuthUser,
     verifyUserPassword,

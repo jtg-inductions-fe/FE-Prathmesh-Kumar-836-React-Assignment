@@ -14,14 +14,13 @@ import {
     hashUserPassword,
     normalizeEmail,
     showNotification,
-    type SignupFormValues,
-    signupSchema,
     signupSuccess,
     toAuthUser,
 } from '@slices';
 import { getFirstWord } from '@utils';
 
 import { SIGNUP_FORM_MESSAGES, SIGNUP_FORM_TEXT } from './SignupForm.constants';
+import { type SignupFormValues, signupSchema } from './SignupForm.schemas';
 import type { SignupFormContainerProps } from './SignupForm.types';
 import { RoleSelectorContainer } from '../RoleSelector';
 
