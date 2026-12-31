@@ -7,7 +7,6 @@ export const API_ENDPOINTS = {
     RESTAURANTS: '/restaurants',
     MENU_ITEMS: '/menuItems',
     ORDERS: '/orders',
-    COUPONS: '/coupons',
 } as const;
 
 export const API_TAGS = {

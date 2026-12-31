@@ -13,7 +13,9 @@ import {
 import { ROUTES } from '@constants';
 import { RestaurantFormDialogContainer } from '@containers';
 import { useAppSelector, useDebouncedValue, useRestaurantCrud } from '@hooks';
+import { useGetRestaurantsQuery } from '@services';
 import type { DietaryType } from '@slices';
+import { mergeRecordsById } from '@utils';
 
 import {
     DEFAULT_RESTAURANT_RATING,
@@ -40,8 +42,21 @@ const matchesDietaryFilter = (
  */
 export const DiscoveryPage = () => {
     const currentUser = useAppSelector((state) => state.auth.currentUser);
-    const restaurants = useAppSelector(
+    const reduxRestaurants = useAppSelector(
         (state) => state.restaurants.restaurants,
+    );
+    const { data: apiRestaurants, isError: isRestaurantsError } =
+        useGetRestaurantsQuery(undefined, {
+            refetchOnMountOrArgChange: true,
+        });
+
+    const restaurants = useMemo(
+        () =>
+            mergeRecordsById(
+                reduxRestaurants,
+                !isRestaurantsError ? apiRestaurants : undefined,
+            ),
+        [apiRestaurants, isRestaurantsError, reduxRestaurants],
     );
 
     const isOwner = currentUser?.role === 'owner';

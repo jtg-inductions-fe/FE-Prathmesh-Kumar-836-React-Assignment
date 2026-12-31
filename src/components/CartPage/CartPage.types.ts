@@ -19,6 +19,7 @@ export type CartPageProps = {
     totalAmount: number;
     paymentMethodLabel: string;
     backPath: string;
+    isPlacingOrder?: boolean;
     onIncrementItem: (menuItemId: string) => void;
     onDecrementItem: (menuItemId: string) => void;
     onRemoveItem: (menuItemId: string) => void;

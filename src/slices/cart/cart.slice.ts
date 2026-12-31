@@ -54,8 +54,11 @@ const cartSlice = createSlice({
     reducers: {
         addToCart: (state, action: PayloadAction<AddToCartPayload>) => {
             const { restaurantId, menuItemId, maxStock } = action.payload;
+            const normalizedMaxStock = Number.isFinite(maxStock)
+                ? Math.max(0, Math.trunc(maxStock))
+                : 0;
 
-            if (maxStock <= 0) {
+            if (!restaurantId || !menuItemId || normalizedMaxStock <= 0) {
                 return;
             }
 
@@ -71,7 +74,12 @@ const cartSlice = createSlice({
             );
 
             if (existingItem) {
-                if (existingItem.quantity < maxStock) {
+                if (existingItem.quantity > normalizedMaxStock) {
+                    existingItem.quantity = normalizedMaxStock;
+                    return;
+                }
+
+                if (existingItem.quantity < normalizedMaxStock) {
                     existingItem.quantity += 1;
                 }
                 return;

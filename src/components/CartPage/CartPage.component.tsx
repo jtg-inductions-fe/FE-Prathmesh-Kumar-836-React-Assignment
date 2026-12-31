@@ -35,6 +35,7 @@ export const CartPage = ({
     totalAmount,
     paymentMethodLabel,
     backPath,
+    isPlacingOrder = false,
     onIncrementItem,
     onDecrementItem,
     onRemoveItem,
@@ -93,6 +94,7 @@ export const CartPage = ({
                         variant="outlined"
                         color="error"
                         size="small"
+                        disabled={isPlacingOrder}
                         startIcon={
                             <DeleteOutlineOutlinedIcon fontSize="small" />
                         }
@@ -132,6 +134,7 @@ export const CartPage = ({
                         totalAmount={totalAmount}
                         paymentMethodLabel={paymentMethodLabel}
                         restaurantPath={restaurantPath}
+                        isPlacingOrder={isPlacingOrder}
                         onPlaceOrder={onPlaceOrder}
                     />
                 </StyledCartContentGrid>
@@ -151,9 +154,12 @@ export const CartPage = ({
                     <Button
                         variant="contained"
                         size="medium"
+                        disabled={isPlacingOrder}
                         onClick={onPlaceOrder}
                     >
-                        {CART_PAGE_TEXT.PLACE_ORDER_LABEL}
+                        {isPlacingOrder
+                            ? CART_PAGE_TEXT.PLACING_ORDER_LABEL
+                            : CART_PAGE_TEXT.PLACE_ORDER_LABEL}
                     </Button>
                 </StyledMobileCheckoutContent>
             </StyledMobileCheckoutBar>

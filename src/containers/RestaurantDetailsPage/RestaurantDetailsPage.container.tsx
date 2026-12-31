@@ -23,7 +23,9 @@ import {
     useMenuItemCrud,
     useStoreHoursEditor,
 } from '@hooks';
+import { useGetMenuItemsQuery, useGetRestaurantsQuery } from '@services';
 import { MENU_CATEGORIES } from '@slices';
+import { mergeRecordsById } from '@utils';
 
 import {
     CART_ADD_NOTIFICATION_GROUP_PREFIX,
@@ -44,10 +46,38 @@ export const RestaurantDetailsPageContainer = () => {
     const navigate = useNavigate();
 
     const currentUser = useAppSelector((state) => state.auth.currentUser);
-    const restaurants = useAppSelector(
+    const reduxRestaurants = useAppSelector(
         (state) => state.restaurants.restaurants,
     );
-    const menuItems = useAppSelector((state) => state.restaurants.menuItems);
+    const reduxMenuItems = useAppSelector(
+        (state) => state.restaurants.menuItems,
+    );
+    const { data: apiRestaurants, isError: isRestaurantsError } =
+        useGetRestaurantsQuery(undefined, {
+            refetchOnMountOrArgChange: true,
+        });
+    const { data: apiMenuItems, isError: isMenuItemsError } =
+        useGetMenuItemsQuery(undefined, {
+            refetchOnMountOrArgChange: true,
+        });
+
+    const restaurants = useMemo(
+        () =>
+            mergeRecordsById(
+                reduxRestaurants,
+                !isRestaurantsError ? apiRestaurants : undefined,
+            ),
+        [apiRestaurants, isRestaurantsError, reduxRestaurants],
+    );
+
+    const menuItems = useMemo(
+        () =>
+            mergeRecordsById(
+                reduxMenuItems,
+                !isMenuItemsError ? apiMenuItems : undefined,
+            ),
+        [apiMenuItems, isMenuItemsError, reduxMenuItems],
+    );
 
     const restaurant = useMemo(
         () => restaurants.find((entry) => entry.id === id) ?? null,
@@ -129,7 +159,6 @@ export const RestaurantDetailsPageContainer = () => {
                 : null,
         [restaurant],
     );
-
     const categoryMenuItems = useMemo<RestaurantDetailsMenuItem[]>(
         () =>
             restaurantMenuItems

@@ -35,3 +35,8 @@ export type Order = {
 export type OrdersSliceState = {
     orders: Order[];
 };
+
+export type UpdateOrderStatusPayload = {
+    orderId: string;
+    status: OrderStatus;
+};

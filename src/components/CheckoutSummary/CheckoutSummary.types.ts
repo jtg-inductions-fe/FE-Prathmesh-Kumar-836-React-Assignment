@@ -5,5 +5,6 @@ export type CheckoutSummaryProps = {
     totalAmount: number;
     paymentMethodLabel: string;
     restaurantPath: string | null;
+    isPlacingOrder?: boolean;
     onPlaceOrder: () => void;
 };

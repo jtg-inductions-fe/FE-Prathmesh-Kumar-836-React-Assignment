@@ -24,6 +24,7 @@ export const CartPageContainer = () => {
             totalAmount={cartPage.totalAmount}
             paymentMethodLabel={CART_CONTAINER_MESSAGES.PAYMENT_METHOD}
             backPath={ROUTES.RESTAURANTS}
+            isPlacingOrder={cartPage.isPlacingOrder}
             onIncrementItem={cartPage.handleIncrementItem}
             onDecrementItem={cartPage.handleDecrementItem}
             onRemoveItem={cartPage.handleRemoveItem}

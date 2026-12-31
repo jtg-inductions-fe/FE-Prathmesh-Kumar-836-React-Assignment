@@ -3,6 +3,7 @@ import { type FormEvent, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
+import { useUpdateRestaurantMutation } from '@services';
 import {
     type DailyStoreHours,
     DEFAULT_STORE_HOURS,
@@ -32,6 +33,7 @@ export const useStoreHoursEditor = ({
     onSuccessMessage,
 }: StoreHoursEditorOptions) => {
     const dispatch = useAppDispatch();
+    const [updateRestaurantRequest] = useUpdateRestaurantMutation();
     const [isStoreHoursOpen, setIsStoreHoursOpen] = useState(false);
 
     const storeHoursForm = useForm<StoreHoursFormValues>({
@@ -68,6 +70,12 @@ export const useStoreHoursEditor = ({
                 storeHours: values.storeHours,
             }),
         );
+        void updateRestaurantRequest({
+            ...restaurant,
+            storeHours: values.storeHours,
+        })
+            .unwrap()
+            .catch(() => undefined);
         dispatch(
             showNotification({
                 message: onSuccessMessage(restaurant.name),

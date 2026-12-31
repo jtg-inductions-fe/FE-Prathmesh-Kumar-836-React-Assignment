@@ -5,6 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 import type { RestaurantFormMode } from '@containers';
 import {
+    useCreateRestaurantMutation,
+    useDeleteRestaurantMutation,
+    useUpdateRestaurantMutation,
+} from '@services';
+import {
     addRestaurant,
     DEFAULT_STORE_HOURS,
     deleteRestaurant,
@@ -39,7 +44,7 @@ const EMPTY_FORM_VALUES: RestaurantFormValues = {
 };
 
 /**
- * Encapsulates owner restaurant create, edit, and delete state, RHF validation, and Redux persistence.
+ * Encapsulates owner restaurant create, edit, and delete state, RHF validation, and Redux/API persistence.
  */
 export const useRestaurantCrud = ({
     ownerId,
@@ -47,6 +52,9 @@ export const useRestaurantCrud = ({
     notifications,
 }: RestaurantCrudOptions) => {
     const dispatch = useAppDispatch();
+    const [createRestaurantRequest] = useCreateRestaurantMutation();
+    const [updateRestaurantRequest] = useUpdateRestaurantMutation();
+    const [deleteRestaurantRequest] = useDeleteRestaurantMutation();
 
     const [formDialogOpen, setFormDialogOpen] = useState(false);
     const [formMode, setFormMode] = useState<RestaurantFormMode>('create');
@@ -91,23 +99,27 @@ export const useRestaurantCrud = ({
         setEditingRestaurant(null);
     };
 
-    const handleSaveRestaurant = (values: RestaurantFormValues) => {
+    const saveRestaurantAsync = async (values: RestaurantFormValues) => {
         const trimmedName = values.name.trim();
         const parsedCuisines = parseCuisinesInput(values.cuisines);
 
         if (formMode === 'edit' && editingRestaurant) {
-            dispatch(
-                updateRestaurant({
-                    ...editingRestaurant,
-                    name: trimmedName,
-                    cuisines: parsedCuisines,
-                    address: values.address.trim(),
-                    deliveryTimeLabel: values.deliveryTimeLabel.trim(),
-                    dietaryType: values.dietaryType,
-                    imageUrl: values.imageUrl.trim(),
-                    isOpen: values.isOpen,
-                }),
-            );
+            const updatedRestaurant: Restaurant = {
+                ...editingRestaurant,
+                name: trimmedName,
+                cuisines: parsedCuisines,
+                address: values.address.trim(),
+                deliveryTimeLabel: values.deliveryTimeLabel.trim(),
+                dietaryType: values.dietaryType,
+                imageUrl: values.imageUrl.trim(),
+                isOpen: values.isOpen,
+            };
+
+            dispatch(updateRestaurant(updatedRestaurant));
+            await updateRestaurantRequest(updatedRestaurant)
+                .unwrap()
+                .catch(() => undefined);
+
             dispatch(
                 showNotification({
                     message: notifications.UPDATE_SUCCESS(trimmedName),
@@ -122,22 +134,26 @@ export const useRestaurantCrud = ({
             return;
         }
 
-        dispatch(
-            addRestaurant({
-                id: crypto.randomUUID(),
-                ownerId,
-                name: trimmedName,
-                cuisines: parsedCuisines,
-                address: values.address.trim(),
-                rating: defaultRating,
-                deliveryTimeLabel: values.deliveryTimeLabel.trim(),
-                dietaryType: values.dietaryType,
-                imageUrl: values.imageUrl.trim(),
-                isOpen: values.isOpen,
-                storeHours: DEFAULT_STORE_HOURS,
-                createdAt: new Date().toISOString(),
-            }),
-        );
+        const draftRestaurant: Restaurant = {
+            id: crypto.randomUUID(),
+            ownerId,
+            name: trimmedName,
+            cuisines: parsedCuisines,
+            address: values.address.trim(),
+            rating: defaultRating,
+            deliveryTimeLabel: values.deliveryTimeLabel.trim(),
+            dietaryType: values.dietaryType,
+            imageUrl: values.imageUrl.trim(),
+            isOpen: values.isOpen,
+            storeHours: DEFAULT_STORE_HOURS,
+            createdAt: new Date().toISOString(),
+        };
+
+        const savedRestaurant = await createRestaurantRequest(draftRestaurant)
+            .unwrap()
+            .catch(() => draftRestaurant);
+
+        dispatch(addRestaurant(savedRestaurant));
         dispatch(
             showNotification({
                 message: notifications.CREATE_SUCCESS(trimmedName),
@@ -148,7 +164,7 @@ export const useRestaurantCrud = ({
     };
 
     const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
-        void restaurantForm.handleSubmit(handleSaveRestaurant)(event);
+        void restaurantForm.handleSubmit(saveRestaurantAsync)(event);
     };
 
     const handleConfirmDelete = () => {
@@ -156,12 +172,17 @@ export const useRestaurantCrud = ({
             return;
         }
 
-        dispatch(deleteRestaurant(restaurantPendingDelete.id));
+        const targetId = restaurantPendingDelete.id;
+        const targetName = restaurantPendingDelete.name;
+
+        dispatch(deleteRestaurant(targetId));
+        void deleteRestaurantRequest(targetId)
+            .unwrap()
+            .catch(() => undefined);
+
         dispatch(
             showNotification({
-                message: notifications.DELETE_SUCCESS(
-                    restaurantPendingDelete.name,
-                ),
+                message: notifications.DELETE_SUCCESS(targetName),
                 severity: 'success',
             }),
         );
