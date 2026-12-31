@@ -1,16 +1,6 @@
 import { Stack } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-export const StyledDiscoveryRoot = styled(Stack)(({ theme }) => {
-    const { spacing, breakpoints } = theme;
-    return {
-        gap: spacing(4),
-        [breakpoints.up('md')]: {
-            gap: spacing(6),
-        },
-    };
-});
-
 export const StyledItemsGrid = styled(Stack)(({ theme }) => {
     const { spacing, breakpoints } = theme;
     return {

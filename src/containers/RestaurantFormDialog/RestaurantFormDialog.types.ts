@@ -5,7 +5,7 @@ import type { RestaurantFormValues } from '@slices';
 
 export type RestaurantFormMode = 'create' | 'edit';
 
-export type RestaurantFormDialogProps = {
+export type RestaurantFormDialogContainerProps = {
     isOpen: boolean;
     mode: RestaurantFormMode;
     control: Control<RestaurantFormValues>;

@@ -3,7 +3,7 @@ import { type FormEvent, useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import type { RestaurantFormMode } from '@components';
+import type { RestaurantFormMode } from '@containers';
 import {
     addRestaurant,
     DEFAULT_STORE_HOURS,

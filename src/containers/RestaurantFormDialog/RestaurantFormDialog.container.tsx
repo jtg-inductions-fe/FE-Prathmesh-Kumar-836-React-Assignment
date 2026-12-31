@@ -5,9 +5,12 @@ import {
     Dialog,
     FormControlLabel,
     MenuItem,
+    Stack,
     Switch,
     TextField,
 } from '@mui/material';
+
+import { FormTextField } from '@components';
 
 import { RESTAURANT_FORM_DEFAULTS } from './RestaurantFormDialog.constants';
 import {
@@ -15,22 +18,20 @@ import {
     StyledDialogContent,
     StyledDialogTitle,
     StyledFormRow,
-    StyledFormStack,
 } from './RestaurantFormDialog.styles';
-import type { RestaurantFormDialogProps } from './RestaurantFormDialog.types';
-import { FormTextField } from '../FormTextField';
+import type { RestaurantFormDialogContainerProps } from './RestaurantFormDialog.types';
 
 /**
- * Reusable modal dialog with React Hook Form controls for creating or editing a restaurant.
+ * Connected modal dialog container for creating or editing a restaurant.
  */
-export const RestaurantFormDialog = ({
+export const RestaurantFormDialogContainer = ({
     isOpen,
     mode,
     control,
     isSubmitting = false,
     onClose,
     onSubmit,
-}: RestaurantFormDialogProps) => {
+}: RestaurantFormDialogContainerProps) => {
     const isEdit = mode === 'edit';
 
     return (
@@ -41,9 +42,9 @@ export const RestaurantFormDialog = ({
                     : RESTAURANT_FORM_DEFAULTS.CREATE_TITLE}
             </StyledDialogTitle>
 
-            <StyledFormStack component="form" onSubmit={onSubmit} noValidate>
+            <Stack component="form" onSubmit={onSubmit} noValidate>
                 <StyledDialogContent>
-                    <StyledFormStack>
+                    <Stack spacing={1.5} pt={1}>
                         <FormTextField
                             name="name"
                             control={control}
@@ -163,7 +164,7 @@ export const RestaurantFormDialog = ({
                                 />
                             )}
                         />
-                    </StyledFormStack>
+                    </Stack>
                 </StyledDialogContent>
 
                 <StyledDialogActions>
@@ -185,7 +186,7 @@ export const RestaurantFormDialog = ({
                             : RESTAURANT_FORM_DEFAULTS.CREATE_SUBMIT_LABEL}
                     </Button>
                 </StyledDialogActions>
-            </StyledFormStack>
+            </Stack>
         </Dialog>
     );
 };

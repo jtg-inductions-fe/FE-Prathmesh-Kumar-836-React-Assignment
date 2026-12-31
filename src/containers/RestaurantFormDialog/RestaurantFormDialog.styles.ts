@@ -27,14 +27,6 @@ export const StyledDialogContent = styled(DialogContent)(({ theme }) => {
     };
 });
 
-export const StyledFormStack = styled(Stack)(({ theme }) => {
-    const { spacing } = theme;
-    return {
-        gap: spacing(1.5),
-        paddingTop: spacing(1),
-    };
-}) as typeof Stack;
-
 export const StyledFormRow = styled(Stack)(({ theme }) => {
     const { spacing, breakpoints } = theme;
     return {
