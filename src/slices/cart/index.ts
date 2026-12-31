@@ -1,2 +1,8 @@
-export { cartReducer } from './cart.slice';
-export type { CartItem, CartState } from './cart.types';
+export {
+    addToCart,
+    cartReducer,
+    clearCart,
+    decrementCartItem,
+    removeFromCart,
+} from './cart.slice';
+export type { AddToCartPayload, CartItem, CartState } from './cart.types';

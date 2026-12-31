@@ -14,8 +14,6 @@ import {
     StyledCardOverlayActions,
     StyledCardOverlayButton,
     StyledCuisinesText,
-    StyledDietaryGroup,
-    StyledDietaryIcon,
     StyledMetaRow,
     StyledRatingBadge,
     StyledRatingIcon,
@@ -26,22 +24,7 @@ import {
     StyledTitleRow,
 } from './RestaurantCard.styles';
 import type { RestaurantCardProps } from './RestaurantCard.types';
-
-const DietaryEmblem = ({ isVeg }: { isVeg: boolean }) => (
-    <StyledDietaryIcon isVeg={isVeg} viewBox="0 0 16 16" aria-hidden="true">
-        <rect
-            x="1"
-            y="1"
-            width="14"
-            height="14"
-            rx="2.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-        />
-        <circle cx="8" cy="8" r="3.5" fill="currentColor" />
-    </StyledDietaryIcon>
-);
+import { DietaryEmblem } from '../DietaryEmblem';
 
 /**
  * Reusable restaurant summary card displaying media, rating badge, dietary emblem, and store status.
@@ -62,8 +45,6 @@ export const RestaurantCard = ({
     editAriaLabel = RESTAURANT_CARD_DEFAULTS.EDIT_ARIA(name),
     deleteAriaLabel = RESTAURANT_CARD_DEFAULTS.DELETE_ARIA(name),
 }: RestaurantCardProps) => {
-    const showVeg = dietaryType === 'veg' || dietaryType === 'both';
-    const showNonVeg = dietaryType === 'non-veg' || dietaryType === 'both';
     const hasOverlayActions = Boolean(onEdit || onDelete);
 
     return (
@@ -92,17 +73,14 @@ export const RestaurantCard = ({
                             {name}
                         </StyledRestaurantName>
 
-                        <StyledDietaryGroup
-                            role="img"
-                            aria-label={
+                        <DietaryEmblem
+                            dietaryType={dietaryType}
+                            ariaLabel={
                                 RESTAURANT_CARD_DEFAULTS.DIETARY_ARIA[
                                     dietaryType
                                 ]
                             }
-                        >
-                            {showVeg && <DietaryEmblem isVeg />}
-                            {showNonVeg && <DietaryEmblem isVeg={false} />}
-                        </StyledDietaryGroup>
+                        />
                     </StyledTitleRow>
 
                     <StyledCuisinesText variant="body2" color="text.secondary">

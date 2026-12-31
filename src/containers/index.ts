@@ -7,3 +7,4 @@ export {
 export { RoleSelectorContainer } from './RoleSelector';
 export { SignupFormContainer } from './SignupForm';
 export { ToastContainer } from './Toast';
+export { RestaurantDetailsPageContainer } from './RestaurantDetailsPage';

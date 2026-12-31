@@ -1,4 +1,9 @@
-import type { DailyStoreHours, DietaryType } from './restaurants.types';
+import type {
+    DailyStoreHours,
+    DayOfWeek,
+    DietaryType,
+    MenuCategory,
+} from './restaurants.types';
 
 export const RESTAURANT = {
     NAME: {
@@ -17,13 +22,38 @@ export const RESTAURANT = {
         MIN_LEN: 1,
         MAX_LEN: 40,
     },
-} as const;
+    MENU: {
+        ITEM_DESC: {
+            MIN_LEN: 5,
+            MAX_LEN: 240,
+        },
+        ITEM_STOCK: { MAX_LEN: 10000 },
+        ITEM_PRICE: { MAX_LEN: 10000 },
+    },
+};
 
 export const DIETARY_TYPES = [
     'veg',
     'non-veg',
     'both',
 ] as const satisfies readonly DietaryType[];
+
+export const MENU_CATEGORIES = [
+    'Starters',
+    'Main Course',
+    'Beverages',
+    'Desserts',
+] as const satisfies readonly MenuCategory[];
+
+export const DAYS_OF_WEEK = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+] as const satisfies readonly DayOfWeek[];
 
 export const DEFAULT_STORE_HOURS: DailyStoreHours[] = [
     { day: 'Monday', openTime: '10:00', closeTime: '23:00', isClosed: false },
@@ -63,4 +93,34 @@ export const RESTAURANT_VALIDATION_MESSAGES = {
         REQ: 'Image URL is required',
         INVALID: 'Enter a valid http or https image URL',
     },
+} as const;
+
+export const MENU_ITEM_VALIDATION_MESSAGES = {
+    NAME: {
+        REQ: 'Dish name is required',
+        MIN: `Dish name must be at least ${RESTAURANT.NAME.MIN_LEN} characters`,
+        MAX: `Dish name must be at most ${RESTAURANT.NAME.MAX_LEN} characters`,
+    },
+    DESC: {
+        REQ: 'Description is required',
+        MIN: `Description must be at least ${RESTAURANT.MENU.ITEM_DESC.MIN_LEN} characters`,
+        MAX: `Description must be at most ${RESTAURANT.MENU.ITEM_DESC.MAX_LEN} characters`,
+    },
+    PRICE: {
+        REQ: 'Price is required',
+        INVALID: `Price must be a number greater than 0 and at most ${RESTAURANT.MENU.ITEM_PRICE.MAX_LEN}`,
+    },
+    STOCK: {
+        REQ: 'Stock quantity is required',
+        INVALID: `Stock must be a whole number between 0 and ${RESTAURANT.MENU.ITEM_STOCK.MAX_LEN}`,
+    },
+    IMG_URL: {
+        REQ: 'Image URL is required',
+        INVALID: 'Enter a valid http or https image URL',
+    },
+} as const;
+
+export const STORE_HOURS_VALIDATION_MESSAGES = {
+    TIME_FORMAT: 'Enter time in HH:MM format',
+    CLOSE_AFTER_OPEN: 'Closing time must be after opening time',
 } as const;
