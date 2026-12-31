@@ -28,12 +28,16 @@ export {
 export type { AddToCartPayload, CartItem, CartState } from './cart';
 export {
     addToCart,
+    calculateBookingFee,
+    calculateCartSubtotal,
     clearCart,
     decrementCartItem,
+    getCartItemCount,
     removeFromCart,
 } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';
 export type { Order, OrderItem, OrdersSliceState, OrderStatus } from './orders';
+export { createOrder } from './orders';
 export type {
     DailyStoreHours,
     DayOfWeek,

@@ -1,3 +1,9 @@
+export type { CartItemCardProps } from './CartItemCard';
+export { CartItemCard } from './CartItemCard';
+export type { CartPageItem, CartPageProps } from './CartPage';
+export { CartPage } from './CartPage';
+export type { CheckoutSummaryProps } from './CheckoutSummary';
+export { CheckoutSummary } from './CheckoutSummary';
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
 export type { DietaryEmblemProps, DietaryEmblemType } from './DietaryEmblem';

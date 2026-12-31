@@ -1,8 +1,10 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { AddToCartPayload, CartState } from './cart.types';
+import { createOrder } from '../orders';
 import {
     deleteMenuItem,
+    deleteRestaurant,
     updateMenuItem,
     updateMenuItemStock,
 } from '../restaurants';
@@ -108,6 +110,11 @@ const cartSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
+            .addCase(deleteRestaurant, (state, action) => {
+                if (state.restaurantId === action.payload) {
+                    resetCartState(state);
+                }
+            })
             .addCase(deleteMenuItem, (state, action) => {
                 removeItemById(state, action.payload);
             })
@@ -124,6 +131,9 @@ const cartSlice = createSlice({
                     action.payload.id,
                     action.payload.stock,
                 );
+            })
+            .addCase(createOrder, (state) => {
+                resetCartState(state);
             });
     },
 });

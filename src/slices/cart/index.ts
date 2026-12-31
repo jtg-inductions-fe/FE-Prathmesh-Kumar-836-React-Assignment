@@ -1,4 +1,9 @@
 export {
+    calculateBookingFee,
+    calculateCartSubtotal,
+    getCartItemCount,
+} from './cart.helpers';
+export {
     addToCart,
     cartReducer,
     clearCart,

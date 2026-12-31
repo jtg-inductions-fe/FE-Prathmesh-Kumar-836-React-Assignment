@@ -1,4 +1,4 @@
-export { ordersReducer } from './orders.slice';
+export { createOrder, ordersReducer } from './orders.slice';
 export type {
     Order,
     OrderItem,

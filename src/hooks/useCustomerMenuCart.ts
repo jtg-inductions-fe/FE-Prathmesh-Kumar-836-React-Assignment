@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     addToCart,
     decrementCartItem,
+    getCartItemCount,
     type MenuItem,
     type Restaurant,
     showNotification,
@@ -157,7 +158,7 @@ export const useCustomerMenuCart = ({
     }, [cart.items, cart.restaurantId, restaurant]);
 
     const totalCartCount = useMemo(
-        () => cart.items.reduce((sum, entry) => sum + entry.quantity, 0),
+        () => getCartItemCount(cart.items),
         [cart.items],
     );
 
