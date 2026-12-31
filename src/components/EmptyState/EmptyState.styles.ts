@@ -2,7 +2,7 @@ import { Avatar, Paper } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 export const StyledEmptyRoot = styled(Paper)(({ theme }) => {
-    const { spacing, palette } = theme;
+    const { palette, spacing } = theme;
     return {
         display: 'flex',
         flexDirection: 'column',
