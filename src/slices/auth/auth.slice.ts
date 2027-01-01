@@ -4,7 +4,6 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { AuthSliceState, AuthUser } from './auth.types';
 
 const initialState: AuthSliceState = {
-    users: [],
     currentUser: null,
     isAuthenticated: false,
 };
@@ -18,7 +17,6 @@ const authSlice = createSlice({
             state.isAuthenticated = true;
         },
         signupSuccess: (state, { payload }: PayloadAction<AuthUser>) => {
-            state.users.push(payload);
             state.currentUser = payload;
             state.isAuthenticated = true;
         },

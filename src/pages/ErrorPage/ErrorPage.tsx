@@ -1,7 +1,6 @@
 import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router';
 
-import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
-import SearchOffOutlinedIcon from '@mui/icons-material/SearchOffOutlined';
+import { ErrorOutlineOutlined, SearchOffOutlined } from '@mui/icons-material';
 
 import { StatusState } from '@components';
 import { ROUTES } from '@constants';
@@ -12,9 +11,11 @@ import { ERROR_PAGE } from './ErrorPage.constants';
  * Route error boundary page rendered via `errorElement` in the data router.
  */
 export const ErrorPage = () => {
+    // Hooks
     const error = useRouteError();
     const navigate = useNavigate();
 
+    // Local variables
     const isNotFoundError = isRouteErrorResponse(error) && error.status === 404;
     const copy = isNotFoundError ? ERROR_PAGE.NOT_FOUND : ERROR_PAGE.GENERIC;
 
@@ -27,6 +28,7 @@ export const ErrorPage = () => {
         }
     }
 
+    // Handlers
     const handleGoHome = () => {
         void navigate(ROUTES.ROOT, { replace: true });
     };
@@ -42,9 +44,9 @@ export const ErrorPage = () => {
             description={description}
             icon={
                 isNotFoundError ? (
-                    <SearchOffOutlinedIcon fontSize="large" />
+                    <SearchOffOutlined fontSize="large" />
                 ) : (
-                    <ErrorOutlineOutlinedIcon fontSize="large" />
+                    <ErrorOutlineOutlined fontSize="large" />
                 )
             }
             primaryActionLabel={ERROR_PAGE.ACTIONS.GO_HOME}

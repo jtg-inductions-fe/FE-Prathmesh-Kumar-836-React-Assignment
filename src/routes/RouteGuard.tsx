@@ -9,17 +9,17 @@ import type { RouteGuardProps } from './routes.types';
  * Route guard protecting authenticated and role-restricted routes.
  */
 export const RouteGuard = ({ allowedRoles, children }: RouteGuardProps) => {
+    // Hooks
     const location = useLocation();
     const { isAuthenticated, currentUser } = useAppSelector(
         (state) => state.auth,
     );
-    const role = currentUser?.role ?? 'customer';
 
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !currentUser?.role) {
         return <Navigate to={ROUTES.AUTH} state={{ from: location }} replace />;
     }
 
-    if (allowedRoles && !allowedRoles.includes(role)) {
+    if (allowedRoles && !allowedRoles.includes(currentUser.role)) {
         return <Navigate to={ROUTES.RESTAURANTS} replace />;
     }
 

@@ -14,12 +14,11 @@ export const StyledStatusRoot = styled(Stack)<StackProps<'main'>>(({
 });
 
 export const StyledStatusCard = styled(Paper)(({ theme }) => {
-    const { shape, spacing, typography } = theme;
+    const { spacing, typography } = theme;
     return {
         width: '100%',
         maxWidth: typography.pxToRem(480),
         padding: spacing(8, 6),
-        borderRadius: shape.lg,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',

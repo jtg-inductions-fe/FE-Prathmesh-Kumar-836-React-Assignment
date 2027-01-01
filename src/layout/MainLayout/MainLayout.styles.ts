@@ -4,7 +4,7 @@ import { styled } from '@mui/material/styles';
 import { LAYOUT } from '@constants';
 
 export const StyledMainLayoutRoot = styled(Stack)({
-    minHeight: '100vh',
+    minHeight: '100dvh',
 });
 
 export const StyledMainContent = styled(Container)<ContainerProps<'main'>>(({

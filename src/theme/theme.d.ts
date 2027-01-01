@@ -9,6 +9,6 @@ export declare module '@mui/system/createTheme/shape' {
 
 export declare module '@mui/material/styles/createMixins' {
     interface Mixins {
-        lineClamp: (lines: number) => CSSProperties;
+        lineClamp: (lines?: number) => CSSProperties;
     }
 }

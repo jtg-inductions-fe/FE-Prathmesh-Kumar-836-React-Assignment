@@ -3,10 +3,16 @@ import { useAppDispatch, useAppSelector } from '@hooks';
 import { hideNotification } from '@slices';
 
 export const ToastContainer = () => {
+    // Hooks
     const dispatch = useAppDispatch();
     const { id, isOpen, message, severity } = useAppSelector(
         (state) => state.ui.notification,
     );
+
+    // Handlers
+    const handleClose = () => {
+        dispatch(hideNotification());
+    };
 
     return (
         <Toast
@@ -14,7 +20,7 @@ export const ToastContainer = () => {
             isOpen={isOpen}
             message={message}
             severity={severity}
-            onClose={() => dispatch(hideNotification())}
+            handleClose={handleClose}
         />
     );
 };
