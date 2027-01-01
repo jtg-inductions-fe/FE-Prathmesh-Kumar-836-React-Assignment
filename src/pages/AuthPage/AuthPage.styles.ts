@@ -1,15 +1,14 @@
-import { Box, Paper, Typography } from '@mui/material';
+import { Box, Paper, Stack, Typography } from '@mui/material';
 import { alpha, type Palette, styled } from '@mui/material/styles';
 
 const getHeroBackground = (palette: Palette, imageUrl: string) =>
     `linear-gradient(180deg, ${alpha(palette.secondary.dark, 0.72)} 0%, ${alpha(palette.secondary.dark, 0.35)} 55%, ${alpha(palette.secondary.dark, 0.55)} 100%), url(${imageUrl})`;
 
-export const StyledAuthMain = styled(Box, {
+export const StyledAuthMain = styled(Stack, {
     shouldForwardProp: (prop) => prop !== 'imageUrl',
 })<{ imageUrl: string }>(({ theme, imageUrl }) => {
     const { palette, spacing, breakpoints } = theme;
     return {
-        display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         flex: 1,

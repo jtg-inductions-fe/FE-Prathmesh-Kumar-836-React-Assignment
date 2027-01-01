@@ -1,7 +1,6 @@
-import type { AuthUser, User } from './auth.types';
+import { normalizeEmail } from '@utils';
 
-export const normalizeEmail = (email: string): string =>
-    email.trim().toLowerCase();
+import type { AuthUser, User } from './auth.types';
 
 export const toAuthUser = ({
     id,

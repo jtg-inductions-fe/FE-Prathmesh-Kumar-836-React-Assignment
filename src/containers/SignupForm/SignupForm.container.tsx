@@ -11,13 +11,11 @@ import { useCreateUserMutation, useLazyGetUsersByEmailQuery } from '@services';
 import {
     type AuthUser,
     findUserByEmail,
-    hashUserPassword,
-    normalizeEmail,
     showNotification,
     signupSuccess,
     toAuthUser,
 } from '@slices';
-import { getFirstWord } from '@utils';
+import { getFirstWord, hashUserPassword, normalizeEmail } from '@utils';
 
 import { SIGNUP_FORM_MESSAGES, SIGNUP_FORM_TEXT } from './SignupForm.constants';
 import { type SignupFormValues, signupSchema } from './SignupForm.schemas';
@@ -32,7 +30,7 @@ export const SignupFormContainer = ({
 }: SignupFormContainerProps) => {
     // Hooks
     const dispatch = useAppDispatch();
-    const [triggerGetUsersByEmail] = useLazyGetUsersByEmailQuery();
+    const [fetchGetUsersByEmail] = useLazyGetUsersByEmailQuery();
     const [createUser] = useCreateUserMutation();
     const isSubmittingRef = useRef(false);
     const {
@@ -71,7 +69,7 @@ export const SignupFormContainer = ({
         const normalizedEmail = normalizeEmail(values.email);
 
         try {
-            const matchingUsers = await triggerGetUsersByEmail(
+            const matchingUsers = await fetchGetUsersByEmail(
                 normalizedEmail,
                 false,
             ).unwrap();

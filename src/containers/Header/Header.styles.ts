@@ -25,8 +25,6 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
 export const StyledToolbar = styled(Toolbar)(({ theme }) => {
     const { breakpoints, spacing } = theme;
     return {
-        display: 'flex',
-        alignItems: 'center',
         justifyContent: 'space-between',
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
@@ -46,7 +44,6 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => {
 export const StyledHeaderBrandGroup = styled(Stack)(({ theme }) => {
     const { breakpoints, spacing } = theme;
     return {
-        display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing(2),

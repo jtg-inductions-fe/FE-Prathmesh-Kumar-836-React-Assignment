@@ -8,13 +8,10 @@ import { uiReducer } from './ui';
 export type { AuthSliceState, AuthUser, User, UserRole } from './auth';
 export {
     findUserByEmail,
-    hashUserPassword,
     loginSuccess,
     logout,
-    normalizeEmail,
     signupSuccess,
     toAuthUser,
-    verifyUserPassword,
 } from './auth';
 export type { CartItem, CartState } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';

@@ -11,12 +11,10 @@ import { useLazyGetUsersByEmailQuery } from '@services';
 import {
     findUserByEmail,
     loginSuccess,
-    normalizeEmail,
     showNotification,
     toAuthUser,
-    verifyUserPassword,
 } from '@slices';
-import { getFirstWord } from '@utils';
+import { getFirstWord, normalizeEmail, verifyUserPassword } from '@utils';
 
 import { LOGIN_FORM_MESSAGES, LOGIN_FORM_TEXT } from './LoginForm.constants';
 import { type LoginFormValues, loginSchema } from './LoginForm.schemas';
@@ -30,7 +28,7 @@ export const LoginFormContainer = ({
 }: LoginFormContainerProps) => {
     // Hooks
     const dispatch = useAppDispatch();
-    const [triggerGetUsersByEmail] = useLazyGetUsersByEmailQuery();
+    const [fetchGetUsersByEmail] = useLazyGetUsersByEmailQuery();
     const isSubmittingRef = useRef(false);
     const {
         control,
@@ -65,7 +63,7 @@ export const LoginFormContainer = ({
         const normalizedEmail = normalizeEmail(values.email);
 
         try {
-            const matchingUsers = await triggerGetUsersByEmail(
+            const matchingUsers = await fetchGetUsersByEmail(
                 normalizedEmail,
                 false,
             ).unwrap();

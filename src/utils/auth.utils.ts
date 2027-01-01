@@ -1,4 +1,5 @@
-import { normalizeEmail } from './auth.helpers';
+export const normalizeEmail = (email: string): string =>
+    email.trim().toLowerCase();
 
 /**
  * Produces a SHA-256 credential digest scoped to the normalized email.

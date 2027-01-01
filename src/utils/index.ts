@@ -1,4 +1,9 @@
 export {
+    hashUserPassword,
+    normalizeEmail,
+    verifyUserPassword,
+} from './auth.utils';
+export {
     loadFromStorage,
     removeFromStorage,
     saveToStorage,

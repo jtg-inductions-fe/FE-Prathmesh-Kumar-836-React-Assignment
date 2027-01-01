@@ -2,11 +2,8 @@ import { useState } from 'react';
 
 import { Controller, type FieldValues } from 'react-hook-form';
 
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import { IconButton, InputAdornment } from '@mui/material';
-
 import { FORM_TEXT_FIELD_DEFAULTS } from './FormTextField.constants';
+import { getFormTextFieldSlotProps } from './FormTextField.helpers';
 import { StyledFormTextField } from './FormTextField.styles';
 import type { FormTextFieldProps } from './FormTextField.types';
 
@@ -28,8 +25,11 @@ export const FormTextField = <TFieldValues extends FieldValues>({
     // Local variables
     const isPasswordField = type === 'password';
     const resolvedType = isPasswordField && showPassword ? 'text' : type;
-    const customInputProps =
-        typeof slotProps?.input === 'function' ? undefined : slotProps?.input;
+
+    // Handlers
+    const handleTogglePassword = () => {
+        setShowPassword((prev) => !prev);
+    };
 
     return (
         <Controller
@@ -39,10 +39,6 @@ export const FormTextField = <TFieldValues extends FieldValues>({
                 const { ref, ...fieldProps } = field;
                 const resolvedHelperText =
                     fieldState.error?.message ?? helperText;
-                const customFormHelperText =
-                    typeof slotProps?.formHelperText === 'function'
-                        ? undefined
-                        : slotProps?.formHelperText;
 
                 return (
                     <StyledFormTextField
@@ -53,50 +49,15 @@ export const FormTextField = <TFieldValues extends FieldValues>({
                         value={fieldProps.value ?? ''}
                         error={Boolean(fieldState.error)}
                         helperText={resolvedHelperText ?? '\u00A0'}
-                        slotProps={{
-                            ...slotProps,
-                            input:
-                                typeof slotProps?.input === 'function'
-                                    ? slotProps.input
-                                    : {
-                                          ...customInputProps,
-                                          ...(isPasswordField && {
-                                              endAdornment:
-                                                  customInputProps?.endAdornment ?? (
-                                                      <InputAdornment position="end">
-                                                          <IconButton
-                                                              aria-label={
-                                                                  toggleAriaLabel
-                                                              }
-                                                              onClick={() =>
-                                                                  setShowPassword(
-                                                                      (prev) =>
-                                                                          !prev,
-                                                                  )
-                                                              }
-                                                              disabled={
-                                                                  textFieldProps.disabled
-                                                              }
-                                                              edge="end"
-                                                          >
-                                                              {showPassword ? (
-                                                                  <VisibilityOffIcon />
-                                                              ) : (
-                                                                  <VisibilityIcon />
-                                                              )}
-                                                          </IconButton>
-                                                      </InputAdornment>
-                                                  ),
-                                          }),
-                                      },
-                            formHelperText:
-                                typeof slotProps?.formHelperText === 'function'
-                                    ? slotProps.formHelperText
-                                    : {
-                                          'aria-hidden': !resolvedHelperText,
-                                          ...customFormHelperText,
-                                      },
-                        }}
+                        slotProps={getFormTextFieldSlotProps({
+                            slotProps,
+                            helperText: resolvedHelperText,
+                            isPasswordField,
+                            showPassword,
+                            disabled: textFieldProps.disabled,
+                            toggleAriaLabel,
+                            onTogglePassword: handleTogglePassword,
+                        })}
                     />
                 );
             }}

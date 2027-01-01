@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ComponentType, useState } from 'react';
 
 import { Box, Stack, Tab, Tabs } from '@mui/material';
 
@@ -13,13 +13,27 @@ import {
 } from './AuthPage.styles';
 import type { AuthTab } from './AuthPage.types';
 
+type AuthFormComponentProps = {
+    onSubmittingChange: (isSubmitting: boolean) => void;
+};
+
+const AUTH_TAB_COMPONENTS: Record<
+    AuthTab,
+    ComponentType<AuthFormComponentProps>
+> = {
+    signup: SignupFormContainer,
+    login: LoginFormContainer,
+};
+
 /**
  * Authentication route page providing tabbed access to Sign Up and Login form containers.
  */
 export const AuthPage = () => {
+    // States
     const [activeTab, setActiveTab] = useState<AuthTab>('signup');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    // Handlers
     const handleTabChange = (nextTab: AuthTab) => {
         if (isSubmitting) {
             return;
@@ -46,47 +60,38 @@ export const AuthPage = () => {
                         variant="fullWidth"
                         aria-label={AUTH_PAGE.ARIA.AUTH_TABS}
                     >
-                        <Tab
-                            id="auth-tab-signup"
-                            label={AUTH_PAGE.TABS.SIGNUP}
-                            value="signup"
-                            aria-controls="auth-tabpanel-signup"
-                            disabled={isSubmitting}
-                        />
-                        <Tab
-                            id="auth-tab-login"
-                            label={AUTH_PAGE.TABS.LOGIN}
-                            value="login"
-                            aria-controls="auth-tabpanel-login"
-                            disabled={isSubmitting}
-                        />
+                        {AUTH_PAGE.TAB_LIST.map((tab) => (
+                            <Tab
+                                key={tab.value}
+                                id={tab.tabId}
+                                label={tab.label}
+                                value={tab.value}
+                                aria-controls={tab.panelId}
+                                disabled={isSubmitting}
+                            />
+                        ))}
                     </Tabs>
 
-                    <Box
-                        role="tabpanel"
-                        id="auth-tabpanel-signup"
-                        aria-labelledby="auth-tab-signup"
-                        hidden={activeTab !== 'signup'}
-                    >
-                        {activeTab === 'signup' && (
-                            <SignupFormContainer
-                                onSubmittingChange={setIsSubmitting}
-                            />
-                        )}
-                    </Box>
+                    {AUTH_PAGE.TAB_LIST.map(({ value, tabId, panelId }) => {
+                        const TabContent = AUTH_TAB_COMPONENTS[value];
+                        const isActive = activeTab === value;
 
-                    <Box
-                        role="tabpanel"
-                        id="auth-tabpanel-login"
-                        aria-labelledby="auth-tab-login"
-                        hidden={activeTab !== 'login'}
-                    >
-                        {activeTab === 'login' && (
-                            <LoginFormContainer
-                                onSubmittingChange={setIsSubmitting}
-                            />
-                        )}
-                    </Box>
+                        return (
+                            <Box
+                                key={value}
+                                role="tabpanel"
+                                id={panelId}
+                                aria-labelledby={tabId}
+                                hidden={!isActive}
+                            >
+                                {isActive && (
+                                    <TabContent
+                                        onSubmittingChange={setIsSubmitting}
+                                    />
+                                )}
+                            </Box>
+                        );
+                    })}
                 </Stack>
             </StyledAuthSplitCard>
         </StyledAuthMain>
