@@ -74,7 +74,6 @@ export const AuthPage = () => {
 
                     {AUTH_PAGE.TAB_LIST.map(({ value, tabId, panelId }) => {
                         const TabContent = AUTH_TAB_COMPONENTS[value];
-                        const isActive = activeTab === value;
 
                         return (
                             <Box
@@ -82,13 +81,11 @@ export const AuthPage = () => {
                                 role="tabpanel"
                                 id={panelId}
                                 aria-labelledby={tabId}
-                                hidden={!isActive}
+                                hidden={activeTab !== value}
                             >
-                                {isActive && (
-                                    <TabContent
-                                        onSubmittingChange={setIsSubmitting}
-                                    />
-                                )}
+                                <TabContent
+                                    onSubmittingChange={setIsSubmitting}
+                                />
                             </Box>
                         );
                     })}

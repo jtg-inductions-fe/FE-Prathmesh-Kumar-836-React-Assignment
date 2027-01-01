@@ -12,6 +12,8 @@ export const SIGNUP_FORM_MESSAGES = {
     EMAIL_EXISTS_FIELD: 'An account with this email already exists',
     EMAIL_EXISTS_TOAST: 'Email is already registered. Try logging in.',
     SUCCESS: (name: string) => `Account created! Welcome, ${name}.`,
+    CRYPTO_UNAVAILABLE:
+        'Secure browser context (HTTPS or localhost) is required to create an account.',
     REQUEST_ERROR: 'Unable to connect to the server. Please try again.',
 } as const;
 

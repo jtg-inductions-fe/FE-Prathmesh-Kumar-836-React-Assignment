@@ -115,10 +115,13 @@ export const LoginFormContainer = ({
                     severity: 'success',
                 }),
             );
-        } catch {
+        } catch (error) {
             dispatch(
                 showNotification({
-                    message: LOGIN_FORM_MESSAGES.REQUEST_ERROR,
+                    message:
+                        error instanceof Error
+                            ? LOGIN_FORM_MESSAGES.CRYPTO_UNAVAILABLE
+                            : LOGIN_FORM_MESSAGES.REQUEST_ERROR,
                     severity: 'error',
                 }),
             );

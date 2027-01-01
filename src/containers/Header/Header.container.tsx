@@ -92,6 +92,7 @@ export const HeaderContainer = () => {
 
     const handleLogout = () => {
         setAccountMenuAnchor(null);
+        setIsDrawerOpen(false);
         dispatch(logout());
     };
 
@@ -112,13 +113,15 @@ export const HeaderContainer = () => {
             <StyledAppBar position="sticky" elevation={0}>
                 <StyledToolbar>
                     <StyledHeaderBrandGroup>
-                        <StyledMobileMenuButton
-                            size="small"
-                            aria-label={HEADER_TEXT.ARIA.OPEN_MENU}
-                            onClick={handleDrawerOpen}
-                        >
-                            <MenuIcon />
-                        </StyledMobileMenuButton>
+                        {isAuthenticated && (
+                            <StyledMobileMenuButton
+                                size="small"
+                                aria-label={HEADER_TEXT.ARIA.OPEN_MENU}
+                                onClick={handleDrawerOpen}
+                            >
+                                <MenuIcon />
+                            </StyledMobileMenuButton>
+                        )}
 
                         {renderBrand()}
                     </StyledHeaderBrandGroup>

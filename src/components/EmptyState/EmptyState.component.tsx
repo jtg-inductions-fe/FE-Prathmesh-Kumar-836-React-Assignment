@@ -1,4 +1,3 @@
-import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 import { Button, Typography } from '@mui/material';
 
 import { EMPTY_STATE } from './EmptyState.constants';
@@ -16,11 +15,7 @@ export const EmptyState = ({
     handleAction,
 }: EmptyStateProps) => (
     <StyledEmptyRoot elevation={0}>
-        {icon && (
-            <StyledEmptyIconWrapper>
-                <InboxOutlinedIcon fontSize="medium" />
-            </StyledEmptyIconWrapper>
-        )}
+        {icon && <StyledEmptyIconWrapper>{icon}</StyledEmptyIconWrapper>}
         <Typography variant="h4" component="h2">
             {title}
         </Typography>

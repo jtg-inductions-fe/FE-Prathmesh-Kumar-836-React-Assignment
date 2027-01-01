@@ -118,10 +118,13 @@ export const SignupFormContainer = ({
                     severity: 'success',
                 }),
             );
-        } catch {
+        } catch (error) {
             dispatch(
                 showNotification({
-                    message: SIGNUP_FORM_MESSAGES.REQUEST_ERROR,
+                    message:
+                        error instanceof Error
+                            ? SIGNUP_FORM_MESSAGES.CRYPTO_UNAVAILABLE
+                            : SIGNUP_FORM_MESSAGES.REQUEST_ERROR,
                     severity: 'error',
                 }),
             );
