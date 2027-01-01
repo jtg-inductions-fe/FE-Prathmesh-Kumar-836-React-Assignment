@@ -5,5 +5,5 @@ export type ToastProps = {
     isOpen: boolean;
     message: string;
     severity?: NotificationSeverity;
-    onClose: () => void;
+    handleClose: () => void;
 };

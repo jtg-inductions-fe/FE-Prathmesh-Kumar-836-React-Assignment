@@ -7,7 +7,6 @@
             "@containers": ["./src/containers/index"],
             "@hooks": ["./src/hooks/index"],
             "@layout": ["./src/layout/index"],
-            "@mocks": ["./src/mocks/index"],
             "@pages": ["./src/pages/index"],
             "@routes": ["./src/routes/index"],
             "@services": ["./src/services/index"],

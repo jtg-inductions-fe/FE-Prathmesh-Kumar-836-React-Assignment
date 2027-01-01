@@ -6,7 +6,13 @@ import { restaurantsReducer } from './restaurants';
 import { uiReducer } from './ui';
 
 export type { AuthSliceState, AuthUser, User, UserRole } from './auth';
-export { loginSuccess, logout, signupSuccess } from './auth';
+export {
+    findUserByEmail,
+    loginSuccess,
+    logout,
+    signupSuccess,
+    toAuthUser,
+} from './auth';
 export type { CartItem, CartState } from './cart';
 export type { Coupon, CouponsSliceState } from './coupons';
 export type { Order, OrderItem, OrdersSliceState, OrderStatus } from './orders';

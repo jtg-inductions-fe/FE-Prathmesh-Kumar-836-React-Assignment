@@ -1,11 +1,6 @@
-import type { UserRole } from '@slices';
-
 export const HEADER_TEXT = {
     BRAND_NAME: 'ZestPlate',
-    ROLE_LABELS: {
-        customer: 'Customer',
-        owner: 'Restaurant Partner',
-    } satisfies Record<UserRole, string>,
+    DEFAULT_USER_INITIAL: 'U',
     NAV_LABELS: {
         RESTAURANTS_CUSTOMER: 'Restaurants',
         RESTAURANTS_OWNER: 'My Restaurants',
@@ -18,5 +13,7 @@ export const HEADER_TEXT = {
         CART: 'View cart',
         ACCOUNT_MENU: 'Account options',
     },
+    PROFILE_GREETING: (firstName: string) =>
+        firstName ? `Hi, ${firstName}` : 'Hi',
     LOGOUT: 'Log Out',
 } as const;

@@ -1,14 +1,15 @@
 import {
     createBrowserRouter,
     Navigate,
+    Outlet,
     RouterProvider,
     useLocation,
 } from 'react-router';
 
 import { ROUTES } from '@constants';
 import { useAppSelector } from '@hooks';
-import { MainLayout, RootLayout } from '@layout';
-import { ErrorPage, NotFoundPage } from '@pages';
+import { AuthLayout, MainLayout, RootLayout } from '@layout';
+import { AuthPage, ErrorPage, NotFoundPage } from '@pages';
 
 import { RouteGuard } from './RouteGuard';
 import type { RedirectState } from './routes.types';
@@ -26,7 +27,7 @@ const AuthRoute = () => {
         return <Navigate to={redirectTarget} replace />;
     }
 
-    return null;
+    return <Outlet />;
 };
 
 const HomeRedirect = () => {
@@ -48,6 +49,17 @@ const router = createBrowserRouter([
             {
                 path: ROUTES.AUTH,
                 element: <AuthRoute />,
+                children: [
+                    {
+                        element: <AuthLayout />,
+                        children: [
+                            {
+                                index: true,
+                                element: <AuthPage />,
+                            },
+                        ],
+                    },
+                ],
             },
             {
                 element: (

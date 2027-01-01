@@ -3,7 +3,6 @@ import { NavLink } from 'react-router';
 import {
     AppBar,
     Avatar,
-    type AvatarProps,
     IconButton,
     Stack,
     type StackProps,
@@ -25,8 +24,6 @@ export const StyledAppBar = styled(AppBar)(({ theme }) => {
 export const StyledToolbar = styled(Toolbar)(({ theme }) => {
     const { breakpoints, spacing } = theme;
     return {
-        display: 'flex',
-        alignItems: 'center',
         justifyContent: 'space-between',
         width: '100%',
         maxWidth: LAYOUT.MAX_CONTENT_WIDTH,
@@ -46,7 +43,6 @@ export const StyledToolbar = styled(Toolbar)(({ theme }) => {
 export const StyledHeaderBrandGroup = styled(Stack)(({ theme }) => {
     const { breakpoints, spacing } = theme;
     return {
-        display: 'flex',
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing(2),
@@ -67,7 +63,7 @@ export const StyledMobileMenuButton = styled(IconButton)(({ theme }) => {
 });
 
 export const StyledBrandLink = styled(NavLink)(({ theme }) => {
-    const { palette, typography, breakpoints, spacing } = theme;
+    const { breakpoints, palette, spacing, typography } = theme;
     return {
         display: 'inline-flex',
         alignItems: 'center',
@@ -82,9 +78,7 @@ export const StyledBrandLink = styled(NavLink)(({ theme }) => {
     };
 });
 
-export const StyledBrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(({
-    theme,
-}) => {
+export const StyledBrandIconBadge = styled(Avatar)(({ theme }) => {
     const { palette, typography } = theme;
     return {
         width: typography.pxToRem(30),
@@ -127,5 +121,14 @@ export const StyledNavLink = styled(NavLink)(({ theme }) => {
             textDecorationThickness: '2px',
             textUnderlineOffset: spacing(2),
         },
+    };
+});
+
+export const StyledDrawerContent = styled(Stack)(({ theme }) => {
+    const { spacing, typography } = theme;
+    return {
+        width: typography.pxToRem(260),
+        padding: spacing(4),
+        gap: spacing(2),
     };
 });
