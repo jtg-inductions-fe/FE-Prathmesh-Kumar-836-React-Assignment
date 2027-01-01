@@ -1,7 +1,6 @@
 import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router';
 
-import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
-import SearchOffOutlinedIcon from '@mui/icons-material/SearchOffOutlined';
+import { ErrorOutlineOutlined, SearchOffOutlined } from '@mui/icons-material';
 
 import { StatusState } from '@components';
 import { ROUTES } from '@constants';
@@ -42,9 +41,9 @@ export const ErrorPage = () => {
             description={description}
             icon={
                 isNotFoundError ? (
-                    <SearchOffOutlinedIcon fontSize="large" />
+                    <SearchOffOutlined fontSize="large" />
                 ) : (
-                    <ErrorOutlineOutlinedIcon fontSize="large" />
+                    <ErrorOutlineOutlined fontSize="large" />
                 )
             }
             primaryActionLabel={ERROR_PAGE.ACTIONS.GO_HOME}

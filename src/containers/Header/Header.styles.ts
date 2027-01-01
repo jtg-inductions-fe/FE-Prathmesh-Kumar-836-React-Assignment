@@ -3,7 +3,6 @@ import { NavLink } from 'react-router';
 import {
     AppBar,
     Avatar,
-    type AvatarProps,
     IconButton,
     Stack,
     type StackProps,
@@ -79,9 +78,7 @@ export const StyledBrandLink = styled(NavLink)(({ theme }) => {
     };
 });
 
-export const StyledBrandIconBadge = styled(Avatar)<AvatarProps<'span'>>(({
-    theme,
-}) => {
+export const StyledBrandIconBadge = styled(Avatar)(({ theme }) => {
     const { palette, typography } = theme;
     return {
         width: typography.pxToRem(30),

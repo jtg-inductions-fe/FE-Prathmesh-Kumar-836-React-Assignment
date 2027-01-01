@@ -1,5 +1,4 @@
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { IconButton, InputAdornment, type TextFieldProps } from '@mui/material';
 
 type FormTextFieldSlotPropsParams = {
@@ -28,7 +27,7 @@ const renderPasswordToggleAdornment = ({
             disabled={disabled}
             edge="end"
         >
-            {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+            {showPassword ? <VisibilityOff /> : <Visibility />}
         </IconButton>
     </InputAdornment>
 );

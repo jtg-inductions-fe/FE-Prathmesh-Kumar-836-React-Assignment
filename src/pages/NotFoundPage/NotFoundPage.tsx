@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 
-import SearchOffOutlinedIcon from '@mui/icons-material/SearchOffOutlined';
+import { SearchOffOutlined } from '@mui/icons-material';
 
 import { StatusState } from '@components';
 import { ROUTES } from '@constants';
@@ -22,7 +22,7 @@ export const NotFoundPage = () => {
             code={NOT_FOUND_PAGE.CODE}
             title={NOT_FOUND_PAGE.TITLE}
             description={NOT_FOUND_PAGE.DESCRIPTION}
-            icon={<SearchOffOutlinedIcon fontSize="large" />}
+            icon={<SearchOffOutlined fontSize="large" />}
             primaryActionLabel={NOT_FOUND_PAGE.GO_HOME_LABEL}
             handlePrimaryAction={navigateHome}
         />

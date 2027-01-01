@@ -2,9 +2,11 @@ import { type MouseEvent, useState } from 'react';
 
 import { NavLink } from 'react-router';
 
-import MenuIcon from '@mui/icons-material/Menu';
-import RestaurantIcon from '@mui/icons-material/Restaurant';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
+import {
+    Menu as MenuIcon,
+    Restaurant,
+    ShoppingCartOutlined,
+} from '@mui/icons-material';
 import {
     Avatar,
     Badge,
@@ -101,8 +103,8 @@ export const HeaderContainer = () => {
             to={isAuthenticated ? ROUTES.RESTAURANTS : ROUTES.AUTH}
             onClick={onClick}
         >
-            <StyledBrandIconBadge component="span">
-                <RestaurantIcon fontSize="small" />
+            <StyledBrandIconBadge>
+                <Restaurant fontSize="small" />
             </StyledBrandIconBadge>
             {HEADER_TEXT.BRAND_NAME}
         </StyledBrandLink>
@@ -157,7 +159,7 @@ export const HeaderContainer = () => {
                                             badgeContent={cartItemCount}
                                             color="primary"
                                         >
-                                            <ShoppingCartOutlinedIcon />
+                                            <ShoppingCartOutlined />
                                         </Badge>
                                     </IconButton>
                                 )}
