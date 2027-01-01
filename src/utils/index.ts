@@ -11,5 +11,6 @@ export {
 export { getFirstWord } from './string.utils';
 export {
     createEmailSchema,
+    createPasswordSchema,
     createRequiredStringSchema,
 } from './validation.utils';

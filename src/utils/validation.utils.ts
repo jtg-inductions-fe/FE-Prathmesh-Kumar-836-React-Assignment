@@ -37,3 +37,32 @@ export const createEmailSchema = (
 
     return schema.pipe(z.email(invalidMessage));
 };
+
+/**
+ * Builds a password schema requiring non-empty text, max length, and optional strength rules.
+ */
+export const createPasswordSchema = (
+    requiredMessage: string,
+    maxLength: { value: number; message: string },
+    strength?: {
+        minLength: { value: number; message: string };
+        uppercaseMessage: string;
+        lowercaseMessage: string;
+        numberMessage: string;
+    },
+) => {
+    let schema = z
+        .string()
+        .min(1, requiredMessage)
+        .max(maxLength.value, maxLength.message);
+
+    if (strength) {
+        schema = schema
+            .min(strength.minLength.value, strength.minLength.message)
+            .regex(/[A-Z]/, strength.uppercaseMessage)
+            .regex(/[a-z]/, strength.lowercaseMessage)
+            .regex(/\d/, strength.numberMessage);
+    }
+
+    return schema;
+};

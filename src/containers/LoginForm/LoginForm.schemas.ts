@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { createEmailSchema } from '@utils';
+import { createEmailSchema, createPasswordSchema } from '@utils';
 
 import {
     LOGIN_VALIDATION_LENGTH,
@@ -16,13 +16,13 @@ export const loginSchema = z.object({
             message: LOGIN_VALIDATION_MESSAGES.EMAIL.MAX,
         },
     ),
-    password: z
-        .string()
-        .min(1, LOGIN_VALIDATION_MESSAGES.PASSWORD.REQUIRED)
-        .max(
-            LOGIN_VALIDATION_LENGTH.PASSWORD.MAX,
-            LOGIN_VALIDATION_MESSAGES.PASSWORD.MAX,
-        ),
+    password: createPasswordSchema(
+        LOGIN_VALIDATION_MESSAGES.PASSWORD.REQUIRED,
+        {
+            value: LOGIN_VALIDATION_LENGTH.PASSWORD.MAX,
+            message: LOGIN_VALIDATION_MESSAGES.PASSWORD.MAX,
+        },
+    ),
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;

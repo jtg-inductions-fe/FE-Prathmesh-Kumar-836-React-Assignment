@@ -39,11 +39,12 @@ Food delivery web app built with React, TypeScript, Material UI, Redux Toolkit, 
 - `mock/`: `db.json` data for `json-server`
 - `src/components/`: reusable UI components
 - `src/containers/`: stateful feature containers (`Header`, `LoginForm`, `RoleSelector`, `SignupForm`, `Toast`)
+- `src/hooks/`: typed Redux hooks (`useAppDispatch`, `useAppSelector`)
 - `src/layout/`: layout shells (`AuthLayout`, `MainLayout`, `RootLayout`)
 - `src/pages/`: route pages (`AuthPage`, `ErrorPage`, `NotFoundPage`)
 - `src/routes/`: router setup and `RouteGuard`
 - `src/services/`: RTK Query API configuration and endpoints
-- `src/slices/`: Redux slices, auth schemas, and helpers
+- `src/slices/`: Redux slices and feature helpers
 - `src/store/`: Redux store and persistence setup
 - `src/theme/`: Material UI theme, palette, typography, and component overrides
 - `src/utils/`: shared utility helpers

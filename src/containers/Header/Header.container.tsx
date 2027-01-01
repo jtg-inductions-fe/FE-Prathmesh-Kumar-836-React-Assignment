@@ -101,10 +101,10 @@ export const HeaderContainer = () => {
         dispatch(logout());
     };
 
-    const renderBrand = (onClick?: () => void) => (
+    const renderBrand = (handleClick?: () => void) => (
         <StyledBrandLink
             to={isAuthenticated ? ROUTES.RESTAURANTS : ROUTES.AUTH}
-            onClick={onClick}
+            onClick={handleClick}
         >
             <StyledBrandIconBadge>
                 <Restaurant fontSize="small" />

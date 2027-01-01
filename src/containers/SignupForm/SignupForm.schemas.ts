@@ -1,6 +1,10 @@
 import { z } from 'zod';
 
-import { createEmailSchema, createRequiredStringSchema } from '@utils';
+import {
+    createEmailSchema,
+    createPasswordSchema,
+    createRequiredStringSchema,
+} from '@utils';
 
 import {
     SIGNUP_VALIDATION_LENGTH,
@@ -40,20 +44,22 @@ export const signupSchema = z.object({
             message: SIGNUP_VALIDATION_MESSAGES.EMAIL.MAX,
         },
     ),
-    password: z
-        .string()
-        .min(1, SIGNUP_VALIDATION_MESSAGES.PASSWORD.REQUIRED)
-        .min(
-            SIGNUP_VALIDATION_LENGTH.PASSWORD.MIN,
-            SIGNUP_VALIDATION_MESSAGES.PASSWORD.MIN,
-        )
-        .max(
-            SIGNUP_VALIDATION_LENGTH.PASSWORD.MAX,
-            SIGNUP_VALIDATION_MESSAGES.PASSWORD.MAX,
-        )
-        .regex(/[A-Z]/, SIGNUP_VALIDATION_MESSAGES.PASSWORD.UPPERCASE)
-        .regex(/[a-z]/, SIGNUP_VALIDATION_MESSAGES.PASSWORD.LOWERCASE)
-        .regex(/\d/, SIGNUP_VALIDATION_MESSAGES.PASSWORD.NUMBER),
+    password: createPasswordSchema(
+        SIGNUP_VALIDATION_MESSAGES.PASSWORD.REQUIRED,
+        {
+            value: SIGNUP_VALIDATION_LENGTH.PASSWORD.MAX,
+            message: SIGNUP_VALIDATION_MESSAGES.PASSWORD.MAX,
+        },
+        {
+            minLength: {
+                value: SIGNUP_VALIDATION_LENGTH.PASSWORD.MIN,
+                message: SIGNUP_VALIDATION_MESSAGES.PASSWORD.MIN,
+            },
+            uppercaseMessage: SIGNUP_VALIDATION_MESSAGES.PASSWORD.UPPERCASE,
+            lowercaseMessage: SIGNUP_VALIDATION_MESSAGES.PASSWORD.LOWERCASE,
+            numberMessage: SIGNUP_VALIDATION_MESSAGES.PASSWORD.NUMBER,
+        },
+    ),
 });
 
 export type SignupFormValues = z.infer<typeof signupSchema>;
