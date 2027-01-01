@@ -11,9 +11,11 @@ import { NOT_FOUND_PAGE } from './NotFoundPage.constants';
  * Page rendered for unmatched routes (`*`).
  */
 export const NotFoundPage = () => {
+    // Hooks
     const navigate = useNavigate();
 
-    const navigateHome = () => {
+    // Handlers
+    const handleGoHome = () => {
         void navigate(ROUTES.ROOT, { replace: true });
     };
 
@@ -24,7 +26,7 @@ export const NotFoundPage = () => {
             description={NOT_FOUND_PAGE.DESCRIPTION}
             icon={<SearchOffOutlined fontSize="large" />}
             primaryActionLabel={NOT_FOUND_PAGE.GO_HOME_LABEL}
-            handlePrimaryAction={navigateHome}
+            handlePrimaryAction={handleGoHome}
         />
     );
 };

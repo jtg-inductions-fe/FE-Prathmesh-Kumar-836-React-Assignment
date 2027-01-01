@@ -26,7 +26,7 @@ import { RoleSelectorContainer } from '../RoleSelector';
  * Connected sign-up form container managing role selection, validation, and submission.
  */
 export const SignupFormContainer = ({
-    onSubmittingChange,
+    handleSubmittingChange,
 }: SignupFormContainerProps) => {
     // Hooks
     const dispatch = useAppDispatch();
@@ -52,12 +52,12 @@ export const SignupFormContainer = ({
 
     // Effects
     useEffect(() => {
-        onSubmittingChange?.(isSubmitting);
+        handleSubmittingChange?.(isSubmitting);
 
         return () => {
-            onSubmittingChange?.(false);
+            handleSubmittingChange?.(false);
         };
-    }, [isSubmitting, onSubmittingChange]);
+    }, [isSubmitting, handleSubmittingChange]);
 
     // Handlers
     const handleSignupValid = async (values: SignupFormValues) => {

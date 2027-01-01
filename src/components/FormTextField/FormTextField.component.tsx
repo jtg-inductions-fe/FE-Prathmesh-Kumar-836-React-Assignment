@@ -2,7 +2,6 @@ import { useState } from 'react';
 
 import { Controller, type FieldValues } from 'react-hook-form';
 
-import { FORM_TEXT_FIELD_DEFAULTS } from './FormTextField.constants';
 import { getFormTextFieldSlotProps } from './FormTextField.helpers';
 import { StyledFormTextField } from './FormTextField.styles';
 import type { FormTextFieldProps } from './FormTextField.types';
@@ -16,7 +15,6 @@ export const FormTextField = <TFieldValues extends FieldValues>({
     helperText,
     slotProps,
     type,
-    toggleAriaLabel = FORM_TEXT_FIELD_DEFAULTS.PASSWORD_TOGGLE_ARIA_LABEL,
     ...textFieldProps
 }: FormTextFieldProps<TFieldValues>) => {
     // States
@@ -55,8 +53,7 @@ export const FormTextField = <TFieldValues extends FieldValues>({
                             isPasswordField,
                             showPassword,
                             disabled: textFieldProps.disabled,
-                            toggleAriaLabel,
-                            onTogglePassword: handleTogglePassword,
+                            handleTogglePassword,
                         })}
                     />
                 );

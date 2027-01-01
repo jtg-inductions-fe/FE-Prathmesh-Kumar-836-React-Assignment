@@ -3,13 +3,13 @@ import { z } from 'zod';
 import { createEmailSchema, createRequiredStringSchema } from '@utils';
 
 import {
-    SIGNUP_USER_ROLES,
     SIGNUP_VALIDATION_LENGTH,
     SIGNUP_VALIDATION_MESSAGES,
 } from './SignupForm.constants';
+import { ROLE_VALUES } from '../RoleSelector/RoleSelector.constants';
 
 export const signupSchema = z.object({
-    role: z.enum(SIGNUP_USER_ROLES),
+    role: z.enum(ROLE_VALUES),
     firstName: createRequiredStringSchema(
         SIGNUP_VALIDATION_MESSAGES.NAME.FIRST.REQUIRED,
         {

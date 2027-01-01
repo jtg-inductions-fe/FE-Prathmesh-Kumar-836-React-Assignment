@@ -12,17 +12,17 @@ export const Toast = ({
     isOpen,
     message,
     severity = 'info',
-    onClose,
+    handleClose,
 }: ToastProps) => (
     <Snackbar
         key={notificationKey}
         open={isOpen}
         autoHideDuration={TOAST_CONFIG.AUTO_HIDE_DURATION_MS}
-        onClose={onClose}
+        onClose={handleClose}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
     >
         <StyledToastAlert
-            onClose={onClose}
+            onClose={handleClose}
             severity={severity}
             role={
                 severity === 'error' || severity === 'warning'

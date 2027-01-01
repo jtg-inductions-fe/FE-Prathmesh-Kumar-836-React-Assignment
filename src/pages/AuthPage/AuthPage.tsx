@@ -14,7 +14,7 @@ import {
 import type { AuthTab } from './AuthPage.types';
 
 type AuthFormComponentProps = {
-    onSubmittingChange: (isSubmitting: boolean) => void;
+    handleSubmittingChange: (isSubmitting: boolean) => void;
 };
 
 const AUTH_TAB_COMPONENTS: Record<
@@ -84,7 +84,7 @@ export const AuthPage = () => {
                                 hidden={activeTab !== value}
                             >
                                 <TabContent
-                                    onSubmittingChange={setIsSubmitting}
+                                    handleSubmittingChange={setIsSubmitting}
                                 />
                             </Box>
                         );

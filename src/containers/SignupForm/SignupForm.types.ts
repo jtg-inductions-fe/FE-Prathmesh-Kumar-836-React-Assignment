@@ -1,3 +1,3 @@
 export type SignupFormContainerProps = {
-    onSubmittingChange?: (isSubmitting: boolean) => void;
+    handleSubmittingChange?: (isSubmitting: boolean) => void;
 };

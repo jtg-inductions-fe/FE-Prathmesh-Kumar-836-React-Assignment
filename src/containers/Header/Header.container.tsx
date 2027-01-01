@@ -32,6 +32,7 @@ import {
     StyledBrandIconBadge,
     StyledBrandLink,
     StyledDesktopNav,
+    StyledDrawerContent,
     StyledHeaderBrandGroup,
     StyledMobileMenuButton,
     StyledNavLink,
@@ -66,7 +67,9 @@ export const HeaderContainer = () => {
     const profileGreeting = HEADER_TEXT.PROFILE_GREETING(
         getFirstWord(userName),
     );
-    const userInitial = userName.trim().charAt(0).toUpperCase() || 'U';
+    const userInitial =
+        userName.trim().charAt(0).toUpperCase() ||
+        HEADER_TEXT.DEFAULT_USER_INITIAL;
     const navItems: HeaderItem[] = [
         {
             label: isOwner
@@ -166,6 +169,13 @@ export const HeaderContainer = () => {
 
                                 <IconButton
                                     aria-label={HEADER_TEXT.ARIA.ACCOUNT_MENU}
+                                    aria-controls={
+                                        accountMenuAnchor
+                                            ? 'account-menu'
+                                            : undefined
+                                    }
+                                    aria-haspopup="true"
+                                    aria-expanded={Boolean(accountMenuAnchor)}
                                     onClick={handleOpenAccountMenu}
                                     size="small"
                                 >
@@ -173,6 +183,7 @@ export const HeaderContainer = () => {
                                 </IconButton>
 
                                 <Menu
+                                    id="account-menu"
                                     anchorEl={accountMenuAnchor}
                                     open={Boolean(accountMenuAnchor)}
                                     onClose={handleCloseAccountMenu}
@@ -197,7 +208,7 @@ export const HeaderContainer = () => {
                     open={isDrawerOpen}
                     onClose={handleDrawerClose}
                 >
-                    <Stack width={260} p={4} spacing={2}>
+                    <StyledDrawerContent>
                         {renderBrand(handleDrawerClose)}
                         <Divider />
                         <List>
@@ -212,7 +223,7 @@ export const HeaderContainer = () => {
                                 </ListItemButton>
                             ))}
                         </List>
-                    </Stack>
+                    </StyledDrawerContent>
                 </Drawer>
             )}
         </>

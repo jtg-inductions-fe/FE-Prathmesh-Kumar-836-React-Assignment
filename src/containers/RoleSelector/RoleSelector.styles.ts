@@ -1,4 +1,4 @@
-import { Box, type BoxProps, RadioGroup } from '@mui/material';
+import { RadioGroup, Stack, type StackProps } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
 
 export const StyledRoleGrid = styled(RadioGroup)(({ theme }) => {
@@ -15,16 +15,17 @@ export const StyledRoleGrid = styled(RadioGroup)(({ theme }) => {
     };
 });
 
-export const StyledRoleCard = styled(Box, {
-    shouldForwardProp: (prop) => prop !== 'selected' && prop !== 'disabled',
-})<BoxProps<'label'> & { selected: boolean; disabled: boolean }>(({
+export const StyledRoleCard = styled(Stack, {
+    shouldForwardProp: (prop) =>
+        !['selected', 'disabled'].includes(String(prop)),
+})<StackProps<'label'> & { selected: boolean; disabled: boolean }>(({
     theme,
     selected,
     disabled,
 }) => {
     const { palette, spacing, breakpoints, shape } = theme;
     return {
-        display: 'flex',
+        flexDirection: 'row',
         alignItems: 'center',
         gap: spacing(2),
         width: '100%',

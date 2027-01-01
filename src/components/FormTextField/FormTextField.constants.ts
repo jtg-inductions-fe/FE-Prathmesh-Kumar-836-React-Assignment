@@ -1,3 +1,4 @@
 export const FORM_TEXT_FIELD_DEFAULTS = {
-    PASSWORD_TOGGLE_ARIA_LABEL: 'Toggle password visibility',
+    SHOW_PASSWORD_ARIA_LABEL: 'Show password',
+    HIDE_PASSWORD_ARIA_LABEL: 'Hide password',
 } as const;

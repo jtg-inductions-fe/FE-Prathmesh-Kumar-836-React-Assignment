@@ -1,5 +1,3 @@
-import type { UserRole } from '@slices';
-
 export const SIGNUP_FORM_TEXT = {
     FIRST_NAME_LABEL: 'First Name',
     LAST_NAME_LABEL: 'Last Name',
@@ -58,8 +56,3 @@ export const SIGNUP_VALIDATION_MESSAGES = {
         NUMBER: 'Password must include at least one number',
     },
 } as const;
-
-export const SIGNUP_USER_ROLES = [
-    'customer',
-    'owner',
-] as const satisfies readonly UserRole[];

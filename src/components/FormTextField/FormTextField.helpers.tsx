@@ -1,29 +1,33 @@
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { IconButton, InputAdornment, type TextFieldProps } from '@mui/material';
 
+import { FORM_TEXT_FIELD_DEFAULTS } from './FormTextField.constants';
+
 type FormTextFieldSlotPropsParams = {
     slotProps?: TextFieldProps['slotProps'];
     helperText?: TextFieldProps['helperText'];
     isPasswordField: boolean;
     showPassword: boolean;
     disabled?: boolean;
-    toggleAriaLabel: string;
-    onTogglePassword: () => void;
+    handleTogglePassword: () => void;
 };
 
 const renderPasswordToggleAdornment = ({
     showPassword,
     disabled,
-    toggleAriaLabel,
-    onTogglePassword,
+    handleTogglePassword,
 }: Pick<
     FormTextFieldSlotPropsParams,
-    'showPassword' | 'disabled' | 'toggleAriaLabel' | 'onTogglePassword'
+    'showPassword' | 'disabled' | 'handleTogglePassword'
 >) => (
     <InputAdornment position="end">
         <IconButton
-            aria-label={toggleAriaLabel}
-            onClick={onTogglePassword}
+            aria-label={
+                showPassword
+                    ? FORM_TEXT_FIELD_DEFAULTS.HIDE_PASSWORD_ARIA_LABEL
+                    : FORM_TEXT_FIELD_DEFAULTS.SHOW_PASSWORD_ARIA_LABEL
+            }
+            onClick={handleTogglePassword}
             disabled={disabled}
             edge="end"
         >
@@ -38,8 +42,7 @@ export const getFormTextFieldSlotProps = ({
     isPasswordField,
     showPassword,
     disabled,
-    toggleAriaLabel,
-    onTogglePassword,
+    handleTogglePassword,
 }: FormTextFieldSlotPropsParams): TextFieldProps['slotProps'] => {
     const customInputProps =
         typeof slotProps?.input === 'function' ? undefined : slotProps?.input;
@@ -61,8 +64,7 @@ export const getFormTextFieldSlotProps = ({
                               renderPasswordToggleAdornment({
                                   showPassword,
                                   disabled,
-                                  toggleAriaLabel,
-                                  onTogglePassword,
+                                  handleTogglePassword,
                               }),
                       }),
                   },

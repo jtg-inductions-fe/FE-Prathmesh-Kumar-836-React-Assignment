@@ -123,3 +123,12 @@ export const StyledNavLink = styled(NavLink)(({ theme }) => {
         },
     };
 });
+
+export const StyledDrawerContent = styled(Stack)(({ theme }) => {
+    const { spacing, typography } = theme;
+    return {
+        width: typography.pxToRem(260),
+        padding: spacing(4),
+        gap: spacing(2),
+    };
+});

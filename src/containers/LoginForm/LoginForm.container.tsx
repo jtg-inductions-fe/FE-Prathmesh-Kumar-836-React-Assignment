@@ -24,7 +24,7 @@ import type { LoginFormContainerProps } from './LoginForm.types';
  * Connected login form container managing credentials validation and submission.
  */
 export const LoginFormContainer = ({
-    onSubmittingChange,
+    handleSubmittingChange,
 }: LoginFormContainerProps) => {
     // Hooks
     const dispatch = useAppDispatch();
@@ -46,12 +46,12 @@ export const LoginFormContainer = ({
 
     // Effects
     useEffect(() => {
-        onSubmittingChange?.(isSubmitting);
+        handleSubmittingChange?.(isSubmitting);
 
         return () => {
-            onSubmittingChange?.(false);
+            handleSubmittingChange?.(false);
         };
-    }, [isSubmitting, onSubmittingChange]);
+    }, [isSubmitting, handleSubmittingChange]);
 
     // Handlers
     const handleLoginValid = async (values: LoginFormValues) => {
